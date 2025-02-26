@@ -26,7 +26,16 @@ services:
       - NODE_ENV=production
       - DATABASE_URL=${DATABASE_URL}
     restart: always
-    command: ['/bin/sh', '-c', 'npx prisma migrate dev && npm start']
+    command: ['/bin/sh', '-c', 'npx prisma migrate dev && npm run start:dev']
+    develop:
+      watch:
+        - action: sync
+          path: ./server
+          target: /server
+          ignore:
+            - node_modules/
+        - action: rebuild
+          path: package.json
 
   ngnix-proxy-manager:
     image: 'jc21/nginx-proxy-manager:latest'
