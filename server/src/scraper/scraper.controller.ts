@@ -18,7 +18,11 @@ export class ScraperController {
   constructor() {}
 
   private extractTitle(listing: cheerio.Element) {
-    return this.$(listing).find('.uad-col.uad-col-title h1 a').text().trim();
+    return this.$(listing)
+      .find('.uad-col.uad-col-title h1 a')
+      .text()
+      .replace(/,/g, ' ')
+      .trim();
   }
 
   private checkIfExcluded = (title: string): boolean => {
@@ -29,6 +33,7 @@ export class ScraperController {
       new RegExp('(felv[áa]s[áa]rl[áa]s)', 'i'), // felvásárlás
       new RegExp('(felv[áa]s[áa]rl[áa]sa)', 'i'), // felvásárlása
       new RegExp('(cser[ée]ln[ée]m)', 'i'), // cserélném
+      new RegExp('(el[oő]resorolva)', 'i'), // előresorolva
       'csere',
       'keresek',
       'elkelt',
