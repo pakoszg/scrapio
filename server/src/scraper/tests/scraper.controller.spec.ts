@@ -1,6 +1,7 @@
-import { writeFileSync } from 'fs';
+import { readFileSync, writeFileSync } from 'fs';
 import { ScraperController, ScraperResult } from '../scraper.controller';
 import { join } from 'path';
+import { Test, TestingModule } from '@nestjs/testing';
 
 function convertToCSV(array: ScraperResult[]): string {
   const headers = ['title', 'price', 'location', 'url']; // CSV headers
@@ -21,16 +22,48 @@ function convertToCSV(array: ScraperResult[]): string {
 }
 
 describe('ScraperController', () => {
-  it('should extract title from listing', async () => {
-    const scraper = new ScraperController();
+  let scraperController: ScraperController;
 
-    const scrapedResults = await scraper.scrape(
-      'https://hardverapro.hu/aprok/notebook/apple/macbook_pro/index.html',
-    );
+  beforeEach(async () => {
+    const module: TestingModule = await Test.createTestingModule({
+      controllers: [ScraperController],
+    }).compile();
 
-    const textScrapedResults = convertToCSV(scrapedResults);
+    scraperController = module.get<ScraperController>(ScraperController);
+  });
 
-    const path = join(__dirname, 'scraped.csv');
-    writeFileSync(path, textScrapedResults, 'utf8');
+  describe('getNextOffsetNumber', () => {
+    it('should extract the correct offset number from HTML', async () => {
+      const expectedOffset = '100';
+      const html = readFileSync(join(__dirname, 'mock.html'), 'utf8');
+      const offsetNumber = scraperController.getNextOffsetNumber(html);
+
+      expect(offsetNumber).toEqual(expectedOffset);
+    });
+  });
+
+  // Test with live data.
+  describe('getOffsetNumbers', () => {
+    it('should extract the correct offset numbers from HTML', async () => {
+      const expectedOffsetNumbers = ['0', '100', '200', '222'];
+      const offsetNumbers = await scraperController.getOffsetNumbers({
+        url: 'https://hardverapro.hu/aprok/notebook/apple/macbook_pro/index.html',
+      });
+
+      expect(offsetNumbers).toEqual(expectedOffsetNumbers);
+    });
+  });
+
+  describe('extractData', () => {
+    it('should extract the correct data from HTML', async () => {
+      const results = await scraperController.extractData({
+        url: 'https://hardverapro.hu/aprok/notebook/apple/macbook_pro/index.html',
+      });
+
+      const textScrapedResults = convertToCSV(results.flat());
+
+      const path = join(__dirname, 'scraped.csv');
+      writeFileSync(path, textScrapedResults, 'utf8');
+    });
   });
 });

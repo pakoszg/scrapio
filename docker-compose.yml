@@ -32,10 +32,10 @@ services:
         - action: sync
           path: ./server
           target: /server
-          ignore:
-            - node_modules/
         - action: rebuild
           path: package.json
+        - action: rebuild
+          path: package-lock.json
 
   ngnix-proxy-manager:
     image: 'jc21/nginx-proxy-manager:latest'

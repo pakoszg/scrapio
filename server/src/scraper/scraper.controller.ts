@@ -1,4 +1,5 @@
 import { Controller } from '@nestjs/common';
+import PromisePool from '@supercharge/promise-pool';
 import * as cheerio from 'cheerio';
 import fetch from 'node-fetch';
 
@@ -13,12 +14,8 @@ export type ScraperResult = {
 
 @Controller(controllerName)
 export class ScraperController {
-  private $: cheerio.Root;
-
-  constructor() {}
-
-  private extractTitle(listing: cheerio.Element) {
-    return this.$(listing)
+  private extractTitle(currentListing: cheerio.Cheerio): string {
+    return currentListing
       .find('.uad-col.uad-col-title h1 a')
       .text()
       .replace(/,/g, ' ')
@@ -51,18 +48,19 @@ export class ScraperController {
     });
   };
 
-  async scrape(url: string) {
-    const response = await fetch(url);
-    const html = await response.text();
-    this.$ = cheerio.load(html);
+  private async scrape(html: string) {
+    const currentPage = cheerio.load(html);
 
-    const listings = this.$('li.media');
+    console.log('currentPage', currentPage);
+
+    const listings = currentPage('li.media');
     const listingsArray = Array.from(listings);
 
     const resultArray: ScraperResult[] = [];
 
     for (const listing of listingsArray) {
-      const title = this.extractTitle(listing);
+      const currentListing = currentPage(listing);
+      const title = this.extractTitle(currentListing);
       const isExcluded = this.checkIfExcluded(title);
 
       if (isExcluded) {
@@ -70,7 +68,7 @@ export class ScraperController {
         continue;
       }
 
-      const priceText = this.$(listing)
+      const priceText = currentPage(listing)
         .find('.uad-col.uad-col-title .uad-price span.text-nowrap')
         .first()
         .text()
@@ -81,8 +79,13 @@ export class ScraperController {
         10,
       );
 
-      const location = this.$(listing).find('.uad-cities').text().trim();
-      const url = this.$(listing).find('a.uad-image').attr('href').trim();
+      const location = currentPage(listing)
+        .find('.uad-cities')
+        .text()
+        .replace(/,/g, ' / ')
+        .trim();
+
+      const url = currentPage(listing).find('a.uad-image').attr('href').trim();
 
       resultArray.push({
         title,
@@ -93,5 +96,65 @@ export class ScraperController {
     }
 
     return resultArray;
+  }
+
+  public getNextOffsetNumber(html: string): string {
+    const a = cheerio.load(html);
+    const text = a('li.dropdown.nav-pager > a').text().trim();
+
+    // TODO: this is not the best way to get the page number
+    const pageNumber = text.split('-')[2].trim();
+
+    return pageNumber;
+  }
+
+  public async getOffsetNumbers({ url }: { url: string }): Promise<string[]> {
+    const urlObject = new URL(url);
+    const initialOffset = '0';
+    urlObject.searchParams.set('offset', initialOffset);
+    let offsetStringArray: string[] = [initialOffset];
+
+    while (true) {
+      console.log('urlObject', urlObject);
+
+      const urlWithOffset = urlObject.toString();
+      const response = await fetch(urlWithOffset);
+      const html = await response.text();
+      const nextOffsetNumber = this.getNextOffsetNumber(html);
+      const isOffsetNumberAlreadyInArray =
+        offsetStringArray.includes(nextOffsetNumber);
+
+      if (isOffsetNumberAlreadyInArray) {
+        break;
+      }
+
+      urlObject.searchParams.set('offset', nextOffsetNumber);
+      offsetStringArray.push(nextOffsetNumber);
+    }
+
+    return offsetStringArray;
+  }
+
+  public async extractData({ url }: { url: string }) {
+    const offsetNumbers = await this.getOffsetNumbers({ url });
+
+    const { results } = await PromisePool.for(offsetNumbers)
+      .withConcurrency(1)
+      .handleError((error) => {
+        console.error('Error processing offset number', error);
+      })
+      .process(async (offsetNumber) => {
+        const urlObject = new URL(url);
+        urlObject.searchParams.set('offset', offsetNumber);
+        const urlWithOffset = urlObject.toString();
+
+        const response = await fetch(urlWithOffset);
+        const html = await response.text();
+        const results = await this.scrape(html);
+
+        return results;
+      });
+
+    return results;
   }
 }
