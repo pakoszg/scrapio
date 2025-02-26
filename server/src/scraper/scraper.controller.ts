@@ -21,16 +21,7 @@ export class ScraperController {
     return this.$(listing).find('.uad-col.uad-col-title h1 a').text().trim();
   }
 
-  async scrape(url: string) {
-    const response = await fetch(url);
-    const html = await response.text();
-    this.$ = cheerio.load(html);
-
-    const listings = this.$('li.media');
-    const listingsArray = Array.from(listings);
-
-    type Listing = (typeof listings)[number];
-
+  private checkIfExcluded = (title: string): boolean => {
     const excludedWords = [
       new RegExp('(hib[áa]s)', 'i'), // hibás, hibas
       new RegExp('(alkatr[ée]sz)', 'i'), // alkatrész, alkatresz
@@ -43,58 +34,56 @@ export class ScraperController {
       'elkelt',
       'jegelve',
       'eladva',
-      'lapok',
-      'szerver',
       'darab',
-      'doboz',
     ];
+
+    return excludedWords.some((word) => {
+      if (word instanceof RegExp) {
+        return word.test(title);
+      } else {
+        return title.toLowerCase().includes(word);
+      }
+    });
+  };
+
+  async scrape(url: string) {
+    const response = await fetch(url);
+    const html = await response.text();
+    this.$ = cheerio.load(html);
+
+    const listings = this.$('li.media');
+    const listingsArray = Array.from(listings);
 
     const resultArray: ScraperResult[] = [];
 
     for (const listing of listingsArray) {
-      // Correct selector for the title
       const title = this.extractTitle(listing);
-
-      // Check if the listing contains excluded words
-      const isExcluded = excludedWords.some((word) => {
-        if (word instanceof RegExp) {
-          return word.test(title);
-        } else {
-          return title.toLowerCase().includes(word);
-        }
-      });
+      const isExcluded = this.checkIfExcluded(title);
 
       if (isExcluded) {
-        console.log(`Skipping listing (contains excluded word): ${title}`);
+        console.log(`Title contains excluded word, skipping listing ${title}`);
         continue;
       }
 
-      // Correct selector for the price (use the first occurrence only)
       const priceText = this.$(listing)
         .find('.uad-col.uad-col-title .uad-price span.text-nowrap')
         .first()
         .text()
         .trim();
+
       const price = parseInt(
         priceText.replace(/\s/g, '').replace('Ft', ''),
         10,
       );
 
-      // Extract location
       const location = this.$(listing).find('.uad-cities').text().trim();
-
-      // Extract URL
-      const listingUrl = this.$(listing)
-        .find('a.uad-image')
-        .attr('href')
-        .trim();
-      const fullUrl = listingUrl;
+      const url = this.$(listing).find('a.uad-image').attr('href').trim();
 
       resultArray.push({
         title,
         price,
         location,
-        url: fullUrl,
+        url,
       });
     }
 
