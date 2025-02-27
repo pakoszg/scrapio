@@ -49,7 +49,13 @@ export class ScraperController {
     });
   };
 
-  private async scrape({ url, page }: { url: string; page: Page }) {
+  private async getHardveraproPageData({
+    url,
+    page,
+  }: {
+    url: string;
+    page: Page;
+  }) {
     // Navigate to the page and wait for content to load
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('li.media');
@@ -139,7 +145,7 @@ export class ScraperController {
     return offsetStringArray;
   }
 
-  public async extractData({ url }: { url: string }) {
+  public async extractHardveraproTitleAndUrls({ url }: { url: string }) {
     const offsetNumbers = await this.getOffsetNumbers({ url });
 
     const { results } = await PromisePool.for(offsetNumbers)
@@ -155,12 +161,53 @@ export class ScraperController {
         const browser = await chromium.launch({ headless: true }); // Set headless to false for debugging
         const page = await browser.newPage();
 
-        const results = await this.scrape({ url: urlWithOffset, page });
+        const results = await this.getHardveraproPageData({
+          url: urlWithOffset,
+          page,
+        });
 
         await page.close();
         await browser.close();
 
         return results;
+      });
+
+    return results.flat();
+  }
+
+  public async extractPageDetailsFromUrls(
+    hardveraproListings: ScraperResult[],
+  ) {
+    const { results } = await PromisePool.for(hardveraproListings)
+      .withConcurrency(1)
+      .handleError((error) => {
+        console.error('Error processing offset number', error);
+      })
+      .process(async (hardveraproResults) => {
+        const browser = await chromium.launch({ headless: true }); // Set headless to false for debugging
+        const page = await browser.newPage();
+        await page.goto(hardveraproResults.url);
+
+        // Try to press privacy policy dialog confirm if it exists
+        try {
+          await page.waitForSelector("button:has-text('Elfogadom')", {
+            timeout: 1500,
+          });
+          const button = page.locator("button:has-text('Elfogadom')");
+          await button.click();
+        } catch (error) {
+          // Button not found, continue with the process
+          console.log('Privacy policy button not found, continuing...');
+        }
+
+        await page.waitForSelector('div.uad > div.uad-content > div > p');
+        const details = await page.$('div.uad > div.uad-content > div > p');
+        const detailsText = await details?.textContent();
+
+        await page.close();
+        await browser.close();
+
+        return detailsText;
       });
 
     return results;

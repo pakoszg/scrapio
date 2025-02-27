@@ -54,9 +54,9 @@ describe('ScraperController', () => {
     });
   });
 
-  describe('extractData', () => {
+  describe('extractHardveraproData', () => {
     it('should extract the correct data from HTML', async () => {
-      const results = await scraperController.extractData({
+      const results = await scraperController.extractHardveraproTitleAndUrls({
         url: 'https://hardverapro.hu/aprok/notebook/apple/macbook_pro/index.html',
       });
 
@@ -64,6 +64,23 @@ describe('ScraperController', () => {
 
       const path = join(__dirname, 'scraped.csv');
       writeFileSync(path, textScrapedResults, 'utf8');
+    });
+  });
+
+  describe.only('extractPageDetailsFromUrls', () => {
+    it('should extract the correct details from HTML', async () => {
+      const [result] = await scraperController.extractPageDetailsFromUrls([
+        {
+          url: 'https://hardverapro.hu/apro/macbook_pro_m1_pro_16gb_512ssd_14_hu/friss.html',
+          title: 'Macbook Pro M1 Pro 16GB 512SSD 14"',
+          price: 1000000,
+          location: 'Budapest',
+        },
+      ]);
+
+      expect(result).toEqual(
+        'Eladó egy Macbook Pro M1 Pro processzorral, 14" méretben 16Gb memóriával és 512GB háttértárolóval, magyar billentyűzettel.A laptop jó állapotban van, a 2 apróbb ütődés van a kereten, csatolok képet.',
+      );
     });
   });
 });
