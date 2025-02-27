@@ -2,6 +2,7 @@ import { Controller } from '@nestjs/common';
 import PromisePool from '@supercharge/promise-pool';
 import * as cheerio from 'cheerio';
 import fetch from 'node-fetch';
+import { chromium, Page } from 'playwright';
 
 const controllerName = 'scraper';
 
@@ -48,44 +49,47 @@ export class ScraperController {
     });
   };
 
-  private async scrape(html: string) {
-    const currentPage = cheerio.load(html);
+  private async scrape({ url, page }: { url: string; page: Page }) {
+    // Navigate to the page and wait for content to load
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('li.media');
 
-    console.log('currentPage', currentPage);
-
-    const listings = currentPage('li.media');
-    const listingsArray = Array.from(listings);
-
+    // Get all listings
+    const listingsArray = await page.$$('li.media');
     const resultArray: ScraperResult[] = [];
 
     for (const listing of listingsArray) {
-      const currentListing = currentPage(listing);
-      const title = this.extractTitle(currentListing);
-      const isExcluded = this.checkIfExcluded(title);
+      // Extract title
+      const titleElement = await listing.$('.uad-col.uad-col-title h1 a');
+      const titleText = (await titleElement?.textContent()) ?? '';
+      const title = titleText.replace(/,/g, ' ').trim();
 
+      // Check if title contains excluded words
+      const isExcluded = this.checkIfExcluded(title);
       if (isExcluded) {
         console.log(`Title contains excluded word, skipping listing ${title}`);
         continue;
       }
 
-      const priceText = currentPage(listing)
-        .find('.uad-col.uad-col-title .uad-price span.text-nowrap')
-        .first()
-        .text()
-        .trim();
-
+      // Extract price
+      const priceElement = await listing.$(
+        '.uad-col.uad-col-title .uad-price span.text-nowrap',
+      );
+      const priceText = (await priceElement?.textContent()) || '0';
       const price = parseInt(
         priceText.replace(/\s/g, '').replace('Ft', ''),
         10,
       );
 
-      const location = currentPage(listing)
-        .find('.uad-cities')
-        .text()
-        .replace(/,/g, ' / ')
-        .trim();
+      // Extract location
+      const locationElement = await listing.$('.uad-cities');
+      const locationText = (await locationElement?.textContent()) || '';
+      const location = locationText.replace(/,/g, ' / ').trim();
 
-      const url = currentPage(listing).find('a.uad-image').attr('href').trim();
+      // Extract URL
+      const urlElement = await listing.$('a.uad-image');
+      const href = (await urlElement?.getAttribute('href')) || '';
+      const url = href.trim();
 
       resultArray.push({
         title,
@@ -148,9 +152,13 @@ export class ScraperController {
         urlObject.searchParams.set('offset', offsetNumber);
         const urlWithOffset = urlObject.toString();
 
-        const response = await fetch(urlWithOffset);
-        const html = await response.text();
-        const results = await this.scrape(html);
+        const browser = await chromium.launch({ headless: true }); // Set headless to false for debugging
+        const page = await browser.newPage();
+
+        const results = await this.scrape({ url: urlWithOffset, page });
+
+        await page.close();
+        await browser.close();
 
         return results;
       });
