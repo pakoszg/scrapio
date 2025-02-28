@@ -29,7 +29,7 @@ model User {
   @@map("users")
 }
 
-model Article {
+model Listing {
   id            Int            @id @default(autoincrement())
   created_at    DateTime       @default(now())
   updated_at    DateTime       @updatedAt
@@ -37,21 +37,35 @@ model Article {
   url           String
   title         String?
   website       String
-  articleDetail ArticleDetail?  // Optional relation field for bidirectional access
-  @@map("articles")
+  product_type  String
+  listingDescription ListingDescription?  // Corrected relation field name
+  productScoring     ProductScoring?     // Added relation field for ProductScoring
+  @@map("listings")
 }
 
-model ArticleDetail {
+model ListingDescription {
   id            Int      @id @default(autoincrement())
   created_at    DateTime @default(now())
   updated_at    DateTime @updatedAt
   deleted       Boolean  @default(false)
   price         Int
   description   String
-  parameters    Json?
-  articleId     Int      @unique  // Make this unique for one-to-one relationship
-  article       Article  @relation(fields: [articleId], references: [id])
-  @@map("article_details")
+  details       Json? 
+  posted_at     DateTime?
+  listingId     Int      @unique  // Make this unique for one-to-one relationship
+  listing       Listing  @relation(fields: [listingId], references: [id])
+  @@map("listing_descriptions")
+}
+
+model ProductScoring {
+  id            Int      @id @default(autoincrement())
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+  deleted       Boolean  @default(false)
+  scoring_conditions Json?
+  listingId     Int      @unique  // Make this unique for one-to-one relationship
+  listing       Listing  @relation(fields: [listingId], references: [id])
+  @@map("product_scorings")
 }
 
 
