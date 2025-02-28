@@ -13,6 +13,10 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum Role {
+  USER
+  ADMIN
+}
 model User {
   id        Int      @default(autoincrement()) @id
   created_at DateTime @default(now())
@@ -22,9 +26,32 @@ model User {
   name      String
   password  String
   role      Role     @default(USER)
+  @@map("users")
 }
 
-enum Role {
-  USER
-  ADMIN
+model Article {
+  id            Int            @id @default(autoincrement())
+  created_at    DateTime       @default(now())
+  updated_at    DateTime       @updatedAt
+  deleted       Boolean        @default(false)
+  url           String
+  title         String?
+  website       String
+  articleDetail ArticleDetail?  // Optional relation field for bidirectional access
+  @@map("articles")
 }
+
+model ArticleDetail {
+  id            Int      @id @default(autoincrement())
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+  deleted       Boolean  @default(false)
+  price         Int
+  description   String
+  parameters    Json?
+  articleId     Int      @unique  // Make this unique for one-to-one relationship
+  article       Article  @relation(fields: [articleId], references: [id])
+  @@map("article_details")
+}
+
+
