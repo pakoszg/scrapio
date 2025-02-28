@@ -1,7 +1,5 @@
 import { Controller } from '@nestjs/common';
 import PromisePool from '@supercharge/promise-pool';
-import * as cheerio from 'cheerio';
-import fetch from 'node-fetch';
 import { chromium, Page } from 'playwright';
 
 const controllerName = 'scraper';
@@ -15,14 +13,6 @@ export type ScraperResult = {
 
 @Controller(controllerName)
 export class ScraperController {
-  private extractTitle(currentListing: cheerio.Cheerio): string {
-    return currentListing
-      .find('.uad-col.uad-col-title h1 a')
-      .text()
-      .replace(/,/g, ' ')
-      .trim();
-  }
-
   private checkIfExcluded = (title: string): boolean => {
     const excludedWords = [
       new RegExp('(hib[áa]s)', 'i'), // hibás, hibas
@@ -108,12 +98,17 @@ export class ScraperController {
     return resultArray;
   }
 
-  public getNextOffsetNumber(html: string): string {
-    const a = cheerio.load(html);
-    const text = a('li.dropdown.nav-pager > a').text().trim();
+  public async getNextOffsetNumber(url: string): Promise<string> {
+    const browser = await chromium.launch({ headless: true }); // Set headless to false for debugging
+    const page = await browser.newPage();
+    await page.goto(url);
+
+    await page.waitForSelector('li.dropdown.nav-pager > a');
+    const text = await page.$('li.dropdown.nav-pager > a');
+    const textContent = await text?.textContent();
 
     // TODO: this is not the best way to get the page number
-    const pageNumber = text.split('-')[2].trim();
+    const pageNumber = textContent?.split('-')[2].trim();
 
     return pageNumber;
   }
@@ -125,12 +120,9 @@ export class ScraperController {
     let offsetStringArray: string[] = [initialOffset];
 
     while (true) {
-      console.log('urlObject', urlObject);
-
       const urlWithOffset = urlObject.toString();
-      const response = await fetch(urlWithOffset);
-      const html = await response.text();
-      const nextOffsetNumber = this.getNextOffsetNumber(html);
+
+      const nextOffsetNumber = await this.getNextOffsetNumber(urlWithOffset);
       const isOffsetNumberAlreadyInArray =
         offsetStringArray.includes(nextOffsetNumber);
 
