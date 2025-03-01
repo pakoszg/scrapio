@@ -99,10 +99,6 @@ export class ScraperController {
         continue;
       }
 
-      const locationElement = await listing.$('.uad-cities');
-      const locationText = (await locationElement?.textContent()) || '';
-      const location = locationText.replace(/,/g, ' / ').trim();
-
       const urlElement = await listing.$('a.uad-image');
       const href = (await urlElement?.getAttribute('href')) || '';
       const url = href.trim();
@@ -258,6 +254,20 @@ export class ScraperController {
     const priceText = (await priceElement?.textContent()) || '0';
     const price = parseInt(priceText.replace(/\s/g, '').replace('Ft', ''), 10);
 
+    // Extract location
+    const locationElement = await page.$(
+      '.uad-time-location > span:nth-child(1)',
+    );
+    const locationText = (await locationElement?.textContent()) || '';
+    const location = locationText.replace(/,/g, ' / ').trim();
+
+    // Extract posted_at
+    const postedAtElement = await page.$(
+      '.uad-time-location.align-items-center > span:nth-child(3)',
+    );
+    const postedAtText = (await postedAtElement?.textContent()) || '';
+    const postedAt = new Date(postedAtText);
+
     await page.close();
     await browser.close();
 
@@ -265,6 +275,8 @@ export class ScraperController {
       ...listing,
       description,
       price,
+      location,
+      posted_at: postedAt,
     };
     return listingDescription;
   }
