@@ -21,7 +21,7 @@ const skipExistingListings = async ({
   );
 
   console.log(
-    `Found ${existingListingUrls.length} existing listings in database`,
+    `Skipping saving ${existingListingUrls.length} existing listings in database`,
   );
 
   const remainingListingUrls = listingUrls.filter(
@@ -48,12 +48,9 @@ async function extractHardverapro(url: string, numberOfListings: string) {
 
   try {
     console.log('Starting Hardverapo data extraction...');
-
     const listingUrls = await scraperController.extractHardveraproListingUrls({
       url,
     });
-
-    // Skip existing listings
 
     const remainingListingUrls = await skipExistingListings({
       listingUrls,
