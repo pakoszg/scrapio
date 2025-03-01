@@ -24,6 +24,7 @@ function convertToCSV(array: Prisma.ListingCreateInput[]): string {
 
 /**
  * Tests for running playwright with live data if needed.
+ * run tests with `npx playwright test scraper.controller.spec.ts --debug`
  */
 test.describe('ScraperController', () => {
   let scraperController: ScraperController;
