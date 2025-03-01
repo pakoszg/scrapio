@@ -18,7 +18,7 @@ enum Role {
   ADMIN
 }
 model User {
-  id        Int      @default(autoincrement()) @id
+  id        String   @id @default(uuid()) @db.Uuid
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
   deleted    Boolean  @default(false)
@@ -30,7 +30,7 @@ model User {
 }
 
 model Listing {
-  id            Int            @id @default(autoincrement())
+  id            String         @id @default(uuid()) @db.Uuid
   created_at    DateTime       @default(now())
   updated_at    DateTime       @updatedAt
   deleted       Boolean        @default(false)
@@ -44,7 +44,7 @@ model Listing {
 }
 
 model ListingDescription {
-  id            Int      @id @default(autoincrement())
+  id            String   @id @default(uuid()) @db.Uuid
   created_at    DateTime @default(now())
   updated_at    DateTime @updatedAt
   deleted       Boolean  @default(false)
@@ -52,18 +52,18 @@ model ListingDescription {
   description   String
   details       Json? 
   posted_at     DateTime?
-  listingId     Int      @unique  // Make this unique for one-to-one relationship
+  listingId     String   @unique @db.Uuid  // Changed to String with UUID type
   listing       Listing  @relation(fields: [listingId], references: [id])
   @@map("listing_descriptions")
 }
 
 model ProductScoring {
-  id            Int      @id @default(autoincrement())
+  id            String   @id @default(uuid()) @db.Uuid
   created_at    DateTime @default(now())
   updated_at    DateTime @updatedAt
   deleted       Boolean  @default(false)
   scoring_conditions Json?
-  listingId     Int      @unique  // Make this unique for one-to-one relationship
+  listingId     String   @unique @db.Uuid  // Changed to String with UUID type
   listing       Listing  @relation(fields: [listingId], references: [id])
   @@map("product_scorings")
 }
