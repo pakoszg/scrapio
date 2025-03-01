@@ -52,6 +52,7 @@ model ListingDescription {
   description   String
   details       Json? 
   posted_at     DateTime?
+  location      String?
   listingId     String   @unique @db.Uuid  // Changed to String with UUID type
   listing       Listing  @relation(fields: [listingId], references: [id])
   @@map("listing_descriptions")
