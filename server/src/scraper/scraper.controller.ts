@@ -1,4 +1,5 @@
 import { Controller } from '@nestjs/common';
+import { PrismaClient, Prisma, Listing } from '@prisma/client';
 import PromisePool from '@supercharge/promise-pool';
 import { chromium, Page } from 'playwright';
 
@@ -39,20 +40,51 @@ export class ScraperController {
     });
   };
 
-  private async getHardveraproPageData({
+  private async acceptPrivacyPolicy(page: Page) {
+    try {
+      await page.waitForSelector("button:has-text('Elfogadom')", {
+        timeout: 1500,
+      });
+      const button = page.locator("button:has-text('Elfogadom')");
+      await button.click();
+    } catch (error) {
+      // Button not found, continue with the process
+      console.log('Privacy policy button not found, continuing...');
+    }
+  }
+
+  private async waitForTimeout(page: Page, timeout: number = 1000) {
+    const randomTimeout = Math.floor(Math.random() * timeout) + 1000;
+    await page.waitForTimeout(randomTimeout);
+  }
+
+  public async extractPageListings({
     url,
     page,
   }: {
     url: string;
     page: Page;
-  }) {
+  }): Promise<Prisma.ListingCreateInput[]> {
     // Navigate to the page and wait for content to load
     await page.goto(url, { waitUntil: 'domcontentloaded' });
-    await page.waitForSelector('li.media');
+
+    try {
+      await page.waitForSelector('li.media', { timeout: 1000 });
+    } catch (error) {
+      console.log(
+        'extractPageListings() error waiting for selector li.media',
+        error,
+      );
+    }
+
+    console.log(
+      'extractPageListings() starting to extract listings from:',
+      url,
+    );
 
     // Get all listings
     const listingsArray = await page.$$('li.media');
-    const resultArray: ScraperResult[] = [];
+    const resultArray: Prisma.ListingCreateInput[] = [];
 
     for (const listing of listingsArray) {
       // Extract title
@@ -63,19 +95,12 @@ export class ScraperController {
       // Check if title contains excluded words
       const isExcluded = this.checkIfExcluded(title);
       if (isExcluded) {
-        console.log(`Title contains excluded word, skipping listing ${title}`);
+        console.log(
+          `extractPageListings() Title contains excluded word, skipping listing`,
+          title,
+        );
         continue;
       }
-
-      // Extract price
-      const priceElement = await listing.$(
-        '.uad-col.uad-col-title .uad-price span.text-nowrap',
-      );
-      const priceText = (await priceElement?.textContent()) || '0';
-      const price = parseInt(
-        priceText.replace(/\s/g, '').replace('Ft', ''),
-        10,
-      );
 
       // Extract location
       const locationElement = await listing.$('.uad-cities');
@@ -89,28 +114,28 @@ export class ScraperController {
 
       resultArray.push({
         title,
-        price,
-        location,
         url,
+        website: 'hardverapro',
+        product_type: 'macbook',
       });
     }
 
     return resultArray;
   }
 
-  public async getNextOffsetNumber(url: string): Promise<string> {
-    const browser = await chromium.launch({ headless: true }); // Set headless to false for debugging
-    const page = await browser.newPage();
+  public async getNextOffsetNumber(url: string, page: Page): Promise<string> {
     await page.goto(url);
+
+    await this.acceptPrivacyPolicy(page);
 
     await page.waitForSelector('li.dropdown.nav-pager > a');
     const text = await page.$('li.dropdown.nav-pager > a');
     const textContent = await text?.textContent();
 
-    // TODO: this is not the best way to get the page number
-    const pageNumber = textContent?.split('-')[2].trim();
+    const textContentSplitted = textContent?.split('-');
 
-    return pageNumber;
+    // [ '\n\t\t\t\t\t1 ', ' 100 \n\t\t\t\t' ]
+    return textContentSplitted[1].trim();
   }
 
   public async getOffsetNumbers({ url }: { url: string }): Promise<string[]> {
@@ -121,8 +146,16 @@ export class ScraperController {
 
     while (true) {
       const urlWithOffset = urlObject.toString();
+      const browser = await chromium.launch({
+        headless: true,
+      });
+      const page = await browser.newPage();
 
-      const nextOffsetNumber = await this.getNextOffsetNumber(urlWithOffset);
+      const nextOffsetNumber = await this.getNextOffsetNumber(
+        urlWithOffset,
+        page,
+      );
+
       const isOffsetNumberAlreadyInArray =
         offsetStringArray.includes(nextOffsetNumber);
 
@@ -130,14 +163,33 @@ export class ScraperController {
         break;
       }
 
+      console.log(
+        'getOffsetNumbers() found next offset number:',
+        nextOffsetNumber,
+      );
+
       urlObject.searchParams.set('offset', nextOffsetNumber);
       offsetStringArray.push(nextOffsetNumber);
     }
 
+    console.log(
+      'getOffsetNumbers() found following offset numbers:',
+      offsetStringArray.join(', '),
+    );
+
     return offsetStringArray;
   }
 
-  public async extractHardveraproTitleAndUrls({ url }: { url: string }) {
+  /**
+   * Extracts the listing URLs from a hardverapro page
+   * @param url - The URL of the hardverapro page
+   * @returns An array of Listing objects
+   */
+  public async extractHardveraproListingUrls({
+    url,
+  }: {
+    url: string;
+  }): Promise<Prisma.ListingCreateInput[]> {
     const offsetNumbers = await this.getOffsetNumbers({ url });
 
     const { results } = await PromisePool.for(offsetNumbers)
@@ -153,10 +205,16 @@ export class ScraperController {
         const browser = await chromium.launch({ headless: true }); // Set headless to false for debugging
         const page = await browser.newPage();
 
-        const results = await this.getHardveraproPageData({
+        await this.waitForTimeout(page, 1000);
+
+        const results = await this.extractPageListings({
           url: urlWithOffset,
           page,
         });
+
+        console.log(
+          `extractPageListings() extracted ${results.length} listings with offset ${offsetNumber}`,
+        );
 
         await page.close();
         await browser.close();
@@ -164,43 +222,67 @@ export class ScraperController {
         return results;
       });
 
-    return results.flat();
+    const flatResults = results.flat();
+
+    console.log(
+      `extractHardveraproListingUrls() extracted total ${flatResults.length} listings`,
+    );
+
+    return flatResults;
   }
 
-  public async extractPageDetailsFromUrls(
-    hardveraproListings: ScraperResult[],
-  ) {
+  public async extractListingDetailFromUrls(
+    hardveraproListings: Prisma.ListingCreateInput[],
+  ): Promise<Partial<Prisma.ListingDescriptionCreateInput>[]> {
+    console.log(
+      `extractListingDetailFromUrls() starting to extract details from ${hardveraproListings.length} listing pages`,
+    );
+
     const { results } = await PromisePool.for(hardveraproListings)
       .withConcurrency(1)
       .handleError((error) => {
         console.error('Error processing offset number', error);
       })
-      .process(async (hardveraproResults) => {
-        const browser = await chromium.launch({ headless: true }); // Set headless to false for debugging
+      .process(async (listing) => {
+        const browser = await chromium.launch({ headless: true });
         const page = await browser.newPage();
-        await page.goto(hardveraproResults.url);
+        await page.goto(listing.url);
+
+        await this.waitForTimeout(page, 1000);
 
         // Try to press privacy policy dialog confirm if it exists
-        try {
-          await page.waitForSelector("button:has-text('Elfogadom')", {
-            timeout: 1500,
-          });
-          const button = page.locator("button:has-text('Elfogadom')");
-          await button.click();
-        } catch (error) {
-          // Button not found, continue with the process
-          console.log('Privacy policy button not found, continuing...');
-        }
+        await this.acceptPrivacyPolicy(page);
 
         await page.waitForSelector('div.uad > div.uad-content > div > p');
-        const details = await page.$('div.uad > div.uad-content > div > p');
-        const detailsText = await details?.textContent();
+        const descriptionElement = await page.$(
+          'div.uad > div.uad-content > div > p',
+        );
+        const description = await descriptionElement?.textContent();
+
+        // Extract price
+        const priceElement = await page.$(
+          '.uad-col.uad-col-title .uad-price span.text-nowrap',
+        );
+        const priceText = (await priceElement?.textContent()) || '0';
+        const price = parseInt(
+          priceText.replace(/\s/g, '').replace('Ft', ''),
+          10,
+        );
 
         await page.close();
         await browser.close();
 
-        return detailsText;
+        const listingDescription: Partial<Prisma.ListingDescriptionCreateInput> =
+          {
+            description,
+            price,
+          };
+        return listingDescription;
       });
+
+    console.log(
+      `extractListingDetailFromUrls() extracted details from ${results.length} listing pages`,
+    );
 
     return results;
   }
