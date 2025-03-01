@@ -1,15 +1,16 @@
-import { readFileSync, writeFileSync } from 'fs';
-import { ScraperController, ScraperResult } from '../scraper.controller';
+import { writeFileSync } from 'fs';
+import { ScraperController } from '../scraper.controller';
 import { join } from 'path';
-import { Test, TestingModule } from '@nestjs/testing';
+import { Prisma } from '@prisma/client';
+import { test } from 'playwright/test';
 
-function convertToCSV(array: ScraperResult[]): string {
+function convertToCSV(array: Prisma.ListingCreateInput[]): string {
   const headers = ['title', 'price', 'location', 'url']; // CSV headers
   const rows = array.map((obj) => [
     obj.title,
-    obj.price,
-    obj.location,
     obj.url,
+    obj.website,
+    obj.product_type,
   ]);
 
   // Combine headers and rows into a CSV format
@@ -21,42 +22,25 @@ function convertToCSV(array: ScraperResult[]): string {
   return csv;
 }
 
-describe('ScraperController', () => {
+test.describe('ScraperController', () => {
   let scraperController: ScraperController;
 
-  beforeEach(async () => {
-    const module: TestingModule = await Test.createTestingModule({
-      controllers: [ScraperController],
-    }).compile();
-
-    scraperController = module.get<ScraperController>(ScraperController);
+  test.beforeEach(() => {
+    scraperController = new ScraperController();
   });
 
-  describe('getNextOffsetNumber', () => {
-    it('should extract the correct offset number from HTML', async () => {
-      const expectedOffset = '100';
-      const html = readFileSync(join(__dirname, 'mock.html'), 'utf8');
-      const offsetNumber = scraperController.getNextOffsetNumber(html);
+  test('getNextOffsetNumber', async ({ page }) => {
+    const offsetNumber = await scraperController.getNextOffsetNumber(
+      'https://hardverapro.hu/aprok/notebook/apple/macbook_pro/index.html',
+      page,
+    );
 
-      expect(offsetNumber).toEqual(expectedOffset);
-    });
+    expect(offsetNumber).toEqual('100');
   });
 
-  // Test with live data.
-  describe('getOffsetNumbers', () => {
-    it('should extract the correct offset numbers from HTML', async () => {
-      const expectedOffsetNumbers = ['0', '100', '200', '222'];
-      const offsetNumbers = await scraperController.getOffsetNumbers({
-        url: 'https://hardverapro.hu/aprok/notebook/apple/macbook_pro/index.html',
-      });
-
-      expect(offsetNumbers).toEqual(expectedOffsetNumbers);
-    });
-  });
-
-  describe('extractHardveraproData', () => {
-    it('should extract the correct data from HTML', async () => {
-      const results = await scraperController.extractHardveraproTitleAndUrls({
+  test.describe('extractHardveraproListingUrls', () => {
+    test('should extract the correct data from HTML', async ({ page }) => {
+      const results = await scraperController.extractHardveraproListingUrls({
         url: 'https://hardverapro.hu/aprok/notebook/apple/macbook_pro/index.html',
       });
 
@@ -67,14 +51,26 @@ describe('ScraperController', () => {
     });
   });
 
-  describe.only('extractPageDetailsFromUrls', () => {
-    it('should extract the correct details from HTML', async () => {
-      const [result] = await scraperController.extractPageDetailsFromUrls([
+  test('getHardveraproPageData', async ({ page }) => {
+    const results = await scraperController.extractPageListings({
+      url: 'https://hardverapro.hu/apro/macbook_pro_14_m3_pro_18_512_100_akku/friss.html',
+      page,
+    });
+
+    const textScrapedResults = convertToCSV(results);
+
+    const path = join(__dirname, 'scraped.csv');
+    writeFileSync(path, textScrapedResults, 'utf8');
+  });
+
+  test.describe('extractListingDetailsFromUrl', () => {
+    test('should extract the correct details from HTML', async () => {
+      const [result] = await scraperController.extractListingDetailFromUrls([
         {
           url: 'https://hardverapro.hu/apro/macbook_pro_m1_pro_16gb_512ssd_14_hu/friss.html',
           title: 'Macbook Pro M1 Pro 16GB 512SSD 14"',
-          price: 1000000,
-          location: 'Budapest',
+          website: 'hardverapro',
+          product_type: 'macbook',
         },
       ]);
 
