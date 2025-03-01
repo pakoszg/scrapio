@@ -32,6 +32,8 @@ async function extractHardverapo(url: string) {
     );
 
     console.log('Data extraction completed successfully!');
+
+    process.exit(0);
   } catch (error) {
     console.error('Error during extraction:', error);
     process.exit(1);
