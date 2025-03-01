@@ -154,7 +154,10 @@ export class ScraperController {
       const isOffsetNumberAlreadyInArray =
         offsetStringArray.includes(nextOffsetNumber);
 
-      if (isOffsetNumberAlreadyInArray) {
+      const isOffsetNumberDivisibleBy100 =
+        parseInt(nextOffsetNumber) % 100 === 0;
+
+      if (isOffsetNumberAlreadyInArray || isOffsetNumberDivisibleBy100) {
         break;
       }
 
