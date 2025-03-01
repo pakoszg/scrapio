@@ -4,6 +4,11 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { ScraperController } from '../scraper/scraper.controller';
 
+/**
+ * Extracts hardverapo data from a given index pageURL and writes it to a file.
+ * Example URL: https://hardverapro.hu/aprok/notebook/apple/ibook_powerbook/index.html
+ * @param url - The URL to extract data from.
+ */
 async function extractHardverapo(url: string) {
   const scraperController = new ScraperController();
 
@@ -14,11 +19,15 @@ async function extractHardverapo(url: string) {
       url,
     });
 
-    const listingDetails =
-      await scraperController.extractListingDetailFromUrls(listingUrls);
+    // TODO: Skip existing listings
+
+    // TODO: Allow adding an extraction limit
+    const listingDetails = await scraperController.extractListingDetailFromUrl(
+      listingUrls[0],
+    );
 
     fs.writeFileSync(
-      path.resolve(__dirname, '../../data/hardverapo-data.json'),
+      path.resolve(__dirname, 'hardverapo-data.json'),
       JSON.stringify(listingDetails, null, 2),
     );
 
