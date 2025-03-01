@@ -5,7 +5,8 @@ import * as path from 'path';
 import PromisePool from '@supercharge/promise-pool';
 import { Prisma } from '@prisma/client';
 
-import { ScraperController } from '../scraper/general/scraper.controller';
+import { HardveraproScraperService } from '../scraper/hardverapro/hardverapro.service';
+import { ScraperService } from '../scraper/general/scraper.service';
 
 const skipExistingListings = async ({
   listingUrls,
@@ -38,7 +39,11 @@ const skipExistingListings = async ({
  */
 async function extractHardverapro(url: string, numberOfListings: string) {
   const iterations = new Array<number>(parseInt(numberOfListings));
-  const scraperController = new ScraperController();
+
+  const scraperService = new ScraperService();
+  const hardveraproScraperService = new HardveraproScraperService(
+    scraperService,
+  );
   const outputFilePath = path.resolve(__dirname, 'hardverapro-data.json');
 
   // Initialize the output file if it doesn't exist
@@ -48,9 +53,12 @@ async function extractHardverapro(url: string, numberOfListings: string) {
 
   try {
     console.log('Starting Hardverapo data extraction...');
-    const listingUrls = await scraperController.extractHardveraproListingUrls({
-      url,
-    });
+    const listingUrls =
+      await hardveraproScraperService.extractHardveraproListingUrls({
+        url,
+        website: 'hardverapro',
+        productType: 'macbook',
+      });
 
     const remainingListingUrls = await skipExistingListings({
       listingUrls,
@@ -62,7 +70,9 @@ async function extractHardverapro(url: string, numberOfListings: string) {
       .process(async (_, index) => {
         const currentListing = remainingListingUrls[index];
         const listingDetails =
-          await scraperController.extractListingDetailFromUrl(currentListing);
+          await hardveraproScraperService.extractListingDetailFromUrl(
+            currentListing,
+          );
 
         // Read current data synchronously to avoid race conditions
         try {

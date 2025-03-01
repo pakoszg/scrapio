@@ -1,5 +1,5 @@
 import { writeFileSync } from 'fs';
-import { ScraperController } from '../scraper.controller';
+import { ScraperController } from '../scraper.service';
 import { join } from 'path';
 import { Prisma } from '@prisma/client';
 import { test } from 'playwright/test';

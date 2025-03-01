@@ -1,0 +1,189 @@
+import { Controller, Injectable } from '@nestjs/common';
+import { PrismaClient, Prisma, Listing } from '@prisma/client';
+import PromisePool from '@supercharge/promise-pool';
+import { chromium, ElementHandle, Page } from 'playwright';
+
+@Injectable()
+export class ScraperService {
+  public checkIfExcluded = (
+    title: string,
+    excludedWords: (string | RegExp)[],
+  ): boolean => {
+    return excludedWords.some((word) => {
+      if (word instanceof RegExp) {
+        return word.test(title);
+      } else {
+        return title.toLowerCase().includes(word);
+      }
+    });
+  };
+
+  public async acceptPrivacyPolicyPopup(page: Page, selector: string) {
+    try {
+      await page.waitForSelector(selector, {
+        timeout: 1500,
+      });
+      const button = page.locator(selector);
+      await button.click();
+    } catch (error) {
+      // Button not found, continue with the process
+      console.log('Privacy policy button not found, continuing...');
+      return;
+    }
+  }
+
+  public async waitForTimeout(page: Page, timeout: number = 1000) {
+    const randomTimeout = Math.floor(Math.random() * timeout) + 1000;
+    await page.waitForTimeout(randomTimeout);
+  }
+
+  public async waitForSelector(
+    listing: ElementHandle<SVGElement | HTMLElement> | Page,
+    selector: string,
+  ) {
+    try {
+      await listing.waitForSelector(selector);
+    } catch (error) {
+      console.log(
+        `waitForSelector() error waiting for selector ${selector}`,
+        error,
+      );
+    }
+  }
+
+  public async extractListingTitle(
+    listing: ElementHandle<SVGElement | HTMLElement>,
+    selector: string,
+  ) {
+    this.waitForSelector(listing, selector);
+
+    const titleElement = await listing.$(selector);
+    const titleText = (await titleElement?.textContent()) ?? '';
+    const title = titleText.replace(/,/g, ' ').trim();
+    return title;
+  }
+
+  public async extractListingUrl(
+    listing: ElementHandle<SVGElement | HTMLElement>,
+    selector: string,
+  ) {
+    this.waitForSelector(listing, selector);
+
+    const urlElement = await listing.$(selector);
+    const href = (await urlElement?.getAttribute('href')) || '';
+    const url = href.trim();
+    return url;
+  }
+
+  public async extractDescription(
+    page: Page,
+    selector: string,
+  ): Promise<string> {
+    try {
+      await page.waitForSelector(selector);
+    } catch {
+      return '';
+    }
+
+    const descriptionElement = await page.$(selector);
+    const description = (await descriptionElement?.textContent()) || '';
+    return description;
+  }
+
+  public async extractPrice(page: Page, selector: string): Promise<number> {
+    try {
+      await page.waitForSelector(selector);
+    } catch {
+      return 0;
+    }
+
+    const priceElement = await page.$(selector);
+    const priceText = (await priceElement?.textContent()) || '0';
+    const price = parseInt(priceText.replace(/\s/g, '').replace('Ft', ''), 10);
+    return price;
+  }
+
+  public async extractLocation(page: Page, selector: string): Promise<string> {
+    try {
+      await page.waitForSelector(selector);
+    } catch {
+      return 'Location not found';
+    }
+
+    const locationElement = await page.$(selector);
+    const locationText = (await locationElement?.textContent()) || '';
+    const location = locationText.replace(/,/g, ' / ').trim();
+    return location;
+  }
+
+  public async extractPostedAt(page: Page, selector: string): Promise<Date> {
+    const postedAtElement = await page.$(selector);
+    const postedAtText = (await postedAtElement?.textContent()) || '';
+    const postedAt = new Date(postedAtText);
+    return postedAt;
+  }
+
+  public async extractPageListings({
+    url,
+    page,
+    listingSelector,
+    titleSelector,
+    titleExcludedWords,
+    listingUrlSelector,
+    website,
+    productType,
+  }: {
+    url: string;
+    page: Page;
+    listingSelector: string;
+    titleSelector: string;
+    titleExcludedWords: (string | RegExp)[];
+    listingUrlSelector: string;
+    website: string;
+    productType: string;
+  }): Promise<Prisma.ListingCreateInput[]> {
+    // Navigate to the page and wait for content to load
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+
+    try {
+      await page.waitForSelector(listingSelector, { timeout: 1000 });
+    } catch (error) {
+      console.log(
+        `extractPageListings() error waiting for selector ${listingSelector}`,
+        error,
+      );
+    }
+
+    console.log(
+      'extractPageListings() starting to extract listings from:',
+      url,
+    );
+
+    const listingsArray = await page.$$(listingSelector);
+    const resultArray: Prisma.ListingCreateInput[] = [];
+
+    for (const listing of listingsArray) {
+      const title = await this.extractListingTitle(listing, titleSelector);
+      const isExcluded = this.checkIfExcluded(title, titleExcludedWords);
+
+      if (isExcluded) {
+        console.log(
+          `extractPageListings() Title contains excluded word, skipping listing`,
+          title,
+        );
+        continue;
+      }
+
+      const url = await this.extractListingUrl(listing, listingUrlSelector);
+
+      resultArray.push({
+        title,
+        url,
+        website,
+        product_type: productType,
+      });
+    }
+
+    return resultArray;
+  }
+}
