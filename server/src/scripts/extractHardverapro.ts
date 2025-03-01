@@ -34,8 +34,11 @@ const skipExistingListings = async ({
 
 /**
  * Extracts hardverapo data from a given index pageURL and writes it to a file.
- * Example URL: https://hardverapro.hu/aprok/notebook/apple/ibook_powerbook/index.html
+ *
+ * How to run:
+ * ts-node src/scripts/extractHardverapro.ts https://hardverapro.hu/aprok/notebook/apple/macbook_air/index.html 2
  * @param url - The URL to extract data from.
+ * @param numberOfListings - The number of listings to extract from the total listings.
  */
 async function extractHardverapro(url: string, numberOfListings: string) {
   const iterations = new Array<number>(parseInt(numberOfListings));
@@ -102,7 +105,13 @@ async function extractHardverapro(url: string, numberOfListings: string) {
 (async () => {
   const defaultUrl =
     'https://hardverapro.hu/aprok/notebook/apple/macbook_pro/index.html';
-  let numberOfListings = process.argv[2];
+  const url = process.argv[2] || defaultUrl;
+
+  if (!process.argv[2]) {
+    console.log(`No URL provided. Using default URL: ${defaultUrl}`);
+  }
+
+  let numberOfListings = process.argv[3];
 
   if (!numberOfListings) {
     numberOfListings = '5';
@@ -111,12 +120,6 @@ async function extractHardverapro(url: string, numberOfListings: string) {
   if (isNaN(parseInt(numberOfListings))) {
     console.log('Number of listings must be a number');
     process.exit(1);
-  }
-
-  const url = process.argv[3] || defaultUrl;
-
-  if (!process.argv[2]) {
-    console.log(`No URL provided. Using default URL: ${defaultUrl}`);
   }
 
   await extractHardverapro(url, numberOfListings);
