@@ -5,7 +5,7 @@ import * as path from 'path';
 import PromisePool from '@supercharge/promise-pool';
 import { Prisma } from '@prisma/client';
 
-import { ScraperController } from '../scraper/scraper.controller';
+import { ScraperController } from '../scraper/general/scraper.controller';
 
 const skipExistingListings = async ({
   listingUrls,
