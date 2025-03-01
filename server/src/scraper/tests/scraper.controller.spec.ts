@@ -22,6 +22,9 @@ function convertToCSV(array: Prisma.ListingCreateInput[]): string {
   return csv;
 }
 
+/**
+ * Tests for running playwright with live data if needed.
+ */
 test.describe('ScraperController', () => {
   let scraperController: ScraperController;
 
@@ -65,14 +68,12 @@ test.describe('ScraperController', () => {
 
   test.describe('extractListingDetailsFromUrl', () => {
     test('should extract the correct details from HTML', async () => {
-      const [result] = await scraperController.extractListingDetailFromUrls([
-        {
-          url: 'https://hardverapro.hu/apro/macbook_pro_m1_pro_16gb_512ssd_14_hu/friss.html',
-          title: 'Macbook Pro M1 Pro 16GB 512SSD 14"',
-          website: 'hardverapro',
-          product_type: 'macbook',
-        },
-      ]);
+      const result = await scraperController.extractListingDetailFromUrl({
+        url: 'https://hardverapro.hu/apro/macbook_pro_m1_pro_16gb_512ssd_14_hu/friss.html',
+        title: 'Macbook Pro M1 Pro 16GB 512SSD 14"',
+        website: 'hardverapro',
+        product_type: 'macbook',
+      });
 
       expect(result).toEqual(
         'Eladó egy Macbook Pro M1 Pro processzorral, 14" méretben 16Gb memóriával és 512GB háttértárolóval, magyar billentyűzettel.A laptop jó állapotban van, a 2 apróbb ütődés van a kereten, csatolok képet.',
