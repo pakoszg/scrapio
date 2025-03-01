@@ -2,8 +2,34 @@
 
 import * as fs from 'fs';
 import * as path from 'path';
-import { ScraperController } from '../scraper/scraper.controller';
 import PromisePool from '@supercharge/promise-pool';
+import { Prisma } from '@prisma/client';
+
+import { ScraperController } from '../scraper/scraper.controller';
+
+const skipExistingListings = async ({
+  listingUrls,
+  outputFilePath,
+}: {
+  listingUrls: Prisma.ListingCreateInput[];
+  outputFilePath: string;
+}) => {
+  const data = fs.readFileSync(outputFilePath, 'utf8');
+  const jsonArray: Prisma.ListingCreateInput[] = JSON.parse(data || '[]');
+  const existingListingUrls = listingUrls.filter((listing) =>
+    jsonArray.some(({ url }) => url === listing.url),
+  );
+
+  console.log(
+    `Found ${existingListingUrls.length} existing listings in database`,
+  );
+
+  const remainingListingUrls = listingUrls.filter(
+    (listing) => !existingListingUrls.includes(listing),
+  );
+
+  return remainingListingUrls;
+};
 
 /**
  * Extracts hardverapo data from a given index pageURL and writes it to a file.
@@ -29,13 +55,17 @@ async function extractHardverapro(url: string, numberOfListings: string) {
 
     // Skip existing listings
 
+    const remainingListingUrls = await skipExistingListings({
+      listingUrls,
+      outputFilePath,
+    });
+
     await PromisePool.for(iterations)
       .withConcurrency(1)
       .process(async (_, index) => {
+        const currentListing = remainingListingUrls[index];
         const listingDetails =
-          await scraperController.extractListingDetailFromUrl(
-            listingUrls[index],
-          );
+          await scraperController.extractListingDetailFromUrl(currentListing);
 
         // Read current data synchronously to avoid race conditions
         try {
