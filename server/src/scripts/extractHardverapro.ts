@@ -65,6 +65,10 @@ async function extractHardverapro(url: string, numberOfListings: string) {
       outputFilePath,
     });
 
+    console.log(
+      `Attempt saving ${numberOfListings} listings from remaining ${remainingListingUrls.length}.`,
+    );
+
     await PromisePool.for(iterations)
       .withConcurrency(1)
       .process(async (_, index) => {
