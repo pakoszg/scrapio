@@ -82,17 +82,14 @@ export class ScraperController {
       url,
     );
 
-    // Get all listings
     const listingsArray = await page.$$('li.media');
     const resultArray: Prisma.ListingCreateInput[] = [];
 
     for (const listing of listingsArray) {
-      // Extract title
       const titleElement = await listing.$('.uad-col.uad-col-title h1 a');
       const titleText = (await titleElement?.textContent()) ?? '';
       const title = titleText.replace(/,/g, ' ').trim();
 
-      // Check if title contains excluded words
       const isExcluded = this.checkIfExcluded(title);
       if (isExcluded) {
         console.log(
@@ -102,12 +99,10 @@ export class ScraperController {
         continue;
       }
 
-      // Extract location
       const locationElement = await listing.$('.uad-cities');
       const locationText = (await locationElement?.textContent()) || '';
       const location = locationText.replace(/,/g, ' / ').trim();
 
-      // Extract URL
       const urlElement = await listing.$('a.uad-image');
       const href = (await urlElement?.getAttribute('href')) || '';
       const url = href.trim();
@@ -182,7 +177,7 @@ export class ScraperController {
 
   /**
    * Extracts the listing URLs from a hardverapro page
-   * @param url - The URL of the hardverapro page
+   * @param url - The URL of an hardverapro index.html page
    * @returns An array of Listing objects
    */
   public async extractHardveraproListingUrls({
