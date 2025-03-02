@@ -1,6 +1,8 @@
-import { AppBar, Layout, LayoutProps } from 'react-admin';
+import { AppBar, Layout, LayoutProps, Menu } from 'react-admin';
 import { deepPurple } from '@mui/material/colors';
 import { Typography } from '@mui/material';
+import LaptopMacIcon from '@mui/icons-material/LaptopMac';
+
 const CustomAppBar = () => (
   <AppBar
     sx={{
@@ -17,14 +19,33 @@ const CustomAppBar = () => (
       noWrap
       sx={{ flexGrow: 2, textAlign: 'center' }}
     >
-      Hardverapro scraper
+      SCRAPIO
     </Typography>
   </AppBar>
 );
 
+export const CustomMenu = () => (
+  <Menu>
+    <Menu.Item
+      to={{
+        pathname: '/macbook_air',
+      }}
+      primaryText='Macbook Air'
+      leftIcon={<LaptopMacIcon />}
+    />
+    <Menu.Item
+      to={{
+        pathname: '/macbook_pro',
+      }}
+      primaryText='Macbook Pro'
+      leftIcon={<LaptopMacIcon />}
+    />
+  </Menu>
+);
+
 export const CustomLayout = (props: LayoutProps) => {
   return (
-    <Layout {...props} appBar={CustomAppBar}>
+    <Layout {...props} appBar={CustomAppBar} menu={CustomMenu}>
       {props.children}
     </Layout>
   );

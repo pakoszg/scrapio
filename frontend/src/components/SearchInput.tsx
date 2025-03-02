@@ -1,26 +1,22 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import {
-  Datagrid,
-  DateField,
-  List,
-  NumberField,
-  TextField,
-  useListContext,
-} from 'react-admin';
 
 import { TextField as MuiTextField } from '@mui/material';
 import { useState } from 'react';
+import { useListContext } from 'react-admin';
 
-const CustomSearchInput = ({
+export const SearchInput = ({
   searchFields,
   alwaysOn: _,
+  listContext,
 }: {
   searchFields: string[];
   alwaysOn: boolean;
+  listContext: ReturnType<typeof useListContext>;
 }) => {
   const searchObject: { [key: string]: { contains: string; mode: string } } =
     {};
-  const { setFilters } = useListContext();
+
+  const { filterValues, setFilters } = listContext;
 
   const [search, setSearch] = useState('');
 
@@ -28,13 +24,13 @@ const CustomSearchInput = ({
     setSearch(event.target.value);
 
     if (search === '') {
-      setFilters({});
+      setFilters(filterValues);
     } else {
       searchFields.forEach((field) => {
         searchObject[field] = { contains: search, mode: 'insensitive' };
       });
 
-      setFilters({ where: searchObject });
+      setFilters({ ...filterValues, where: searchObject });
     }
   };
 
@@ -54,24 +50,5 @@ const CustomSearchInput = ({
       resource={source}
       label='Search'
     />
-  );
-};
-
-export const ListingDescriptionList = () => {
-  const filters = [
-    <CustomSearchInput searchFields={['description']} alwaysOn />,
-  ];
-  return (
-    <List filters={filters} sort={{ field: 'posted_at', order: 'DESC' }}>
-      <Datagrid bulkActionButtons={false}>
-        <DateField source='posted_at' label='Posted' />
-        <TextField source='description' />
-        <NumberField
-          source='price'
-          options={{ style: 'currency', currency: 'HUF' }}
-        />
-        <TextField source='location' />
-      </Datagrid>
-    </List>
   );
 };

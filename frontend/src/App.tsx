@@ -1,6 +1,12 @@
-import { Admin, Resource } from 'react-admin';
+import {
+  Admin,
+  CustomRoutes,
+  Resource,
+  ResourceContextProvider,
+} from 'react-admin';
 import { dataProvider } from 'ra-data-simple-prisma';
-import { ListingDescriptionList } from './pages/hardverapro/ListingDescriptionList';
+import { Route } from 'react-router-dom';
+
 import { CustomLayout } from './layout/Layout';
 import { ListingList } from './pages/hardverapro/ListingList';
 
@@ -10,8 +16,25 @@ const App = () => (
     dashboard={undefined}
     layout={CustomLayout}
   >
-    <Resource name='listingDescription' list={ListingDescriptionList} />
     <Resource name='listing' list={ListingList} />
+    <CustomRoutes>
+      <Route
+        path='/macbook_air'
+        element={
+          <ResourceContextProvider value='listing'>
+            <ListingList filter={{ product_type: 'macbook_air' }} />
+          </ResourceContextProvider>
+        }
+      />
+      <Route
+        path='/macbook_pro'
+        element={
+          <ResourceContextProvider value='listing'>
+            <ListingList filter={{ product_type: 'macbook_pro' }} />
+          </ResourceContextProvider>
+        }
+      />
+    </CustomRoutes>
   </Admin>
 );
 
