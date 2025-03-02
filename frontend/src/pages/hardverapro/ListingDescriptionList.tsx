@@ -52,6 +52,7 @@ const CustomSearchInput = ({
       defaultValue={''}
       onChange={onChange}
       resource={source}
+      label='Search'
     />
   );
 };
