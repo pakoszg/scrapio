@@ -207,5 +207,25 @@
     "price": 0,
     "location": "I. kerület",
     "posted_at": "2024-09-19T09:45:00.000Z"
+  },
+  {
+    "title": "Új  bontatlan Macbook Air Retina M3 13\" 16GB RAM/256GB SSD/magyar bill./apple garacia/Silver",
+    "url": "https://hardverapro.hu/apro/uj_bontatlan_macbook_air_retina_m3_13_2023_16gb_ra/friss.html",
+    "website": "hardverapro",
+    "product_type": "macbook",
+    "description": "Üzletből, apple gyártói garanciával, Új, bontatlan Macbook Air Retina Silver M3 13\" 16GB RAM/256GB SSD/ magyar billentyűzetes",
+    "price": 0,
+    "location": "II. kerület",
+    "posted_at": "2024-12-17T06:16:00.000Z"
+  },
+  {
+    "title": "AKCIÓ !! MacBook Air Retina CTO 13\" M2 / 16 GB RAM / 512 SSD / kevés ciklus",
+    "url": "https://hardverapro.hu/apro/akcio_macbook_air_retina_cto_13_m2_16_gb_ram_512_s/friss.html",
+    "website": "hardverapro",
+    "product_type": "macbook",
+    "description": "Gyári állapotban eladó egy a képen látható konfiguráció, saját dobozában, 93 százalékos akkuval!",
+    "price": 0,
+    "location": "Budapest",
+    "posted_at": "2025-02-22T07:46:00.000Z"
   }
 ]
