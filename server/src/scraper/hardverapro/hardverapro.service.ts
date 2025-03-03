@@ -23,12 +23,13 @@ const titleExcludedWords: (string | RegExp)[] = [
 const privacyPolicySelector = "button:has-text('Elfogadom')";
 const listingSelector = 'li.media';
 const descriptionSelector = 'div.uad > div.uad-content > div > p';
-const priceSelector = '.uad-col.uad-col-title .uad-price span.text-nowrap';
+const priceSelector = '.uad-details > div:nth-child(1) > h2';
 const locationSelector = '.uad-time-location > span:nth-child(1)';
 const titleSelector = '.uad-col.uad-col-title h1 a';
 const listingUrlSelector = 'a.uad-image';
+
 const postedAtSelector =
-  '.uad-time-location.align-items-center > span:nth-child(3)';
+  '.uad-time-location.align-items-center > span:nth-child(2)';
 const offsetNumberSelector = 'li.dropdown.nav-pager > a';
 
 @Injectable()
