@@ -23,7 +23,7 @@ function convertToCSV(array: Prisma.ListingCreateInput[]): string {
 
 /**
  * Tests for running playwright with live data if needed.
- * run tests with `npx playwright test scraper.controller.spec.ts --debug`
+ * run tests with `npx playwright test hardverapro.service.spec.ts --debug`
  */
 test.describe('HardveraproScraperService', () => {
   let hardveraproScraperService: HardveraproScraperService;
