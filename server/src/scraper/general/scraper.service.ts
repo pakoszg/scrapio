@@ -103,6 +103,34 @@ export class ScraperService {
     return price;
   }
 
+  public extractOffsetNumber(textContent: string): string {
+    const textContentSplitted = textContent?.split('-');
+
+    const higherOffsetNumber = textContentSplitted.reduce(
+      (cur: string, acc: string) => {
+        if (Number(acc.trim()) < Number(cur.trim())) {
+          return cur.trim();
+        }
+
+        console.log('acc', acc);
+        return acc ? acc.trim() : cur.trim();
+      },
+    );
+
+    return higherOffsetNumber;
+  }
+
+  public async extractOffsetNumberString(
+    page: Page,
+    selector: string,
+  ): Promise<string> {
+    const text = await page.$(selector);
+    const textContent = (await text?.textContent())?.trim();
+    const higherOffsetNumber = this.extractOffsetNumber(textContent);
+
+    return higherOffsetNumber;
+  }
+
   public async extractLocation(page: Page, selector: string): Promise<string> {
     try {
       await page.waitForSelector(selector);

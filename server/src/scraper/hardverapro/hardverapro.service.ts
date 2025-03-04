@@ -27,7 +27,6 @@ const priceSelector = '.uad-details > div:nth-child(1) > h2';
 const locationSelector = '.uad-time-location > span:nth-child(1)';
 const titleSelector = '.uad-col.uad-col-title h1 a';
 const listingUrlSelector = 'a.uad-image';
-
 const postedAtSelector =
   '.uad-time-location.align-items-center > span:nth-child(2)';
 const offsetNumberSelector = 'li.dropdown.nav-pager > a';
@@ -50,13 +49,10 @@ export class HardveraproScraperService {
 
     await this.scraperService.waitForSelector(page, selector);
 
-    const text = await page.$(selector);
-    const textContent = await text?.textContent();
+    const higherOffsetNumber =
+      await this.scraperService.extractOffsetNumberString(page, selector);
 
-    const textContentSplitted = textContent?.split('-');
-
-    // [ '\n\t\t\t\t\t1 ', ' 100 \n\t\t\t\t' ]
-    return textContentSplitted[1].trim();
+    return higherOffsetNumber;
   }
 
   public async getOffsetNumbers({ url }: { url: string }): Promise<string[]> {
@@ -81,10 +77,9 @@ export class HardveraproScraperService {
       const isOffsetNumberAlreadyInArray =
         offsetStringArray.includes(nextOffsetNumber);
 
-      const isOffsetNumberDivisibleBy100 =
-        parseInt(nextOffsetNumber) % 100 === 0;
+      const offsetDivisibleBy100 = parseInt(nextOffsetNumber) % 100 === 0;
 
-      if (isOffsetNumberAlreadyInArray || isOffsetNumberDivisibleBy100) {
+      if (isOffsetNumberAlreadyInArray || !offsetDivisibleBy100) {
         break;
       }
 

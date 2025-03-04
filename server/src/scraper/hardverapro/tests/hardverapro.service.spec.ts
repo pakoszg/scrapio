@@ -1,46 +1,66 @@
-import { Prisma } from '@prisma/client';
-import { test } from 'playwright/test';
+import { Test, TestingModule } from '@nestjs/testing';
 import { HardveraproScraperService } from '../hardverapro.service';
 import { ScraperService } from '../../general/scraper.service';
+import { Page } from 'playwright';
 
-function convertToCSV(array: Prisma.ListingCreateInput[]): string {
-  const headers = ['title', 'price', 'location', 'url']; // CSV headers
-  const rows = array.map((obj) => [
-    obj.title,
-    obj.url,
-    obj.website,
-    obj.product_type,
-  ]);
-
-  // Combine headers and rows into a CSV format
-  const csv = [
-    headers.join(','), // Join headers with commas
-    ...rows.map((row) => row.join(',')), // Join each row with commas
-  ].join('\n'); // Join everything with newline
-
-  return csv;
-}
-
-/**
- * Tests for running playwright with live data if needed.
- * run tests with `npx playwright test hardverapro.service.spec.ts --debug`
- */
-test.describe('HardveraproScraperService', () => {
+describe('HardveraproScraperService', () => {
   let hardveraproScraperService: HardveraproScraperService;
+  let scraperService: ScraperService;
 
-  test.beforeEach(async () => {
-    const scraperService = new ScraperService();
-    hardveraproScraperService = new HardveraproScraperService(scraperService);
+  // Create mock for Page
+  const mockPage = {
+    goto: jest.fn(),
+    $: jest.fn(),
+  } as unknown as Page;
+
+  // Mock text element
+  const mockTextElement = {
+    textContent: jest.fn(),
+  };
+
+  beforeEach(async () => {
+    const mockScraperService = {
+      acceptPrivacyPolicyPopup: jest.fn(),
+      waitForSelector: jest.fn(),
+      waitForTimeout: jest.fn(),
+      extractPageListings: jest.fn(),
+      extractDescription: jest.fn(),
+      extractPrice: jest.fn(),
+      extractLocation: jest.fn(),
+      extractPostedAt: jest.fn(),
+    };
+
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        HardveraproScraperService,
+        {
+          provide: ScraperService,
+          useValue: mockScraperService,
+        },
+      ],
+    }).compile();
+
+    hardveraproScraperService = module.get<HardveraproScraperService>(
+      HardveraproScraperService,
+    );
+    scraperService = module.get<ScraperService>(ScraperService);
   });
 
-  // test to use with an actual listing
-  test('extract one listing detail from a URL', async () => {
-    const listing = await hardveraproScraperService.extractListingDetailFromUrl(
-      {
-        url: 'https://hardverapro.hu/apro/macbook_pro_m1_pro_16gb_512ssd_14_hu/friss.html',
-      } as Prisma.ListingCreateInput,
-    );
+  it('should be defined', () => {
+    expect(hardveraproScraperService).toBeDefined();
+  });
 
-    console.log(listing);
+  describe('getNextOffsetNumber', () => {
+    it('should return the highest offset number', async () => {});
+
+    it('should handle single number in offset', async () => {
+      const result = await hardveraproScraperService.getNextOffsetNumber(
+        'test-url',
+        mockPage,
+        'selector',
+      );
+
+      expect(result).toBe('100');
+    });
   });
 });
