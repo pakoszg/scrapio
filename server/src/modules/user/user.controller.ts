@@ -18,6 +18,7 @@ const controllerName = 'users';
 export class UserController {
   constructor(private readonly usersService: UserService) {}
 
+  @Public()
   @Post()
   create(@Body() createUserDto: CreateUserDto): Promise<User> {
     return this.usersService.create(createUserDto);

@@ -1,7 +1,8 @@
-import { NestFactory } from '@nestjs/core';
+import { HttpAdapterHost, NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ConsoleLogger } from '@nestjs/common/services';
 import helmet from 'helmet';
+import { PrismaClientExceptionFilter } from './prisma-client-exception/prisma-client-exception.filter';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
@@ -11,6 +12,19 @@ async function bootstrap() {
       prefix: 'Scraper',
     }),
   });
+
+  // const config = new DocumentBuilder()
+  //   .setTitle('Median')
+  //   .setDescription('The Median API description')
+  //   .setVersion('0.1')
+  //   .build();
+
+  // const document = SwaggerModule.createDocument(app, config);
+  // SwaggerModule.setup('api', app, document);
+
+  const { httpAdapter } = app.get(HttpAdapterHost);
+
+  app.useGlobalFilters(new PrismaClientExceptionFilter(httpAdapter));
   app.use(helmet());
   app.enableCors();
   await app.listen(process.env.PORT ?? 9999);
