@@ -1,11 +1,11 @@
 import { Module } from '@nestjs/common';
-import { UserModule } from './user/user.module';
-import { AuthModule } from './auth/auth.module';
+import { UserModule } from './modules/user/user.module';
+import { AuthModule } from './modules/auth/auth.module';
 import { ConfigModule } from '@nestjs/config';
-import { PrismaService } from './prisma/prisma.service';
-import { PrismaModule } from './prisma/primsa.module';
-import { ScraperModule } from './scraper/general/scraper.module';
-import { HardveraproScraperModule } from './scraper/hardverapro/hardverapro.module';
+import { PrismaService } from './modules/prisma/prisma.service';
+import { PrismaModule } from './modules/prisma/primsa.module';
+import { ScraperModule } from './modules/scraper/scraper.module';
+import { HardveraproScraperModule } from './modules/hardverapro/hardverapro.module';
 
 @Module({
   imports: [

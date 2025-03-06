@@ -1,8 +1,9 @@
 import { Controller, HttpStatus, Post, Request, Res } from '@nestjs/common';
 import { Response } from 'express';
 import { defaultHandler } from 'ra-data-simple-prisma';
-import { PrismaService } from '../../prisma/prisma.service';
-import { Public } from 'src/auth/decorators/public.decorator';
+
+import { Public } from '../auth/decorators/public.decorator';
+import { PrismaService } from '../prisma/prisma.service';
 
 @Controller('api')
 export class ScraperController {
@@ -14,8 +15,6 @@ export class ScraperController {
     // check if search is present
     if (req.body.params.filter.where) {
       const prismaModule: keyof typeof this.prisma.listing = req.body.resource;
-
-      console.log('prismaModule', prismaModule);
 
       console.log('Search filter', req.body.params.filter.where);
 

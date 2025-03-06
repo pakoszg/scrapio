@@ -5,8 +5,8 @@ import * as path from 'path';
 import PromisePool from '@supercharge/promise-pool';
 import { Prisma } from '@prisma/client';
 
-import { HardveraproScraperService } from '../scraper/hardverapro/hardverapro.service';
-import { ScraperService } from '../scraper/general/scraper.service';
+import { HardveraproScraperService } from '../modules/hardverapro/hardverapro.service';
+import { ScraperService } from '../modules/scraper/scraper.service';
 
 const skipExistingListings = async ({
   listingUrls,

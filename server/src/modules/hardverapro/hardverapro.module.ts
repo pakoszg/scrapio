@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { HardveraproScraperService } from './hardverapro.service';
-import { ScraperModule } from '../general/scraper.module';
+import { ScraperModule } from '../scraper/scraper.module';
 
 @Module({
   controllers: [],

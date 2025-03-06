@@ -2,7 +2,8 @@ import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import PromisePool from '@supercharge/promise-pool';
 import { chromium, Page } from 'playwright';
-import { ScraperService } from '../general/scraper.service';
+import { ExtractHardveraproListingsParams } from './dto/extractHardverapro.dto';
+import { ScraperService } from '../scraper/scraper.service';
 
 const titleExcludedWords: (string | RegExp)[] = [
   new RegExp('(hib[áa]s)', 'i'), // hibás, hibas
@@ -205,5 +206,40 @@ export class HardveraproScraperService {
     };
 
     return listingDescription;
+  }
+
+  public async extractHardveraproListings({
+    url,
+    productType,
+    numberOfListings,
+  }: ExtractHardveraproListingsParams) {
+    const iterations = new Array<number>(parseInt(numberOfListings));
+
+    console.log('Starting Hardverapo data extraction...');
+    const listingUrls = await this.extractHardveraproListingUrls({
+      url,
+      website: 'hardverapro',
+      productType,
+    });
+
+    // TODO: Query DB for existing listings
+    const remainingListingUrls = listingUrls;
+
+    console.log(
+      `Attempt saving ${numberOfListings} listings from remaining listings.`,
+    );
+
+    await PromisePool.for(iterations)
+      .withConcurrency(1)
+      .process(async (_, index) => {
+        const currentListing = remainingListingUrls[index];
+        const listingDetails =
+          await this.extractListingDetailFromUrl(currentListing);
+
+        // TODO: Save to DB
+        return listingDetails;
+      });
+
+    console.log('Data extraction completed successfully!');
   }
 }
