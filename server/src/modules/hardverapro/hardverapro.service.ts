@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import PromisePool from '@supercharge/promise-pool';
 import { chromium, Page } from 'playwright';
-import { ExtractHardveraproListingsParams } from './dto/extractHardverapro.dto';
+import { ExtractHardveraproListingsParams } from './dto/ExtractHardverapro.dto';
 import { ScraperService } from '../scraper/scraper.service';
 
 const titleExcludedWords: (string | RegExp)[] = [

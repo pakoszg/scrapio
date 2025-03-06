@@ -257,5 +257,35 @@
     "price": 599990,
     "location": "I. kerület",
     "posted_at": null
+  },
+  {
+    "title": "éjfekete 2024-es Apple MacBook Air 13\"  M3  8Gb  256Gb  99%-os akku",
+    "url": "https://hardverapro.hu/apro/ejfekete_2024-es_apple_macbook_air_13_m3_8gb_256gb/friss.html",
+    "website": "hardverapro",
+    "product_type": "macbook",
+    "description": "Kizárólag otthoni (nem munkahelyi) asztali gépként keveset használt, karcmentes, tökéletes állapotú, mint látható az akku állapotából is.",
+    "price": 400000,
+    "location": "Budapest /  Székesfehérvár",
+    "posted_at": null
+  },
+  {
+    "title": "ÚJ Bontatlan Apple Macbook Air 15 3\" M3 8C CPU/10C GPU/16GB/256GB-(MC9G4MG/A) Éjfekete-1 év garancia",
+    "url": "https://hardverapro.hu/apro/uj_bontatlan_apple_macbook_air_15_3_m3_8c_cpu_10c_2/friss.html",
+    "website": "hardverapro",
+    "product_type": "macbook",
+    "description": "Eladó teljesen új 0 perces bontatlan , Apple Macbook Air 15,3\" M3 8C CPU/10C GPU/16GB/256GB - (MC9G4MG/A) típusú laptop ,Éjfekete színben - 1 év gyári Apple garancia , aktiválástól számítva ! MAGYAR gép , magyarországi vásárlás !",
+    "price": 439900,
+    "location": "Budapest",
+    "posted_at": null
+  },
+  {
+    "title": "MacBook Air 13 i5 8GB",
+    "url": "https://hardverapro.hu/apro/macbook_air_13_i5_8gb_2/friss.html",
+    "website": "hardverapro",
+    "product_type": "macbook",
+    "description": "MacBook Air 13”",
+    "price": 90000,
+    "location": "Szeged",
+    "posted_at": "2025-02-24T16:44:00.000Z"
   }
 ]
