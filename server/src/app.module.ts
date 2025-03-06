@@ -6,7 +6,6 @@ import { PrismaService } from './modules/prisma/prisma.service';
 import { PrismaModule } from './modules/prisma/primsa.module';
 import { ScraperModule } from './modules/scraper/scraper.module';
 import { HardveraproScraperModule } from './modules/hardverapro/hardverapro.module';
-import { ArticlesModule } from './articles/articles.module';
 
 @Module({
   imports: [
@@ -16,7 +15,6 @@ import { ArticlesModule } from './articles/articles.module';
     ConfigModule.forRoot(),
     ScraperModule,
     HardveraproScraperModule,
-    ArticlesModule,
   ],
   providers: [PrismaService],
 })
