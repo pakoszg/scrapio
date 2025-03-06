@@ -1,6 +1,9 @@
-
 import * as bcrypt from 'bcrypt';
-import { ConflictException, Injectable, InternalServerErrorException, UnauthorizedException } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  InternalServerErrorException,
+} from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { User, Prisma } from '@prisma/client';
 
@@ -42,7 +45,8 @@ export class UserService {
           password: hashedPassword,
         },
       });
-    } catch (error) { // TODO: make this nicer.
+    } catch (error) {
+      // TODO: make this nicer.
       if (error instanceof Prisma.PrismaClientKnownRequestError) {
         if (error.code === 'P2002') {
           throw new ConflictException('Email already exists');
@@ -62,5 +66,4 @@ export class UserService {
       where,
     });
   }
-
 }

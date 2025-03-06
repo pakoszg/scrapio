@@ -5,18 +5,12 @@ import { Page } from 'playwright';
 
 describe('HardveraproScraperService', () => {
   let hardveraproScraperService: HardveraproScraperService;
-  let scraperService: ScraperService;
 
   // Create mock for Page
   const mockPage = {
     goto: jest.fn(),
     $: jest.fn(),
   } as unknown as Page;
-
-  // Mock text element
-  const mockTextElement = {
-    textContent: jest.fn(),
-  };
 
   beforeEach(async () => {
     const mockScraperService = {
@@ -43,7 +37,6 @@ describe('HardveraproScraperService', () => {
     hardveraproScraperService = module.get<HardveraproScraperService>(
       HardveraproScraperService,
     );
-    scraperService = module.get<ScraperService>(ScraperService);
   });
 
   it('should be defined', () => {

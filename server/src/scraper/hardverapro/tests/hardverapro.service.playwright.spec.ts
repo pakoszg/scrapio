@@ -3,7 +3,8 @@ import { test } from 'playwright/test';
 import { HardveraproScraperService } from '../hardverapro.service';
 import { ScraperService } from '../../general/scraper.service';
 
-function convertToCSV(array: Prisma.ListingCreateInput[]): string {
+// TODO: Move to separate utility module
+export function convertToCSV(array: Prisma.ListingCreateInput[]): string {
   const headers = ['title', 'price', 'location', 'url']; // CSV headers
   const rows = array.map((obj) => [
     obj.title,

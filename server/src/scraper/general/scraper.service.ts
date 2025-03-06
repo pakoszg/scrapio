@@ -1,7 +1,6 @@
-import { Controller, Injectable } from '@nestjs/common';
-import { PrismaClient, Prisma, Listing } from '@prisma/client';
-import PromisePool from '@supercharge/promise-pool';
-import { chromium, ElementHandle, Page } from 'playwright';
+import { Injectable } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
+import { ElementHandle, Page } from 'playwright';
 
 @Injectable()
 export class ScraperService {

@@ -227,5 +227,35 @@
     "price": 0,
     "location": "Budapest",
     "posted_at": "2025-02-22T07:46:00.000Z"
+  },
+  {
+    "title": "Új - MacBook Air 13\" M3 8cCPU/8cGPU / 8GB / 256GB SSD - Space Gray - Bontatlan",
+    "url": "https://hardverapro.hu/apro/uj_macbook_air_13_m3_8ccpu_8cgpu_8gb_256gb_ssd_spa/friss.html",
+    "website": "hardverapro",
+    "product_type": "macbook",
+    "description": "MacBook Air 13\" M3 8cCPU/8cGPU / 8GB / 256GB SSD - Space GrayÚj, bontatlan termék!Magyar billentyűzettel!Apple M3 chip 8 magos CPU‑val, 8 magos GPU‑val és 16 magos Neural Engine‑nel8 GB egyesített memória256 GB-os SSD-tároló13,6 hüvelykes Liquid Retina kijelző True Tone technológiával²1080p felbontású FaceTime HD‑kameraMagSafe 3 töltőportKét Thunderbolt / USB 4 portHáttér-világítású Magic Keyboard Touch ID‑val – magyar1 év hivatalos Apple garanciával!!Beszámításra/cserére nincs lehetőség!!!",
+    "price": 359990,
+    "location": "Budapest",
+    "posted_at": null
+  },
+  {
+    "title": "13 3\" Apple MacBook Air Retina 2019 eladó! Intel Core i5 / 8GB RAM / 128GB SSD!",
+    "url": "https://hardverapro.hu/apro/13_3_apple_macbook_air_retina_2019_elado_intel_cor_2/friss.html",
+    "website": "hardverapro",
+    "product_type": "macbook",
+    "description": "Eladó a címben említett és a képeken látható 13,3 colos retina Apple Macbook Air 2019.",
+    "price": 89000,
+    "location": "XVII. kerület",
+    "posted_at": null
+  },
+  {
+    "title": "MacSzerez.com - 2022 MacBook Air 13 M2 CTO / 24GB / 1TB SSD / Midnight / Garancia",
+    "url": "https://hardverapro.hu/apro/macszerez_com_2018_macbook_pro_15_retina_i7_2_6ghz_4/friss.html",
+    "website": "hardverapro",
+    "product_type": "macbook",
+    "description": "Eladó egy csúcskonfigurációs 2022-es MacBook Air 13\" Éjfekete színben. Makulátlan állapot és kifogástalan működés. Gyári tartozékaival, együtt.",
+    "price": 599990,
+    "location": "I. kerület",
+    "posted_at": null
   }
 ]

@@ -1,7 +1,7 @@
-import { Controller, Injectable } from '@nestjs/common';
-import { PrismaClient, Prisma, Listing } from '@prisma/client';
+import { Injectable } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import PromisePool from '@supercharge/promise-pool';
-import { chromium, ElementHandle, Page } from 'playwright';
+import { chromium, Page } from 'playwright';
 import { ScraperService } from '../general/scraper.service';
 
 const titleExcludedWords: (string | RegExp)[] = [
