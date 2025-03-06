@@ -1,9 +1,13 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { ElementHandle, Page } from 'playwright';
 
 @Injectable()
 export class ScraperService {
+  private readonly logger = new Logger(ScraperService.name, {
+    timestamp: true,
+  });
+
   public checkIfExcluded = (
     title: string,
     excludedWords: (string | RegExp)[],
@@ -26,7 +30,7 @@ export class ScraperService {
       await button.click();
     } catch (error) {
       // Button not found, continue with the process
-      console.log('Privacy policy button not found, continuing...');
+      this.logger.log('Privacy policy button not found, continuing...');
       return;
     }
   }
@@ -43,7 +47,7 @@ export class ScraperService {
     try {
       await listing.waitForSelector(selector);
     } catch (error) {
-      console.log(
+      this.logger.log(
         `waitForSelector() error waiting for selector ${selector}`,
         error,
       );
@@ -111,7 +115,7 @@ export class ScraperService {
           return cur.trim();
         }
 
-        console.log('acc', acc);
+        this.logger.log('acc', acc);
         return acc ? acc.trim() : cur.trim();
       },
     );
@@ -175,13 +179,13 @@ export class ScraperService {
     try {
       await page.waitForSelector(listingSelector, { timeout: 1000 });
     } catch (error) {
-      console.log(
+      this.logger.log(
         `extractPageListings() error waiting for selector ${listingSelector}`,
         error,
       );
     }
 
-    console.log(
+    this.logger.log(
       'extractPageListings() starting to extract listings from:',
       url,
     );
@@ -194,7 +198,7 @@ export class ScraperService {
       const isExcluded = this.checkIfExcluded(title, titleExcludedWords);
 
       if (isExcluded) {
-        console.log(
+        this.logger.log(
           `extractPageListings() Title contains excluded word, skipping listing`,
           title,
         );

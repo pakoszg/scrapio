@@ -3,12 +3,17 @@ import {
   ConflictException,
   Injectable,
   InternalServerErrorException,
+  Logger,
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { User, Prisma } from '@prisma/client';
 
 @Injectable()
 export class UserService {
+  private readonly logger = new Logger(UserService.name, {
+    timestamp: true,
+  });
+
   constructor(private prisma: PrismaService) {}
 
   async user(
@@ -39,6 +44,8 @@ export class UserService {
   async create(data: Prisma.UserCreateInput): Promise<User> {
     const hashedPassword = await bcrypt.hash(data.password, 10);
     try {
+      this.logger.log('Creating user', data);
+
       return await this.prisma.user.create({
         data: {
           ...data,
@@ -46,6 +53,8 @@ export class UserService {
         },
       });
     } catch (error) {
+      this.logger.log('Error creating user', error);
+
       // TODO: make this nicer.
       if (error instanceof Prisma.PrismaClientKnownRequestError) {
         if (error.code === 'P2002') {
@@ -61,6 +70,8 @@ export class UserService {
     data: Prisma.UserUpdateInput;
   }): Promise<User> {
     const { where, data } = params;
+
+    this.logger.log('Updating user', { where, data });
     return this.prisma.user.update({
       data,
       where,

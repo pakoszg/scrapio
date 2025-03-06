@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import PromisePool from '@supercharge/promise-pool';
 import { chromium, Page } from 'playwright';
@@ -34,6 +34,10 @@ const offsetNumberSelector = 'li.dropdown.nav-pager > a';
 
 @Injectable()
 export class HardveraproScraperService {
+  private readonly logger = new Logger(HardveraproScraperService.name, {
+    timestamp: true,
+  });
+
   constructor(private readonly scraperService: ScraperService) {}
 
   public async getNextOffsetNumber(
@@ -84,7 +88,7 @@ export class HardveraproScraperService {
         break;
       }
 
-      console.log(
+      this.logger.log(
         'getOffsetNumbers() found next offset number:',
         nextOffsetNumber,
       );
@@ -93,7 +97,7 @@ export class HardveraproScraperService {
       offsetStringArray.push(nextOffsetNumber);
     }
 
-    console.log(
+    this.logger.log(
       'getOffsetNumbers() found following offset numbers:',
       offsetStringArray.join(', '),
     );
@@ -143,7 +147,7 @@ export class HardveraproScraperService {
           productType,
         });
 
-        console.log(
+        this.logger.log(
           `extractPageListings() extracted ${results.length} listings with offset ${offsetNumber}`,
         );
 
@@ -155,7 +159,7 @@ export class HardveraproScraperService {
 
     const flatResults = results.flat();
 
-    console.log(
+    this.logger.log(
       `extractHardveraproListingUrls() extracted total ${flatResults.length} listings`,
     );
 
@@ -165,7 +169,7 @@ export class HardveraproScraperService {
   public async extractListingDetailFromUrl(
     listing: Prisma.ListingCreateInput,
   ): Promise<Partial<Prisma.ListingCreateInput>> {
-    console.log(
+    this.logger.log(
       `extractListingDetailFromUrl() starting to extract details from ${listing.url}`,
     );
 
@@ -215,7 +219,7 @@ export class HardveraproScraperService {
   }: ExtractHardveraproListingsParams) {
     const iterations = new Array<number>(parseInt(numberOfListings));
 
-    console.log('Starting Hardverapo data extraction...');
+    this.logger.log('Starting Hardverapo data extraction...');
     const listingUrls = await this.extractHardveraproListingUrls({
       url,
       website: 'hardverapro',
@@ -225,7 +229,7 @@ export class HardveraproScraperService {
     // TODO: Query DB for existing listings
     const remainingListingUrls = listingUrls;
 
-    console.log(
+    this.logger.log(
       `Attempt saving ${numberOfListings} listings from remaining listings.`,
     );
 
@@ -240,6 +244,6 @@ export class HardveraproScraperService {
         return listingDetails;
       });
 
-    console.log('Data extraction completed successfully!');
+    this.logger.log('Data extraction completed successfully!');
   }
 }

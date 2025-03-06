@@ -6,7 +6,9 @@ import helmet from 'helmet';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     logger: new ConsoleLogger({
+      timestamp: true,
       json: true,
+      prefix: 'Scraper',
     }),
   });
   app.use(helmet());
