@@ -115,7 +115,6 @@ export class ScraperService {
           return cur.trim();
         }
 
-        this.logger.log('acc', acc);
         return acc ? acc.trim() : cur.trim();
       },
     );
@@ -150,7 +149,14 @@ export class ScraperService {
   public async extractPostedAt(page: Page, selector: string): Promise<Date> {
     const postedAtElement = await page.$(selector);
     const postedAtText = (await postedAtElement?.textContent()) || '';
+
     const postedAt = new Date(postedAtText);
+
+    if (isNaN(postedAt.getTime())) {
+      this.logger.log('extractPostedAt() postedAt is NaN, returning null');
+      return null;
+    }
+
     return postedAt;
   }
 

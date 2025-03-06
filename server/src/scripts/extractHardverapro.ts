@@ -7,26 +7,26 @@ import { Prisma } from '@prisma/client';
 
 import { HardveraproScraperService } from '../modules/hardverapro/hardverapro.service';
 import { ScraperService } from '../modules/scraper/scraper.service';
+import { ListingsService } from '../modules/listings/listings.service';
+import { PrismaService } from '../modules/prisma/prisma.service';
 
-const skipExistingListings = async ({
-  listingUrls,
-  outputFilePath,
+export const skipExistingListings = async ({
+  scrapedListings,
+  listingsService,
 }: {
-  listingUrls: Prisma.ListingCreateInput[];
-  outputFilePath: string;
+  scrapedListings: Prisma.ListingCreateInput[];
+  listingsService: ListingsService;
 }) => {
-  const data = fs.readFileSync(outputFilePath, 'utf8');
-  const jsonArray: Prisma.ListingCreateInput[] = JSON.parse(data || '[]');
-  const existingListingUrls = listingUrls.filter((listing) =>
-    jsonArray.some(({ url }) => url === listing.url),
-  );
+  const scrapedListingUrls = scrapedListings.map((l) => l.url);
+  const listingsInDB = await listingsService.findMany(scrapedListingUrls);
 
   console.log(
-    `Skipping saving ${existingListingUrls.length} existing listings in database`,
+    `Skipping saving ${listingsInDB.length} existing listings in database`,
   );
 
-  const remainingListingUrls = listingUrls.filter(
-    (listing) => !existingListingUrls.includes(listing),
+  const remainingListingUrls = scrapedListings.filter(
+    (listing) =>
+      !listingsInDB.some((dbListing) => dbListing.url === listing.url),
   );
 
   return remainingListingUrls;
@@ -47,6 +47,8 @@ async function extractHardverapro(url: string, numberOfListings: string) {
   const hardveraproScraperService = new HardveraproScraperService(
     scraperService,
   );
+  const prisma = new PrismaService();
+  const listingsService = new ListingsService(prisma);
   const outputFilePath = path.resolve(__dirname, 'hardverapro-data.json');
 
   // Initialize the output file if it doesn't exist
@@ -56,17 +58,19 @@ async function extractHardverapro(url: string, numberOfListings: string) {
 
   try {
     console.log('Starting Hardverapo data extraction...');
-    const listingUrls =
+    const scrapedListings =
       await hardveraproScraperService.extractHardveraproListingUrls({
         url,
-        website: 'hardverapro',
+        website: 'hardverapro.hu',
         productType: 'macbook',
       });
 
     const remainingListingUrls = await skipExistingListings({
-      listingUrls,
-      outputFilePath,
+      scrapedListings,
+      listingsService,
     });
+
+    console.log(remainingListingUrls[0]);
 
     console.log(
       `Attempt saving ${numberOfListings} listings from remaining ${remainingListingUrls.length}.`,
@@ -74,23 +78,39 @@ async function extractHardverapro(url: string, numberOfListings: string) {
 
     await PromisePool.for(iterations)
       .withConcurrency(1)
+      .handleError((error) => {
+        console.error('Error processing listing:', error);
+      })
       .process(async (_, index) => {
+        if (!remainingListingUrls[index]) {
+          console.log(`No listing found at index ${index}`);
+          return;
+        }
+
         const currentListing = remainingListingUrls[index];
+        console.log(
+          `Processing listing ${index + 1}/${iterations.length}: ${currentListing.url}`,
+        );
+
         const listingDetails =
           await hardveraproScraperService.extractListingDetailFromUrl(
             currentListing,
           );
 
-        // Read current data synchronously to avoid race conditions
-        try {
-          const data = fs.readFileSync(outputFilePath, 'utf8');
-          let jsonArray = JSON.parse(data || '[]');
-          jsonArray.push(listingDetails);
+        console.log(
+          `Extracted details for ${listingDetails.url}, attempting to save...`,
+        );
 
-          fs.writeFileSync(outputFilePath, JSON.stringify(jsonArray, null, 2));
-        } catch (error) {
-          console.error(`Error updating data file: ${error}`);
-        }
+        // Log the listing details to check for missing required fields
+        console.log(
+          'Listing details:',
+          JSON.stringify({
+            url: listingDetails.url,
+            title: listingDetails.title,
+          }),
+        );
+
+        await listingsService.create(listingDetails);
       });
 
     console.log('Data extraction completed successfully!');

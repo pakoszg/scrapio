@@ -10,13 +10,17 @@ export class ListingsService {
 
   constructor(private readonly prisma: PrismaService) {}
 
-  create(listing: Prisma.ListingCreateInput) {
+  async create(
+    listing: Prisma.ListingCreateInput,
+  ): Promise<Prisma.ListingCreateInput> {
     this.logger.log('Creating listing', listing);
 
-    return this.prisma.listing.create({ data: listing });
+    const createdListing = await this.prisma.listing.create({ data: listing });
+
+    return createdListing;
   }
 
-  findOne(id: string) {
-    return this.prisma.listing.findUnique({ where: { id } });
+  findMany(urls: string[]) {
+    return this.prisma.listing.findMany({ where: { url: { in: urls } } });
   }
 }

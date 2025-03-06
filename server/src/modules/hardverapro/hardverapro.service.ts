@@ -168,7 +168,7 @@ export class HardveraproScraperService {
 
   public async extractListingDetailFromUrl(
     listing: Prisma.ListingCreateInput,
-  ): Promise<Partial<Prisma.ListingCreateInput>> {
+  ): Promise<Prisma.ListingCreateInput> {
     this.logger.log(
       `extractListingDetailFromUrl() starting to extract details from ${listing.url}`,
     );
@@ -201,7 +201,7 @@ export class HardveraproScraperService {
     await page.close();
     await browser.close();
 
-    const listingDescription: Partial<Prisma.ListingCreateInput> = {
+    const listingDescription: Prisma.ListingCreateInput = {
       ...listing,
       description,
       price,
