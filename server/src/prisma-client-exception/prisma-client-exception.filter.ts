@@ -21,7 +21,6 @@ export class PrismaClientExceptionFilter extends BaseExceptionFilter {
 
     switch (exception.code) {
       // Record already exists error
-
       case 'P2002': {
         this.logger.log(message);
         const status = HttpStatus.CONFLICT;

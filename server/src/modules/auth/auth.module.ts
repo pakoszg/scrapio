@@ -6,9 +6,11 @@ import { ConfigModule } from '@nestjs/config';
 import { AuthGuard } from './auth.guard';
 import { APP_GUARD } from '@nestjs/core';
 import { UserModule } from '../user/user.module';
+import { PrismaModule } from '../prisma/primsa.module';
 
 @Module({
   imports: [
+    PrismaModule,
     ConfigModule.forRoot(),
     UserModule,
     JwtModule.register({

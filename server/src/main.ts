@@ -3,6 +3,7 @@ import { AppModule } from './app.module';
 import { ConsoleLogger } from '@nestjs/common/services';
 import helmet from 'helmet';
 import { PrismaClientExceptionFilter } from './prisma-client-exception/prisma-client-exception.filter';
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
@@ -13,14 +14,14 @@ async function bootstrap() {
     }),
   });
 
-  // const config = new DocumentBuilder()
-  //   .setTitle('Median')
-  //   .setDescription('The Median API description')
-  //   .setVersion('0.1')
-  //   .build();
+  const config = new DocumentBuilder()
+    .setTitle('Scraper')
+    .setDescription('The Scraper API description')
+    .setVersion('0.1')
+    .build();
 
-  // const document = SwaggerModule.createDocument(app, config);
-  // SwaggerModule.setup('api', app, document);
+  const document = SwaggerModule.createDocument(app, config);
+  SwaggerModule.setup('api', app, document);
 
   const { httpAdapter } = app.get(HttpAdapterHost);
 
