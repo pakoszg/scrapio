@@ -29,6 +29,14 @@ export const ListingList = ({
       filters={filters}
       filter={filter}
       sort={{ field: 'posted_at', order: 'DESC' }}
+      sx={{
+        '& .MuiTableCell-root': {
+          whiteSpace: 'nowrap',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+          maxWidth: '200px',
+        },
+      }}
     >
       <Datagrid bulkActionButtons={false}>
         <DateField source='posted_at' />

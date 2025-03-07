@@ -9,6 +9,7 @@ import { Route } from 'react-router-dom';
 
 import { CustomLayout } from './layout/Layout';
 import { ListingList } from './pages/hardverapro/ListingList';
+import listings from './pages/hardverapro';
 
 const App = () => (
   <Admin
@@ -16,7 +17,7 @@ const App = () => (
     dashboard={undefined}
     layout={CustomLayout}
   >
-    <Resource name='listing' list={ListingList} />
+    <Resource name='listing' {...listings} />
     <CustomRoutes>
       <Route
         path='/macbook_air'
