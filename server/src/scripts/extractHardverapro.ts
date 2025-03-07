@@ -68,7 +68,7 @@ async function extractHardverapro(url: string, numberOfListings: string) {
       await hardveraproScraperService.extractHardveraproListingUrls({
         url,
         website: 'hardverapro.hu',
-        productType: 'macbook',
+        productType: 'macbook_pro',
       });
 
     const remainingListingUrls = await skipExistingListings({
