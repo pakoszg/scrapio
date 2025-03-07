@@ -164,10 +164,7 @@ export class HardveraproScraperService {
 
     const flatResults = results.flat();
 
-    this.logger.log(
-      `Extracted total ${flatResults.length} listings`,
-      JSON.stringify(flatResults),
-    );
+    this.logger.log(`Extracted total ${flatResults.length} listings`);
 
     return flatResults;
   }
