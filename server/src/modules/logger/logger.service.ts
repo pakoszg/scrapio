@@ -15,17 +15,17 @@ export class DatabaseLogger extends ConsoleLogger {
       level: 'log',
       message,
       data,
-      serviceName: this.context,
+      context: this.context,
     });
   }
 
-  override error(message: any, data?: string) {
+  override async error(message: any, data?: string) {
     super.error(message);
     this.saveLogToDatabase({
       level: 'error',
       message,
       data,
-      serviceName: this.context,
+      context: this.context,
     });
   }
 
@@ -35,17 +35,17 @@ export class DatabaseLogger extends ConsoleLogger {
       level: 'warn',
       message,
       data,
-      serviceName: this.context,
+      context: this.context,
     });
   }
 
-  override debug(message: any, data?: string) {
+  override async debug(message: any, data?: string) {
     super.debug(message);
     this.saveLogToDatabase({
       level: 'debug',
       message,
       data,
-      serviceName: this.context,
+      context: this.context,
     });
   }
 
@@ -55,7 +55,7 @@ export class DatabaseLogger extends ConsoleLogger {
       level: 'verbose',
       message,
       data,
-      serviceName: this.context,
+      context: this.context,
     });
   }
 
@@ -63,22 +63,22 @@ export class DatabaseLogger extends ConsoleLogger {
     level,
     message,
     data,
-    serviceName,
+    context,
   }: {
     level: string;
     message: any;
     data?: string;
-    serviceName?: string;
+    context?: string;
   }) {
     const messageStr =
       typeof message === 'object' ? JSON.stringify(message) : String(message);
 
-    this.prisma.log.create({
+    await this.prisma.log.create({
       data: {
         level,
         message: messageStr,
         data,
-        service_name: serviceName,
+        context,
         timestamp: new Date(),
       },
     });
