@@ -90,7 +90,7 @@ export class ScraperService {
 
     const descriptionElement = await page.$(selector);
     const description = (await descriptionElement?.textContent()) || '';
-    return description;
+    return description.trim();
   }
 
   public async extractPrice(page: Page, selector: string): Promise<number> {
