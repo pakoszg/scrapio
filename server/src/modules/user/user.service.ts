@@ -1,15 +1,17 @@
 import * as bcrypt from 'bcrypt';
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { User, Prisma } from '@prisma/client';
+import { DatabaseLogger } from '../logger/logger.service';
 
 @Injectable()
 export class UserService {
-  private readonly logger = new Logger(UserService.name, {
-    timestamp: true,
-  });
-
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private readonly logger: DatabaseLogger,
+  ) {
+    this.logger.setContext(UserService.name);
+  }
 
   async user(
     userWhereUniqueInput: Prisma.UserWhereUniqueInput,
@@ -38,7 +40,7 @@ export class UserService {
 
   async create(data: Prisma.UserCreateInput): Promise<User> {
     const hashedPassword = await bcrypt.hash(data.password, 10);
-    this.logger.log('Creating user', data);
+    this.logger.log('Creating user', JSON.stringify(data));
 
     return await this.prisma.user.create({
       data: {
@@ -54,7 +56,7 @@ export class UserService {
   }): Promise<User> {
     const { where, data } = params;
 
-    this.logger.log('Updating user', { where, data });
+    this.logger.log(`Updating user ${where.id}: ${JSON.stringify(data)}`);
     return this.prisma.user.update({
       data,
       where,

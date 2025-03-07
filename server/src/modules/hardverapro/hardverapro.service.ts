@@ -1,9 +1,10 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import PromisePool from '@supercharge/promise-pool';
 import { chromium, Page } from 'playwright';
 import { ExtractHardveraproListingsParams } from './dto/ExtractHardverapro.dto';
 import { ScraperService } from '../scraper/scraper.service';
+import { DatabaseLogger } from '../logger/logger.service';
 
 const titleExcludedWords: (string | RegExp)[] = [
   new RegExp('(hib[áa]s)', 'i'), // hibás, hibas
@@ -23,22 +24,22 @@ const titleExcludedWords: (string | RegExp)[] = [
 
 const privacyPolicySelector = "button:has-text('Elfogadom')";
 const listingSelector = 'li.media';
-const descriptionSelector = 'div.uad > div.uad-content > div > p';
+const descriptionSelector = 'div.uad-content > div';
 const priceSelector = '.uad-details > div:nth-child(1) > h2';
 const locationSelector = '.uad-time-location > span:nth-child(1)';
 const titleSelector = '.uad-col.uad-col-title h1 a';
 const listingUrlSelector = 'a.uad-image';
-const postedAtSelector =
-  '.uad-time-location.align-items-center > span:nth-child(2)';
+const postedAtSelector = 'span[data-original-title="Feladás időpontja"]';
 const offsetNumberSelector = 'li.dropdown.nav-pager > a';
 
 @Injectable()
 export class HardveraproScraperService {
-  private readonly logger = new Logger(HardveraproScraperService.name, {
-    timestamp: true,
-  });
-
-  constructor(private readonly scraperService: ScraperService) {}
+  constructor(
+    private readonly scraperService: ScraperService,
+    private readonly logger: DatabaseLogger,
+  ) {
+    this.logger.setContext(HardveraproScraperService.name);
+  }
 
   public async getNextOffsetNumber(
     url: string,
@@ -89,7 +90,7 @@ export class HardveraproScraperService {
       }
 
       this.logger.log(
-        'getOffsetNumbers() found next offset number:',
+        `Found next offset number: ${nextOffsetNumber}`,
         nextOffsetNumber,
       );
 
@@ -98,8 +99,8 @@ export class HardveraproScraperService {
     }
 
     this.logger.log(
-      'getOffsetNumbers() found following offset numbers:',
-      offsetStringArray.join(', '),
+      `Found following offset numbers: ${JSON.stringify(offsetStringArray)}`,
+      JSON.stringify(offsetStringArray),
     );
 
     return offsetStringArray;
@@ -124,7 +125,10 @@ export class HardveraproScraperService {
     const { results } = await PromisePool.for(pageOffsetNumbers)
       .withConcurrency(1)
       .handleError((error) => {
-        console.error('Error processing offset number', error);
+        this.logger.error(
+          `Error processing offset number: ${error}`,
+          JSON.stringify(error),
+        );
       })
       .process(async (offsetNumber) => {
         const urlObject = new URL(url);
@@ -148,7 +152,8 @@ export class HardveraproScraperService {
         });
 
         this.logger.log(
-          `extractPageListings() extracted ${results.length} listings with offset ${offsetNumber}`,
+          `Extracted ${results.length} listings with offset ${offsetNumber}`,
+          JSON.stringify(results),
         );
 
         await page.close();
@@ -160,7 +165,8 @@ export class HardveraproScraperService {
     const flatResults = results.flat();
 
     this.logger.log(
-      `extractHardveraproListingUrls() extracted total ${flatResults.length} listings`,
+      `Extracted total ${flatResults.length} listings`,
+      JSON.stringify(flatResults),
     );
 
     return flatResults;
@@ -170,7 +176,8 @@ export class HardveraproScraperService {
     listing: Prisma.ListingCreateInput,
   ): Promise<Prisma.ListingCreateInput> {
     this.logger.log(
-      `extractListingDetailFromUrl() starting to extract details from ${listing.url}`,
+      `Starting to extract details from ${listing.url}`,
+      JSON.stringify(listing),
     );
 
     const browser = await chromium.launch({ headless: true });
@@ -208,6 +215,14 @@ export class HardveraproScraperService {
       location,
       posted_at: postedAt,
     };
+
+    this.logger.log(
+      `Extracted details from listing.`,
+      JSON.stringify({
+        url: listingDescription.url,
+        title: listingDescription.title,
+      }),
+    );
 
     return listingDescription;
   }

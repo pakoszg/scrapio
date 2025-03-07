@@ -9,6 +9,7 @@ import { HardveraproScraperService } from '../modules/hardverapro/hardverapro.se
 import { ScraperService } from '../modules/scraper/scraper.service';
 import { ListingsService } from '../modules/listings/listings.service';
 import { PrismaService } from '../modules/prisma/prisma.service';
+import { DatabaseLogger } from '../modules/logger/logger.service';
 
 export const skipExistingListings = async ({
   scrapedListings,
@@ -42,13 +43,18 @@ export const skipExistingListings = async ({
  */
 async function extractHardverapro(url: string, numberOfListings: string) {
   const iterations = new Array<number>(parseInt(numberOfListings));
+  const prisma = new PrismaService();
 
-  const scraperService = new ScraperService();
+  const scraperService = new ScraperService(new DatabaseLogger(prisma));
   const hardveraproScraperService = new HardveraproScraperService(
     scraperService,
+    new DatabaseLogger(prisma),
   );
-  const prisma = new PrismaService();
-  const listingsService = new ListingsService(prisma);
+
+  const listingsService = new ListingsService(
+    prisma,
+    new DatabaseLogger(prisma),
+  );
   const outputFilePath = path.resolve(__dirname, 'hardverapro-data.json');
 
   // Initialize the output file if it doesn't exist
@@ -96,19 +102,6 @@ async function extractHardverapro(url: string, numberOfListings: string) {
           await hardveraproScraperService.extractListingDetailFromUrl(
             currentListing,
           );
-
-        console.log(
-          `Extracted details for ${listingDetails.url}, attempting to save...`,
-        );
-
-        // Log the listing details to check for missing required fields
-        console.log(
-          'Listing details:',
-          JSON.stringify({
-            url: listingDetails.url,
-            title: listingDetails.title,
-          }),
-        );
 
         await listingsService.create(listingDetails);
       });

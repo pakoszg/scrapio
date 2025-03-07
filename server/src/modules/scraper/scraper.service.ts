@@ -1,12 +1,13 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { ElementHandle, Page } from 'playwright';
+import { DatabaseLogger } from '../logger/logger.service';
 
 @Injectable()
 export class ScraperService {
-  private readonly logger = new Logger(ScraperService.name, {
-    timestamp: true,
-  });
+  constructor(private readonly logger: DatabaseLogger) {
+    this.logger.setContext(ScraperService.name);
+  }
 
   public checkIfExcluded = (
     title: string,
@@ -48,8 +49,7 @@ export class ScraperService {
       await listing.waitForSelector(selector);
     } catch (error) {
       this.logger.log(
-        `waitForSelector() error waiting for selector ${selector}`,
-        error,
+        `waitForSelector() error waiting for selector ${selector}: ${JSON.stringify(error)}`,
       );
     }
   }
@@ -147,9 +147,8 @@ export class ScraperService {
   }
 
   public async extractPostedAt(page: Page, selector: string): Promise<Date> {
-    const postedAtElement = await page.$(selector);
-    const postedAtText = (await postedAtElement?.textContent()) || '';
-
+    const postedAtElement = page.locator(selector);
+    const postedAtText = await postedAtElement.textContent();
     const postedAt = new Date(postedAtText);
 
     if (isNaN(postedAt.getTime())) {
@@ -186,14 +185,12 @@ export class ScraperService {
       await page.waitForSelector(listingSelector, { timeout: 1000 });
     } catch (error) {
       this.logger.log(
-        `extractPageListings() error waiting for selector ${listingSelector}`,
-        error,
+        `extractPageListings() error waiting for selector ${listingSelector}: ${JSON.stringify(error)}`,
       );
     }
 
     this.logger.log(
-      'extractPageListings() starting to extract listings from:',
-      url,
+      `extractPageListings() starting to extract listings from: ${url}`,
     );
 
     const listingsArray = await page.$$(listingSelector);
@@ -205,8 +202,7 @@ export class ScraperService {
 
       if (isExcluded) {
         this.logger.log(
-          `extractPageListings() Title contains excluded word, skipping listing`,
-          title,
+          `extractPageListings() Title contains excluded word, skipping listing: ${title}`,
         );
         continue;
       }

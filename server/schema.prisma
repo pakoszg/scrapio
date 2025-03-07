@@ -58,4 +58,16 @@ model ProductScoring {
   @@map("product_scorings")
 }
 
-
+model Log {
+  id            String   @id @default(uuid()) @db.Uuid
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+  deleted       Boolean  @default(false)
+  message       String
+  level         String
+  context       String?
+  data          String?
+  service_name  String?
+  timestamp     DateTime
+  @@map("logs")
+}

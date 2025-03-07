@@ -1,18 +1,15 @@
 import { HttpAdapterHost, NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
-import { ConsoleLogger } from '@nestjs/common/services';
 import helmet from 'helmet';
 import { PrismaClientExceptionFilter } from './prisma-client-exception/prisma-client-exception.filter';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { DatabaseLogger } from './modules/logger/logger.service';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule, {
-    logger: new ConsoleLogger({
-      timestamp: true,
-      json: true,
-      prefix: 'Scraper',
-    }),
-  });
+  const app = await NestFactory.create(AppModule);
+
+  const logger = app.get(DatabaseLogger);
+  app.useLogger(logger);
 
   const config = new DocumentBuilder()
     .setTitle('Scraper')

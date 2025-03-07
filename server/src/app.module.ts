@@ -7,7 +7,7 @@ import { PrismaModule } from './modules/prisma/primsa.module';
 import { ScraperModule } from './modules/scraper/scraper.module';
 import { HardveraproScraperModule } from './modules/hardverapro/hardverapro.module';
 import { ListingsModule } from './modules/listings/listings.module';
-
+import { LoggerModule } from './modules/logger/logger.module';
 @Module({
   imports: [
     UserModule,
@@ -17,6 +17,7 @@ import { ListingsModule } from './modules/listings/listings.module';
     ScraperModule,
     HardveraproScraperModule,
     ListingsModule,
+    LoggerModule,
   ],
   providers: [PrismaService],
 })

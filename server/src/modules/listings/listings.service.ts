@@ -1,19 +1,24 @@
-import { Injectable, Logger } from '@nestjs/common';
-import { PrismaService } from '../prisma/prisma.service';
+import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
+import { PrismaService } from '../prisma/prisma.service';
+import { DatabaseLogger } from '../logger/logger.service';
 
 @Injectable()
 export class ListingsService {
-  private readonly logger = new Logger(ListingsService.name, {
-    timestamp: true,
-  });
-
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly logger: DatabaseLogger,
+  ) {
+    this.logger.setContext(ListingsService.name);
+  }
 
   async create(
     listing: Prisma.ListingCreateInput,
   ): Promise<Prisma.ListingCreateInput> {
-    this.logger.log('Creating listing', listing);
+    this.logger.log(
+      `Creating listing ${JSON.stringify(listing)}`,
+      JSON.stringify(listing),
+    );
 
     const createdListing = await this.prisma.listing.create({ data: listing });
 
