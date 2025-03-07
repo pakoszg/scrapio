@@ -13,7 +13,7 @@ export class ScraperController {
   @Post('*path')
   async handler(@Request() req: any, @Res() res: Response) {
     // check if search is present
-    if (req.body.params.filter.where) {
+    if (req.body?.params?.filter?.where) {
       const prismaModule: keyof typeof this.prisma.listing = req.body.resource;
 
       console.log('Search filter', req.body.params.filter.where);
