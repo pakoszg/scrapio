@@ -64,7 +64,7 @@ const Pagination: React.FC<PaginationProps> = ({
   const variantClasses = {
     default: {
       container:
-        'bg-gray-100/50 dark:bg-dark-900/5 rounded-lg p-1 shadow-sm dark:shadow-lg dark:shadow-dark-700/30',
+        'bg-gray-100/50 dark:bg-dark-900/5 rounded-lg p-1 shadow-sm dark:shadow-none',
       active: 'bg-gray-300 dark:bg-dark-800 text-dark-900 dark:text-white',
       inactive:
         'text-dark-700 dark:text-dark-300 hover:text-dark-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-dark-900/40',

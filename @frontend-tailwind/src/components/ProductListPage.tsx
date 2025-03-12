@@ -167,7 +167,7 @@ const ProductListPage = ({
       </div>
 
       {/* Search and Filter Controls with improved clarity and feedback */}
-      <div className='mb-6 bg-white dark:bg-dark-800 backdrop-blur-sm rounded-xl p-4 shadow-md border border-gray-200/30 dark:border-dark-800/30 transition-colors duration-200'>
+      <div className='mb-6 bg-white dark:bg-dark-800 backdrop-blur-sm rounded-xl p-4 shadow-md dark:shadow-none border border-gray-200/30 dark:border-dark-800/30 transition-colors duration-200'>
         <div className='flex flex-col md:flex-row gap-3 items-start md:items-center mb-4'>
           {/* Search with visual feedback */}
           <div
@@ -215,6 +215,7 @@ const ProductListPage = ({
             aria-expanded={showFilters}
             aria-controls='filter-panel'
             icon={<AdjustmentsHorizontalIcon className='h-5 w-5' />}
+            className='dark:shadow-none'
           >
             Filters
             {activeFilterCount > 0 && (
@@ -328,6 +329,7 @@ const ProductListPage = ({
                 size='sm'
                 onClick={clearFilters}
                 aria-label='Clear all filters'
+                className='dark:shadow-none'
               >
                 Clear All Filters
               </Button>
@@ -361,7 +363,7 @@ const ProductListPage = ({
         </p>
 
         {/* Top pagination */}
-        <div className='bg-gray-100/50 dark:bg-dark-900/5 rounded-lg p-1 shadow-sm dark:shadow-lg dark:shadow-purple-900/20 transition-colors duration-200'>
+        <div className='bg-gray-100/50 dark:bg-dark-900/5 rounded-lg p-1 shadow-sm dark:shadow-none transition-colors duration-200'>
           {totalPages > 1 && (
             <Pagination
               currentPage={currentPage}
@@ -382,7 +384,7 @@ const ProductListPage = ({
             <Link
               key={product.id}
               to={`/product/${product.id}`}
-              className='block w-full bg-white dark:bg-dark-800 backdrop-blur-sm border border-gray-200/50 dark:border-dark-800/50 rounded-lg shadow-sm hover:shadow-md dark:shadow-xl dark:shadow-purple-900/20 dark:hover:shadow-2xl dark:hover:shadow-purple-900/30 transition-all duration-300 hover:bg-gray-50 dark:hover:bg-dark-750 focus:outline-none focus:ring-2 focus:ring-purple-600'
+              className='block w-full bg-white dark:bg-dark-800 backdrop-blur-sm border border-gray-200/50 dark:border-dark-800/50 rounded-lg shadow-sm hover:shadow-md dark:shadow-none dark:hover:shadow-none transition-all duration-300 hover:bg-gray-50 dark:hover:bg-dark-750 focus:outline-none focus:ring-2 focus:ring-purple-600'
               aria-label={`View details for ${product.title}`}
             >
               <div className='flex items-start p-4'>
@@ -447,7 +449,7 @@ const ProductListPage = ({
 
           {/* Bottom pagination - right aligned */}
           <div className='flex justify-end mt-8'>
-            <div className='bg-gray-100/50 dark:bg-dark-900/5 rounded-lg p-1 shadow-sm dark:shadow-lg dark:shadow-purple-900/20 transition-colors duration-200'>
+            <div className='bg-gray-100/50 dark:bg-dark-900/5 rounded-lg p-1 shadow-sm dark:shadow-none transition-colors duration-200'>
               {totalPages > 1 && (
                 <Pagination
                   currentPage={currentPage}
@@ -462,7 +464,7 @@ const ProductListPage = ({
           </div>
         </div>
       ) : (
-        <div className='text-center py-12 bg-gray-100 dark:bg-dark-900/10 backdrop-blur-sm border border-gray-200/30 dark:border-dark-800/30 rounded-lg shadow-sm dark:shadow-xl dark:shadow-purple-900/20 transition-colors duration-200'>
+        <div className='text-center py-12 bg-gray-100 dark:bg-dark-900/10 backdrop-blur-sm border border-gray-200/30 dark:border-dark-800/30 rounded-lg shadow-sm dark:shadow-none transition-colors duration-200'>
           <p className='text-dark-700 dark:text-dark-400 text-lg mb-2 transition-colors duration-200'>
             No {category || 'MacBooks'} found matching your filters
           </p>
@@ -470,7 +472,11 @@ const ProductListPage = ({
             Try adjusting your search or filter criteria to find what you're
             looking for.
           </p>
-          <Button variant='gradient' onClick={clearFilters}>
+          <Button
+            variant='gradient'
+            onClick={clearFilters}
+            className='dark:shadow-none'
+          >
             Clear All Filters
           </Button>
         </div>
