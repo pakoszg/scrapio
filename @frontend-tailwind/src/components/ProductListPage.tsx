@@ -5,9 +5,11 @@ import {
   MagnifyingGlassIcon,
   XMarkIcon,
   AdjustmentsHorizontalIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
 } from '@heroicons/react/24/outline';
+import FilterSelect from './ui/FilterSelect';
+import Pagination from './ui/Pagination';
+import Button from './ui/Button';
+import { classNames } from '../utils/classNames';
 
 interface ProductListPageProps {
   title: string;
@@ -143,174 +145,14 @@ const ProductListPage = ({
     setStatusFilter('all');
   };
 
-  // Pagination controls
-  const goToPage = (page: number) => {
+  // Pagination handler
+  const handlePageChange = (page: number) => {
     if (page >= 1 && page <= totalPages) {
       setCurrentPage(page);
       // Scroll to top of product list
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
-
-  const renderPageNumbers = () => {
-    const pageNumbers = [];
-    const maxPagesToShow = 5;
-
-    let startPage = Math.max(1, currentPage - Math.floor(maxPagesToShow / 2));
-    let endPage = Math.min(totalPages, startPage + maxPagesToShow - 1);
-
-    if (endPage - startPage + 1 < maxPagesToShow) {
-      startPage = Math.max(1, endPage - maxPagesToShow + 1);
-    }
-
-    // Always show first page
-    if (startPage > 1) {
-      pageNumbers.push(
-        <button
-          key={1}
-          onClick={() => goToPage(1)}
-          className='px-2 py-0.5 text-sm rounded-md text-dark-700 dark:text-dark-300 hover:text-dark-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-dark-900/40 transition-colors duration-200'
-          aria-label='Go to first page'
-        >
-          1
-        </button>
-      );
-
-      // Add ellipsis if there's a gap
-      if (startPage > 2) {
-        pageNumbers.push(
-          <span
-            key='start-ellipsis'
-            className='px-1 text-gray-500 dark:text-dark-400 text-sm transition-colors duration-200'
-          >
-            ...
-          </span>
-        );
-      }
-    }
-
-    // Add page numbers
-    for (let i = startPage; i <= endPage; i++) {
-      pageNumbers.push(
-        <button
-          key={i}
-          onClick={() => goToPage(i)}
-          className={`px-2 py-0.5 text-sm rounded-md transition-colors duration-200 ${
-            currentPage === i
-              ? 'bg-gray-300 dark:bg-dark-800 text-dark-900 dark:text-white'
-              : 'text-dark-700 dark:text-dark-300 hover:text-dark-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-dark-900/40'
-          }`}
-          aria-label={`Go to page ${i}`}
-          aria-current={currentPage === i ? 'page' : undefined}
-        >
-          {i}
-        </button>
-      );
-    }
-
-    // Always show last page
-    if (endPage < totalPages) {
-      // Add ellipsis if there's a gap
-      if (endPage < totalPages - 1) {
-        pageNumbers.push(
-          <span
-            key='end-ellipsis'
-            className='px-1 text-gray-500 dark:text-dark-400 text-sm transition-colors duration-200'
-          >
-            ...
-          </span>
-        );
-      }
-
-      pageNumbers.push(
-        <button
-          key={totalPages}
-          onClick={() => goToPage(totalPages)}
-          className='px-2 py-0.5 text-sm rounded-md text-dark-700 dark:text-dark-300 hover:text-dark-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-dark-900/40 transition-colors duration-200'
-          aria-label='Go to last page'
-        >
-          {totalPages}
-        </button>
-      );
-    }
-
-    return pageNumbers;
-  };
-
-  // Pagination component to reuse at top and bottom
-  const PaginationControls = () => {
-    if (totalPages <= 1) return null;
-
-    return (
-      <div className='flex items-center space-x-1'>
-        {/* Previous page button */}
-        <button
-          onClick={() => goToPage(currentPage - 1)}
-          disabled={currentPage === 1}
-          className={`p-1 rounded-md transition-colors duration-200 ${
-            currentPage === 1
-              ? 'text-gray-400 dark:text-dark-500 cursor-not-allowed'
-              : 'text-dark-700 dark:text-dark-300 hover:text-dark-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-dark-900/40'
-          }`}
-          aria-label='Go to previous page'
-        >
-          <ChevronLeftIcon className='h-4 w-4' />
-        </button>
-
-        {/* Page numbers */}
-        <div className='flex items-center space-x-1'>{renderPageNumbers()}</div>
-
-        {/* Next page button */}
-        <button
-          onClick={() => goToPage(currentPage + 1)}
-          disabled={currentPage === totalPages}
-          className={`p-1 rounded-md transition-colors duration-200 ${
-            currentPage === totalPages
-              ? 'text-gray-400 dark:text-dark-500 cursor-not-allowed'
-              : 'text-dark-700 dark:text-dark-300 hover:text-dark-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-dark-900/40'
-          }`}
-          aria-label='Go to next page'
-        >
-          <ChevronRightIcon className='h-4 w-4' />
-        </button>
-      </div>
-    );
-  };
-
-  // Custom select component for better accessibility and consistency
-  const FilterSelect = ({
-    label,
-    value,
-    onChange,
-    options,
-  }: {
-    label: string;
-    value: string;
-    onChange: (value: string) => void;
-    options: { value: string; label: string }[];
-  }) => (
-    <div className='flex flex-col space-y-1'>
-      <label
-        className='text-xs text-gray-600 dark:text-dark-400 font-medium transition-colors duration-200'
-        htmlFor={`filter-${label}`}
-      >
-        {label}
-      </label>
-      <select
-        id={`filter-${label}`}
-        className='block w-full rounded-lg border-0 bg-white dark:bg-dark-850 py-2.5 px-3 text-dark-900 dark:text-white focus:ring-2 focus:ring-purple-600 focus:outline-none transition-all duration-200'
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        aria-label={`Filter by ${label}`}
-      >
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
-    </div>
-  );
 
   return (
     <div className='bg-gray-50 dark:bg-transparent p-6 rounded-xl transition-colors duration-200'>
@@ -329,11 +171,12 @@ const ProductListPage = ({
         <div className='flex flex-col md:flex-row gap-3 items-start md:items-center mb-4'>
           {/* Search with visual feedback */}
           <div
-            className={`relative flex-grow rounded-lg transition-all duration-200 ${
+            className={classNames(
+              'relative flex-grow rounded-lg transition-all duration-200',
               isSearchFocused
                 ? 'ring-2 ring-purple-600'
                 : 'ring-1 ring-gray-300/50 dark:ring-dark-700/30'
-            }`}
+            )}
           >
             <div className='pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3'>
               <MagnifyingGlassIcon
@@ -364,35 +207,33 @@ const ProductListPage = ({
           </div>
 
           {/* Filter toggle button with active filter count */}
-          <button
-            type='button'
-            className={`flex items-center gap-2 px-4 py-3 rounded-lg transition-all duration-200 ${
-              showFilters || activeFilterCount > 0
-                ? 'bg-gradient-to-r from-purple-600 to-orange-500 text-white'
-                : 'bg-gray-200 dark:bg-dark-850 text-dark-700 dark:text-dark-400 hover:bg-gray-300 dark:hover:bg-dark-800'
-            }`}
+          <Button
+            variant={
+              showFilters || activeFilterCount > 0 ? 'gradient' : 'secondary'
+            }
             onClick={() => setShowFilters(!showFilters)}
             aria-expanded={showFilters}
             aria-controls='filter-panel'
+            icon={<AdjustmentsHorizontalIcon className='h-5 w-5' />}
           >
-            <AdjustmentsHorizontalIcon className='h-5 w-5' />
-            <span>Filters</span>
+            Filters
             {activeFilterCount > 0 && (
-              <span className='inline-flex items-center justify-center w-5 h-5 text-xs font-medium bg-white text-purple-700 rounded-full'>
+              <span className='inline-flex items-center justify-center w-5 h-5 text-xs font-medium bg-white text-purple-700 rounded-full ml-2'>
                 {activeFilterCount}
               </span>
             )}
-          </button>
+          </Button>
         </div>
 
         {/* Collapsible filter panel */}
         <div
           id='filter-panel'
-          className={`grid gap-4 transition-all duration-300 overflow-hidden ${
+          className={classNames(
+            'grid gap-4 transition-all duration-300 overflow-hidden',
             showFilters
               ? 'grid-rows-[1fr] opacity-100 max-h-96'
               : 'grid-rows-[0fr] opacity-0 max-h-0'
-          }`}
+          )}
         >
           <div className='min-h-0'>
             <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4'>
@@ -482,14 +323,14 @@ const ProductListPage = ({
 
             {/* Clear filters button */}
             <div className='mt-4 flex justify-end'>
-              <button
-                type='button'
-                className='px-4 py-2 text-sm font-medium text-dark-900 dark:text-white bg-gray-200 dark:bg-dark-850 rounded-lg hover:bg-gray-300 dark:hover:bg-dark-800 transition-colors duration-200'
+              <Button
+                variant='secondary'
+                size='sm'
                 onClick={clearFilters}
                 aria-label='Clear all filters'
               >
                 Clear All Filters
-              </button>
+              </Button>
             </div>
           </div>
         </div>
@@ -520,8 +361,17 @@ const ProductListPage = ({
         </p>
 
         {/* Top pagination */}
-        <div className='bg-gray-100/50 dark:bg-dark-900/5 rounded-lg p-1 transition-colors duration-200'>
-          <PaginationControls />
+        <div className='bg-gray-100/50 dark:bg-dark-900/5 rounded-lg p-1 shadow-sm dark:shadow-lg dark:shadow-purple-900/20 transition-colors duration-200'>
+          {totalPages > 1 && (
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={handlePageChange}
+              maxPagesToShow={5}
+              size='sm'
+              variant='default'
+            />
+          )}
         </div>
       </div>
 
@@ -532,7 +382,7 @@ const ProductListPage = ({
             <Link
               key={product.id}
               to={`/product/${product.id}`}
-              className='block w-full bg-white dark:bg-dark-800 backdrop-blur-sm border border-gray-200/50 dark:border-dark-800/50 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 hover:bg-gray-50 dark:hover:bg-dark-750 focus:outline-none focus:ring-2 focus:ring-purple-600'
+              className='block w-full bg-white dark:bg-dark-800 backdrop-blur-sm border border-gray-200/50 dark:border-dark-800/50 rounded-lg shadow-sm hover:shadow-md dark:shadow-xl dark:shadow-purple-900/20 dark:hover:shadow-2xl dark:hover:shadow-purple-900/30 transition-all duration-300 hover:bg-gray-50 dark:hover:bg-dark-750 focus:outline-none focus:ring-2 focus:ring-purple-600'
               aria-label={`View details for ${product.title}`}
             >
               <div className='flex items-start p-4'>
@@ -562,11 +412,12 @@ const ProductListPage = ({
                         ${product.price}
                       </span>
                       <span
-                        className={`text-xs px-2 py-1 rounded-full flex-shrink-0 transition-colors duration-200 ${
+                        className={classNames(
+                          'text-xs px-2 py-1 rounded-full flex-shrink-0 transition-colors duration-200',
                           product.status === 'active'
                             ? 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-400'
                             : 'bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-400'
-                        }`}
+                        )}
                       >
                         {product.status}
                       </span>
@@ -596,13 +447,22 @@ const ProductListPage = ({
 
           {/* Bottom pagination - right aligned */}
           <div className='flex justify-end mt-8'>
-            <div className='bg-gray-100/50 dark:bg-dark-900/5 rounded-lg p-1 transition-colors duration-200'>
-              <PaginationControls />
+            <div className='bg-gray-100/50 dark:bg-dark-900/5 rounded-lg p-1 shadow-sm dark:shadow-lg dark:shadow-purple-900/20 transition-colors duration-200'>
+              {totalPages > 1 && (
+                <Pagination
+                  currentPage={currentPage}
+                  totalPages={totalPages}
+                  onPageChange={handlePageChange}
+                  maxPagesToShow={5}
+                  size='sm'
+                  variant='default'
+                />
+              )}
             </div>
           </div>
         </div>
       ) : (
-        <div className='text-center py-12 bg-gray-100 dark:bg-dark-900/10 backdrop-blur-sm border border-gray-200/30 dark:border-dark-800/30 rounded-lg transition-colors duration-200'>
+        <div className='text-center py-12 bg-gray-100 dark:bg-dark-900/10 backdrop-blur-sm border border-gray-200/30 dark:border-dark-800/30 rounded-lg shadow-sm dark:shadow-xl dark:shadow-purple-900/20 transition-colors duration-200'>
           <p className='text-dark-700 dark:text-dark-400 text-lg mb-2 transition-colors duration-200'>
             No {category || 'MacBooks'} found matching your filters
           </p>
@@ -610,12 +470,9 @@ const ProductListPage = ({
             Try adjusting your search or filter criteria to find what you're
             looking for.
           </p>
-          <button
-            className='px-6 py-3 bg-gradient-to-r from-purple-600 to-orange-500 hover:from-purple-700 hover:to-orange-600 text-white font-medium rounded-lg transition-colors'
-            onClick={clearFilters}
-          >
+          <Button variant='gradient' onClick={clearFilters}>
             Clear All Filters
-          </button>
+          </Button>
         </div>
       )}
     </div>
