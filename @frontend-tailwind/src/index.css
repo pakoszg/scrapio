@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-dark-950 text-gray-100;
+  }
+
+  /* Improved focus styles for accessibility */
+  :focus-visible {
+    @apply outline-none ring-2 ring-purple-800 ring-offset-2 ring-offset-dark-950;
+  }
+
+  /* Improved typography for better readability */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply text-white font-bold;
+  }
+
+  p {
+    @apply text-dark-300 leading-relaxed;
+  }
+
+  select {
+    @apply bg-dark-800 text-white border-dark-700;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    padding-right: 2.5rem;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    appearance: none;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-dark-800 rounded-xl shadow-md p-4;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:bg-dark-750 focus:outline-none focus:ring-2 focus:ring-purple-800;
+  }
+
+  /* Improved button styles with consistent spacing and feedback */
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 inline-flex items-center justify-center;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-purple-800 to-orange-800 hover:from-purple-900 hover:to-orange-900 active:from-purple-950 active:to-orange-950 text-white;
+  }
+
+  .btn-secondary {
+    @apply bg-dark-700 hover:bg-dark-600 active:bg-dark-800 text-white;
+  }
+
+  .btn-outline {
+    @apply border border-dark-600 hover:bg-dark-800 text-white;
+  }
+
+  /* Badge styles for consistent status indicators */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-success {
+    @apply bg-green-900/30 text-green-400;
+  }
+
+  .badge-error {
+    @apply bg-red-900/30 text-red-400;
+  }
+
+  .badge-warning {
+    @apply bg-yellow-900/30 text-yellow-400;
+  }
+
+  .badge-info {
+    @apply bg-purple-900/30 text-orange-400;
+  }
+
+  /* Form control styles for consistent inputs */
+  .form-input {
+    @apply block w-full rounded-lg border-0 bg-dark-800 py-2.5 px-3 text-white placeholder:text-dark-500 focus:ring-2 focus:ring-purple-800 focus:outline-none transition-all duration-200;
+  }
+
+  .form-label {
+    @apply block text-sm font-medium text-dark-400 mb-1;
+  }
+
+  /* Aspect ratio utilities for consistent image containers */
+  .aspect-w-1 {
+    position: relative;
+    padding-bottom: calc(var(--tw-aspect-h) / var(--tw-aspect-w) * 100%);
+    --tw-aspect-w: 1;
+  }
+
+  .aspect-w-4 {
+    position: relative;
+    padding-bottom: calc(var(--tw-aspect-h) / var(--tw-aspect-w) * 100%);
+    --tw-aspect-w: 4;
+  }
+
+  .aspect-h-1 {
+    --tw-aspect-h: 1;
+  }
+
+  .aspect-h-3 {
+    --tw-aspect-h: 3;
+  }
+
+  .aspect-w-1 > *,
+  .aspect-w-4 > * {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+  }
+}
+
+/* Line clamp for truncating text */
+@layer utilities {
+  .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
+
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+}
