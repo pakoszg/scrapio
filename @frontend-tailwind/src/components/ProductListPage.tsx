@@ -313,7 +313,7 @@ const ProductListPage = ({
   );
 
   return (
-    <div>
+    <div className='bg-gray-50 dark:bg-transparent p-6 rounded-xl transition-colors duration-200'>
       {/* Page Header with improved visual hierarchy */}
       <div className='mb-6'>
         <h1 className='text-3xl font-bold text-dark-900 dark:text-white mb-1 transition-colors duration-200'>
@@ -325,7 +325,7 @@ const ProductListPage = ({
       </div>
 
       {/* Search and Filter Controls with improved clarity and feedback */}
-      <div className='mb-6 bg-gray-100 dark:bg-dark-800 backdrop-blur-sm rounded-xl p-4 shadow-md border border-gray-200/30 dark:border-dark-800/30 transition-colors duration-200'>
+      <div className='mb-6 bg-white dark:bg-dark-800 backdrop-blur-sm rounded-xl p-4 shadow-md border border-gray-200/30 dark:border-dark-800/30 transition-colors duration-200'>
         <div className='flex flex-col md:flex-row gap-3 items-start md:items-center mb-4'>
           {/* Search with visual feedback */}
           <div

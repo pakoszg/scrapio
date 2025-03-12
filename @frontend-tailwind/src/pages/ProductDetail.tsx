@@ -30,7 +30,7 @@ const ProductDetail = () => {
           </p>
           <Link
             to='/'
-            className='px-6 py-3 bg-gradient-to-r from-purple-800 to-orange-800 hover:from-purple-900 hover:to-orange-900 text-white font-medium rounded-lg transition-colors inline-flex items-center'
+            className='inline-flex items-center text-dark-900 dark:text-white hover:text-purple-700 dark:hover:text-purple-400 transition-colors focus:outline-none focus:ring-2 focus:ring-purple-800 focus:ring-offset-2 focus:ring-offset-gray-50 dark:focus:ring-offset-dark-950 rounded-md px-2 py-1'
             aria-label='Return to all MacBooks'
           >
             <ArrowLeftIcon className='h-5 w-5 mr-2' />
@@ -113,10 +113,10 @@ const ProductDetail = () => {
       <div className='mb-6'>
         <Link
           to={categoryPath}
-          className='inline-flex items-center bg-gradient-to-r from-purple-800 to-orange-800 bg-clip-text text-transparent hover:from-purple-700 hover:to-orange-700 transition-colors focus:outline-none focus:ring-2 focus:ring-purple-800 focus:ring-offset-2 focus:ring-offset-gray-50 dark:focus:ring-offset-dark-950 rounded-md px-2 py-1'
+          className='inline-flex items-center text-dark-900 dark:text-white hover:text-purple-700 dark:hover:text-purple-400 transition-colors focus:outline-none focus:ring-2 focus:ring-purple-800 focus:ring-offset-2 focus:ring-offset-gray-50 dark:focus:ring-offset-dark-950 rounded-md px-2 py-1'
           aria-label={`Back to ${product.category}`}
         >
-          <ArrowLeftIcon className='h-4 w-4 mr-2' />
+          <ArrowLeftIcon className='h-5 w-5 mr-2' />
           Back to {product.category}
         </Link>
       </div>
