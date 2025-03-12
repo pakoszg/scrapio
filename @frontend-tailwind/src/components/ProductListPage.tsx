@@ -169,7 +169,7 @@ const ProductListPage = ({
         <button
           key={1}
           onClick={() => goToPage(1)}
-          className='px-2 py-0.5 text-sm rounded-md text-dark-300 hover:text-white hover:bg-dark-900/40 transition-colors'
+          className='px-2 py-0.5 text-sm rounded-md text-dark-700 dark:text-dark-300 hover:text-dark-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-dark-900/40 transition-colors duration-200'
           aria-label='Go to first page'
         >
           1
@@ -179,7 +179,10 @@ const ProductListPage = ({
       // Add ellipsis if there's a gap
       if (startPage > 2) {
         pageNumbers.push(
-          <span key='start-ellipsis' className='px-1 text-dark-400 text-sm'>
+          <span
+            key='start-ellipsis'
+            className='px-1 text-gray-500 dark:text-dark-400 text-sm transition-colors duration-200'
+          >
             ...
           </span>
         );
@@ -192,10 +195,10 @@ const ProductListPage = ({
         <button
           key={i}
           onClick={() => goToPage(i)}
-          className={`px-2 py-0.5 text-sm rounded-md transition-colors ${
+          className={`px-2 py-0.5 text-sm rounded-md transition-colors duration-200 ${
             currentPage === i
-              ? 'bg-dark-800 text-white'
-              : 'text-dark-300 hover:text-white hover:bg-dark-900/40'
+              ? 'bg-gray-300 dark:bg-dark-800 text-dark-900 dark:text-white'
+              : 'text-dark-700 dark:text-dark-300 hover:text-dark-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-dark-900/40'
           }`}
           aria-label={`Go to page ${i}`}
           aria-current={currentPage === i ? 'page' : undefined}
@@ -210,7 +213,10 @@ const ProductListPage = ({
       // Add ellipsis if there's a gap
       if (endPage < totalPages - 1) {
         pageNumbers.push(
-          <span key='end-ellipsis' className='px-1 text-dark-400 text-sm'>
+          <span
+            key='end-ellipsis'
+            className='px-1 text-gray-500 dark:text-dark-400 text-sm transition-colors duration-200'
+          >
             ...
           </span>
         );
@@ -220,7 +226,7 @@ const ProductListPage = ({
         <button
           key={totalPages}
           onClick={() => goToPage(totalPages)}
-          className='px-2 py-0.5 text-sm rounded-md text-dark-300 hover:text-white hover:bg-dark-900/40 transition-colors'
+          className='px-2 py-0.5 text-sm rounded-md text-dark-700 dark:text-dark-300 hover:text-dark-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-dark-900/40 transition-colors duration-200'
           aria-label='Go to last page'
         >
           {totalPages}
@@ -241,10 +247,10 @@ const ProductListPage = ({
         <button
           onClick={() => goToPage(currentPage - 1)}
           disabled={currentPage === 1}
-          className={`p-1 rounded-md transition-colors ${
+          className={`p-1 rounded-md transition-colors duration-200 ${
             currentPage === 1
-              ? 'text-dark-500 cursor-not-allowed'
-              : 'text-dark-300 hover:text-white hover:bg-dark-900/40'
+              ? 'text-gray-400 dark:text-dark-500 cursor-not-allowed'
+              : 'text-dark-700 dark:text-dark-300 hover:text-dark-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-dark-900/40'
           }`}
           aria-label='Go to previous page'
         >
@@ -258,10 +264,10 @@ const ProductListPage = ({
         <button
           onClick={() => goToPage(currentPage + 1)}
           disabled={currentPage === totalPages}
-          className={`p-1 rounded-md transition-colors ${
+          className={`p-1 rounded-md transition-colors duration-200 ${
             currentPage === totalPages
-              ? 'text-dark-500 cursor-not-allowed'
-              : 'text-dark-300 hover:text-white hover:bg-dark-900/40'
+              ? 'text-gray-400 dark:text-dark-500 cursor-not-allowed'
+              : 'text-dark-700 dark:text-dark-300 hover:text-dark-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-dark-900/40'
           }`}
           aria-label='Go to next page'
         >
@@ -285,14 +291,14 @@ const ProductListPage = ({
   }) => (
     <div className='flex flex-col space-y-1'>
       <label
-        className='text-xs text-dark-400 font-medium'
+        className='text-xs text-gray-600 dark:text-dark-400 font-medium transition-colors duration-200'
         htmlFor={`filter-${label}`}
       >
         {label}
       </label>
       <select
         id={`filter-${label}`}
-        className='block w-full rounded-lg border-0 bg-dark-900/20 py-2.5 px-3 text-white focus:ring-2 focus:ring-purple-600 focus:outline-none transition-all duration-200'
+        className='block w-full rounded-lg border-0 bg-white dark:bg-dark-850 py-2.5 px-3 text-dark-900 dark:text-white focus:ring-2 focus:ring-purple-600 focus:outline-none transition-all duration-200'
         value={value}
         onChange={(e) => onChange(e.target.value)}
         aria-label={`Filter by ${label}`}
@@ -310,30 +316,34 @@ const ProductListPage = ({
     <div>
       {/* Page Header with improved visual hierarchy */}
       <div className='mb-6'>
-        <h1 className='text-3xl font-bold text-white mb-1'>{title}</h1>
-        <p className='text-dark-400 text-lg'>{description}</p>
+        <h1 className='text-3xl font-bold text-dark-900 dark:text-white mb-1 transition-colors duration-200'>
+          {title}
+        </h1>
+        <p className='text-dark-700 dark:text-dark-400 text-lg transition-colors duration-200'>
+          {description}
+        </p>
       </div>
 
       {/* Search and Filter Controls with improved clarity and feedback */}
-      <div className='mb-6 bg-dark-900/10 backdrop-blur-sm rounded-xl p-4 shadow-md border border-dark-800/30'>
+      <div className='mb-6 bg-gray-100 dark:bg-dark-800 backdrop-blur-sm rounded-xl p-4 shadow-md border border-gray-200/30 dark:border-dark-800/30 transition-colors duration-200'>
         <div className='flex flex-col md:flex-row gap-3 items-start md:items-center mb-4'>
           {/* Search with visual feedback */}
           <div
             className={`relative flex-grow rounded-lg transition-all duration-200 ${
               isSearchFocused
                 ? 'ring-2 ring-purple-600'
-                : 'ring-1 ring-dark-700/30'
+                : 'ring-1 ring-gray-300/50 dark:ring-dark-700/30'
             }`}
           >
             <div className='pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3'>
               <MagnifyingGlassIcon
-                className='h-5 w-5 text-dark-500'
+                className='h-5 w-5 text-gray-500 dark:text-dark-500 transition-colors duration-200'
                 aria-hidden='true'
               />
             </div>
             <input
               type='text'
-              className='block w-full rounded-lg border-0 bg-dark-900/20 py-3 pl-10 pr-10 text-white placeholder:text-dark-500 focus:outline-none'
+              className='block w-full rounded-lg border-0 bg-white dark:bg-dark-850 py-3 pl-10 pr-10 text-dark-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-dark-500 focus:outline-none transition-colors duration-200'
               placeholder={searchPlaceholder}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -344,7 +354,7 @@ const ProductListPage = ({
             {searchTerm && (
               <button
                 type='button'
-                className='absolute inset-y-0 right-0 flex items-center pr-3 text-dark-500 hover:text-white transition-colors'
+                className='absolute inset-y-0 right-0 flex items-center pr-3 text-gray-500 dark:text-dark-500 hover:text-dark-900 dark:hover:text-white transition-colors duration-200'
                 onClick={() => setSearchTerm('')}
                 aria-label='Clear search'
               >
@@ -359,7 +369,7 @@ const ProductListPage = ({
             className={`flex items-center gap-2 px-4 py-3 rounded-lg transition-all duration-200 ${
               showFilters || activeFilterCount > 0
                 ? 'bg-gradient-to-r from-purple-600 to-orange-500 text-white'
-                : 'bg-dark-900/20 text-dark-400 hover:bg-dark-900/30'
+                : 'bg-gray-200 dark:bg-dark-850 text-dark-700 dark:text-dark-400 hover:bg-gray-300 dark:hover:bg-dark-800'
             }`}
             onClick={() => setShowFilters(!showFilters)}
             aria-expanded={showFilters}
@@ -474,7 +484,7 @@ const ProductListPage = ({
             <div className='mt-4 flex justify-end'>
               <button
                 type='button'
-                className='px-4 py-2 text-sm font-medium text-white bg-dark-900/30 rounded-lg hover:bg-dark-900/50 transition-colors'
+                className='px-4 py-2 text-sm font-medium text-dark-900 dark:text-white bg-gray-200 dark:bg-dark-850 rounded-lg hover:bg-gray-300 dark:hover:bg-dark-800 transition-colors duration-200'
                 onClick={clearFilters}
                 aria-label='Clear all filters'
               >
@@ -487,21 +497,21 @@ const ProductListPage = ({
 
       {/* Results summary and top pagination */}
       <div className='mb-4 flex flex-col sm:flex-row justify-between items-center'>
-        <p className='text-dark-400 mb-3 sm:mb-0'>
+        <p className='text-dark-700 dark:text-dark-400 mb-3 sm:mb-0 transition-colors duration-200'>
           Showing{' '}
-          <span className='font-medium text-white'>
+          <span className='font-medium text-dark-900 dark:text-white transition-colors duration-200'>
             {indexOfFirstItem + 1}-
             {Math.min(indexOfLastItem, filteredProducts.length)}
           </span>{' '}
           of{' '}
-          <span className='font-medium text-white'>
+          <span className='font-medium text-dark-900 dark:text-white transition-colors duration-200'>
             {filteredProducts.length}
           </span>{' '}
           {filteredProducts.length === 1 ? 'result' : 'results'}
           {activeFilterCount > 0 && (
             <button
               type='button'
-              className='ml-3 text-sm text-orange-500 hover:text-orange-400 transition-colors'
+              className='ml-3 text-sm text-orange-500 hover:text-orange-400 transition-colors duration-200'
               onClick={clearFilters}
             >
               Clear filters
@@ -510,7 +520,7 @@ const ProductListPage = ({
         </p>
 
         {/* Top pagination */}
-        <div className='bg-dark-900/5 rounded-lg p-1'>
+        <div className='bg-gray-100/50 dark:bg-dark-900/5 rounded-lg p-1 transition-colors duration-200'>
           <PaginationControls />
         </div>
       </div>
@@ -522,11 +532,11 @@ const ProductListPage = ({
             <Link
               key={product.id}
               to={`/product/${product.id}`}
-              className='block w-full bg-dark-800 backdrop-blur-sm border border-dark-800/50 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 hover:bg-dark-750 focus:outline-none focus:ring-2 focus:ring-purple-600'
+              className='block w-full bg-white dark:bg-dark-800 backdrop-blur-sm border border-gray-200/50 dark:border-dark-800/50 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 hover:bg-gray-50 dark:hover:bg-dark-750 focus:outline-none focus:ring-2 focus:ring-purple-600'
               aria-label={`View details for ${product.title}`}
             >
               <div className='flex items-start p-4'>
-                <div className='w-24 h-24 flex-shrink-0 rounded-md overflow-hidden mr-4 bg-dark-900/50 flex items-center justify-center'>
+                <div className='w-24 h-24 flex-shrink-0 rounded-md overflow-hidden mr-4 bg-gray-100 dark:bg-dark-900/50 flex items-center justify-center transition-colors duration-200'>
                   <img
                     src={product.imageUrl}
                     alt={product.title}
@@ -538,11 +548,11 @@ const ProductListPage = ({
                 <div className='flex-grow min-w-0'>
                   <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2'>
                     <div>
-                      <h3 className='text-base font-semibold text-white truncate pr-2 mb-1'>
+                      <h3 className='text-base font-semibold text-dark-900 dark:text-white truncate pr-2 mb-1 transition-colors duration-200'>
                         {product.title}
                       </h3>
                       {!category && (
-                        <span className='text-xs text-purple-400 font-medium'>
+                        <span className='text-xs text-purple-600 dark:text-purple-400 font-medium transition-colors duration-200'>
                           {product.category}
                         </span>
                       )}
@@ -552,30 +562,30 @@ const ProductListPage = ({
                         ${product.price}
                       </span>
                       <span
-                        className={`text-xs px-2 py-1 rounded-full flex-shrink-0 ${
+                        className={`text-xs px-2 py-1 rounded-full flex-shrink-0 transition-colors duration-200 ${
                           product.status === 'active'
-                            ? 'bg-green-900/30 text-green-400'
-                            : 'bg-red-900/30 text-red-400'
+                            ? 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-400'
+                            : 'bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-400'
                         }`}
                       >
                         {product.status}
                       </span>
                     </div>
                   </div>
-                  <p className='text-dark-400 text-sm line-clamp-2 mb-3'>
+                  <p className='text-dark-700 dark:text-dark-400 text-sm line-clamp-2 mb-3 transition-colors duration-200'>
                     {product.description}
                   </p>
                   <div className='flex flex-wrap gap-2 text-xs'>
-                    <span className='bg-dark-900/30 text-dark-300 px-2 py-1 rounded-md'>
+                    <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
                       {product.specs.processor}
                     </span>
-                    <span className='bg-dark-900/30 text-dark-300 px-2 py-1 rounded-md'>
+                    <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
                       {product.specs.ram}
                     </span>
-                    <span className='bg-dark-900/30 text-dark-300 px-2 py-1 rounded-md'>
+                    <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
                       {product.specs.storage}
                     </span>
-                    <span className='bg-dark-900/30 text-dark-300 px-2 py-1 rounded-md'>
+                    <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
                       {product.specs.screenSize}
                     </span>
                   </div>
@@ -586,17 +596,17 @@ const ProductListPage = ({
 
           {/* Bottom pagination - right aligned */}
           <div className='flex justify-end mt-8'>
-            <div className='bg-dark-900/5 rounded-lg p-1'>
+            <div className='bg-gray-100/50 dark:bg-dark-900/5 rounded-lg p-1 transition-colors duration-200'>
               <PaginationControls />
             </div>
           </div>
         </div>
       ) : (
-        <div className='text-center py-12 bg-dark-900/10 backdrop-blur-sm border border-dark-800/30 rounded-lg'>
-          <p className='text-dark-400 text-lg mb-2'>
+        <div className='text-center py-12 bg-gray-100 dark:bg-dark-900/10 backdrop-blur-sm border border-gray-200/30 dark:border-dark-800/30 rounded-lg transition-colors duration-200'>
+          <p className='text-dark-700 dark:text-dark-400 text-lg mb-2 transition-colors duration-200'>
             No {category || 'MacBooks'} found matching your filters
           </p>
-          <p className='text-dark-500 mb-6 max-w-md mx-auto'>
+          <p className='text-dark-600 dark:text-dark-500 mb-6 max-w-md mx-auto transition-colors duration-200'>
             Try adjusting your search or filter criteria to find what you're
             looking for.
           </p>
