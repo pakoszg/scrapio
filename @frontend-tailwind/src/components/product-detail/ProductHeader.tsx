@@ -1,9 +1,13 @@
 import { useProductDetail } from './ProductDetailContext';
+import { format } from 'date-fns';
 
 const ProductHeader = () => {
   const { product } = useProductDetail();
 
   if (!product) return null;
+
+  // Format the posted date
+  const formattedPostedDate = format(new Date(product.postedAt), 'MMM d, yyyy');
 
   return (
     <>
@@ -20,6 +24,15 @@ const ProductHeader = () => {
         >
           {product.status}
         </span>
+      </div>
+
+      <div className='flex flex-col mb-3'>
+        <div className='flex items-center space-x-2 text-gray-600 dark:text-gray-400 transition-colors duration-200'>
+          <span className='text-sm'>Location: {product.location}</span>
+        </div>
+        <div className='flex items-center space-x-2 text-gray-500 dark:text-gray-500 transition-colors duration-200'>
+          <span className='text-sm'>Posted: {formattedPostedDate}</span>
+        </div>
       </div>
 
       <div className='flex items-center mb-6'>

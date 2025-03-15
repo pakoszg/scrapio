@@ -4,9 +4,11 @@ export interface Product {
   description: string;
   status: 'active' | 'inactive';
   createdAt: string;
+  postedAt: string;
   category: 'MacBook Pro' | 'MacBook Air';
   price: number;
   score: number;
+  location: string;
   specs: {
     processor: string;
     ram: string;
@@ -26,12 +28,14 @@ export const dummyProducts: Product[] = [
     id: 1,
     title: 'Used MacBook Pro 14" M3 Pro (2023)',
     description:
-      'Excellent condition used MacBook Pro 14-inch with M3 Pro chip. Minor cosmetic wear but perfect working condition. Battery health at 96%. Includes original charger and box.',
+      'Excellent condition used MacBook Pro 14-inch with M3 Pro chip. This premium laptop features the powerful Apple Silicon M3 Pro processor, offering outstanding performance for creative professionals and developers. Minor cosmetic wear but perfect working condition with all features fully functional. The Liquid Retina XDR display provides incredible color accuracy and contrast for photo and video editing. Battery health at 96%, ensuring long-lasting performance away from power sources. Includes original Apple charger and box with all documentation. This is one of the most powerful MacBooks available on the market today, perfect for demanding tasks.',
     status: 'active',
     createdAt: '2023-11-10T10:30:00Z',
+    postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Pro',
     price: 1699,
     score: 9.2,
+    location: 'Budapest',
     specs: {
       processor: 'M3 Pro 12-core',
       ram: '18GB',
@@ -52,9 +56,11 @@ export const dummyProducts: Product[] = [
       'Lightly used MacBook Pro 16-inch with M3 Max chip. Only 3 months old with AppleCare+ until 2026. Perfect condition with no scratches or dents. Comes with original packaging and accessories.',
     status: 'active',
     createdAt: '2023-11-15T14:45:00Z',
+    postedAt: '2025-02-06T20:25:00Z',
     category: 'MacBook Pro',
     price: 2999,
     score: 9.5,
+    location: 'Győr',
     specs: {
       processor: 'M3 Max 16-core',
       ram: '36GB',
@@ -75,9 +81,11 @@ export const dummyProducts: Product[] = [
       'Used MacBook Pro with base M3 chip in good condition. Some minor scratches on the bottom case. Battery cycle count of 56. Includes charger but no original box.',
     status: 'active',
     createdAt: '2023-11-05T09:15:00Z',
+    postedAt: '2025-02-09T22:11:00Z',
     category: 'MacBook Pro',
     price: 1299,
     score: 8.5,
+    location: 'XIV. kerület / X. kerület',
     specs: {
       processor: 'M3 8-core',
       ram: '16GB',
@@ -98,9 +106,11 @@ export const dummyProducts: Product[] = [
       'Pre-owned MacBook Pro 16-inch with M2 Pro chip. Professionally refurbished with new battery. Includes 90-day warranty. Minor cosmetic wear but excellent performance.',
     status: 'active',
     createdAt: '2023-01-10T11:00:00Z',
+    postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Pro',
     price: 1999,
     score: 9.0,
+    location: 'Budapest',
     specs: {
       processor: 'M2 Pro 12-core',
       ram: '16GB',
@@ -121,9 +131,11 @@ export const dummyProducts: Product[] = [
       'Used MacBook Pro with M2 Max chip. Some light scratches on the lid but otherwise in great condition. Battery health at 92%. Includes charger and original box.',
     status: 'active',
     createdAt: '2023-01-28T16:20:00Z',
+    postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Pro',
     price: 2499,
     score: 9.3,
+    location: 'Győr',
     specs: {
       processor: 'M2 Max 12-core',
       ram: '32GB',
@@ -144,9 +156,11 @@ export const dummyProducts: Product[] = [
       'Used MacBook Pro 13-inch with Touch Bar and M2 chip. Shows signs of wear with some scratches and dents. Battery health at 85%. Includes aftermarket charger.',
     status: 'inactive',
     createdAt: '2022-06-15T13:40:00Z',
+    postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Pro',
     price: 899,
     score: 8.0,
+    location: 'Budapest',
     specs: {
       processor: 'M2 8-core',
       ram: '8GB',
@@ -164,12 +178,14 @@ export const dummyProducts: Product[] = [
     id: 7,
     title: 'Used MacBook Pro 16" M1 Pro (2021)',
     description:
-      'Used first-generation 16-inch MacBook Pro with M1 Pro chip. In excellent condition with minimal wear. Battery health at 94%. Includes original charger and box.',
+      "Used first-generation 16-inch MacBook Pro with M1 Pro chip. This revolutionary model marked Apple's transition to their own silicon in the Pro lineup, delivering exceptional performance and battery life. In excellent condition with minimal wear and only light usage from previous owner. The spacious 16-inch Liquid Retina XDR display provides incredible visual fidelity with deep blacks and vibrant colors, making it perfect for creative work. Battery health at 94%, nearly as good as new. Comes complete with original Apple MagSafe charger and retail box with all original documentation and accessories. The M1 Pro offers outstanding performance for video editing, software development, and other professional tasks while maintaining impressive energy efficiency.",
     status: 'active',
     createdAt: '2021-10-25T10:10:00Z',
+    postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Pro',
     price: 1699,
     score: 9.5,
+    location: 'Győr',
     specs: {
       processor: 'M1 Pro 10-core',
       ram: '16GB',
@@ -190,9 +206,11 @@ export const dummyProducts: Product[] = [
       'Pre-owned MacBook Pro 14-inch with M1 Pro chip. Professionally refurbished with 1-year warranty. Includes new battery and fresh installation of macOS.',
     status: 'active',
     createdAt: '2021-10-20T09:30:00Z',
+    postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Pro',
     price: 1499,
     score: 9.0,
+    location: 'Budapest',
     specs: {
       processor: 'M1 Pro 8-core',
       ram: '16GB',
@@ -213,9 +231,11 @@ export const dummyProducts: Product[] = [
       'Used MacBook Pro with first-generation M1 chip. Shows moderate wear with some scratches. Battery health at 82%. Includes charger but no box.',
     status: 'inactive',
     createdAt: '2020-11-10T11:45:00Z',
+    postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Pro',
     price: 799,
     score: 8.2,
+    location: 'Budapest',
     specs: {
       processor: 'M1 8-core',
       ram: '8GB',
@@ -236,9 +256,11 @@ export const dummyProducts: Product[] = [
       'Pre-owned Intel-based 16-inch MacBook Pro. Last generation before Apple Silicon. Some wear but fully functional. Battery replaced in 2022. Includes charger.',
     status: 'inactive',
     createdAt: '2019-11-15T14:20:00Z',
+    postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Pro',
     price: 1199,
     score: 8.5,
+    location: 'Budapest',
     specs: {
       processor: 'Intel Core i9',
       ram: '16GB',
@@ -258,12 +280,14 @@ export const dummyProducts: Product[] = [
     id: 11,
     title: 'Used MacBook Air 15" M2 (2023)',
     description:
-      'Lightly used MacBook Air 15-inch with M2 chip. Only 4 months old with minimal usage. No scratches or dents. Includes original packaging and accessories.',
+      'Lightly used MacBook Air 15-inch with M2 chip. This expanded-size Air model combines the sleek, fanless design with a significantly larger display area, perfect for productivity and entertainment. Only 4 months old with minimal usage from a careful owner who primarily used it as a secondary device. The laptop is in pristine condition with no scratches, dents, or signs of wear. The Midnight color finish is still flawless with minimal fingerprint marks. Battery health is at 100% with only 15 charging cycles. Includes original packaging with Apple stickers, USB-C charging brick, and braided USB-C to MagSafe 3 cable. This larger Air model offers the perfect balance of portability, screen real estate, and all-day battery life, making it ideal for students, writers, and professionals who value both mobility and screen space.',
     status: 'active',
     createdAt: '2023-06-05T10:00:00Z',
+    postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Air',
     price: 1099,
     score: 9.0,
+    location: 'Budapest',
     specs: {
       processor: 'M2 8-core',
       ram: '8GB',
@@ -284,9 +308,11 @@ export const dummyProducts: Product[] = [
       'Used MacBook Air with redesigned M2 chassis. Some light scratches on the bottom. Battery health at 91%. Includes original charger but no box.',
     status: 'active',
     createdAt: '2022-07-08T11:30:00Z',
+    postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Air',
     price: 899,
     score: 8.8,
+    location: 'Budapest',
     specs: {
       processor: 'M2 8-core',
       ram: '8GB',
@@ -307,9 +333,11 @@ export const dummyProducts: Product[] = [
       'Pre-owned MacBook Air with M2 chip. Professionally refurbished with 90-day warranty. Upgraded configuration with 16GB RAM and 512GB storage.',
     status: 'active',
     createdAt: '2022-07-10T09:45:00Z',
+    postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Air',
     price: 1199,
     score: 9.2,
+    location: 'Budapest',
     specs: {
       processor: 'M2 8-core',
       ram: '16GB',
@@ -327,12 +355,14 @@ export const dummyProducts: Product[] = [
     id: 14,
     title: 'Used MacBook Air 13" M1 (2020)',
     description:
-      'Used MacBook Air with first-generation M1 chip. Great condition with minimal wear. Battery health at 89%. Includes original charger and box.',
+      'Used MacBook Air with first-generation M1 chip. This groundbreaking model revolutionized the laptop market with its exceptional performance-to-power ratio and silent, fanless operation. The laptop is in great condition with minimal wear from light home office use. The aluminum chassis shows no dents and only the slightest surface marks on the bottom panel. Battery health is at an excellent 89%, providing 8-10 hours of real-world usage on a single charge. The beautiful gold finish still looks premium and eye-catching. This package includes the original 30W USB-C charger, original box with Apple stickers, and quick start guide. The M1 MacBook Air remains one of the best value laptops available, offering performance that rivals many higher-priced machines while maintaining incredible efficiency and portability. Perfect for students, writers, and professionals who need reliable all-day computing.',
     status: 'active',
     createdAt: '2020-11-10T12:00:00Z',
+    postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Air',
     price: 699,
     score: 8.9,
+    location: 'Budapest',
     specs: {
       processor: 'M1 8-core',
       ram: '8GB',
@@ -353,9 +383,11 @@ export const dummyProducts: Product[] = [
       'Used MacBook Air with upgraded 16GB RAM and 512GB storage. Some light scratches but excellent performance. Battery health at 90%. Includes charger.',
     status: 'active',
     createdAt: '2020-11-12T14:30:00Z',
+    postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Air',
     price: 899,
     score: 9.0,
+    location: 'Budapest',
     specs: {
       processor: 'M1 8-core',
       ram: '16GB',
@@ -376,9 +408,11 @@ export const dummyProducts: Product[] = [
       'Used Intel-based MacBook Air from early 2020. Shows moderate wear with some scratches. Battery health at 80%. Includes aftermarket charger.',
     status: 'inactive',
     createdAt: '2020-03-18T10:15:00Z',
+    postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Air',
     price: 499,
     score: 7.5,
+    location: 'Budapest',
     specs: {
       processor: 'Intel Core i5 dual-core',
       ram: '8GB',
@@ -400,9 +434,11 @@ export const dummyProducts: Product[] = [
       'Pre-owned high-end Intel MacBook Air with quad-core i7. Professionally refurbished with new battery. Includes 60-day warranty and original charger.',
     status: 'inactive',
     createdAt: '2020-03-20T11:45:00Z',
+    postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Air',
     price: 699,
     score: 8.5,
+    location: 'Budapest',
     specs: {
       processor: 'Intel Core i7 quad-core',
       ram: '16GB',
@@ -423,9 +459,11 @@ export const dummyProducts: Product[] = [
       'Used MacBook Air with M2 chip in Midnight color. Some fingerprint smudges but otherwise excellent condition. Battery health at 95%. Includes original accessories.',
     status: 'active',
     createdAt: '2022-07-15T13:20:00Z',
+    postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Air',
     price: 999,
     score: 9.5,
+    location: 'Budapest',
     specs: {
       processor: 'M2 8-core',
       ram: '8GB',
@@ -443,12 +481,14 @@ export const dummyProducts: Product[] = [
     id: 19,
     title: 'Used MacBook Air 15" M2 (2023)',
     description:
-      'Used MacBook Air 15-inch with upgraded specs. Only 5 months old with AppleCare+ until 2026. Excellent condition with minimal usage. Includes original box and accessories.',
+      'Used MacBook Air 15-inch with upgraded specs, featuring the powerful M2 chip with enhanced performance for demanding applications. This premium configuration includes 16GB of unified memory, allowing for seamless multitasking and smooth operation of memory-intensive applications like Photoshop, Final Cut Pro, and development environments. The spacious 512GB SSD provides ample storage for your projects, applications, and media library while delivering lightning-fast data access. Only 5 months old and covered by AppleCare+ until 2026, providing comprehensive protection against accidents and hardware failures. The laptop has been meticulously maintained in excellent condition with minimal usage in a smoke-free, pet-free home office environment. The beautiful Starlight finish still looks immaculate with no scratches or dents. This complete package includes the original box with all documentation, Apple stickers, original 35W Dual USB-C charger, and braided USB-C to MagSafe 3 cable. The 15-inch display provides significantly more screen real estate than the traditional 13-inch model, making it ideal for productivity while maintaining the iconic thin and light design of the Air series.',
     status: 'active',
     createdAt: '2023-06-10T09:30:00Z',
+    postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Air',
     price: 1399,
     score: 9.2,
+    location: 'Budapest',
     specs: {
       processor: 'M2 8-core',
       ram: '16GB',
@@ -469,9 +509,11 @@ export const dummyProducts: Product[] = [
       'Used MacBook Air with M1 chip and upgraded 512GB storage. Good condition with some minor scratches on the bottom. Battery health at 87%. Includes charger.',
     status: 'active',
     createdAt: '2020-11-15T15:45:00Z',
+    postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Air',
     price: 799,
     score: 8.7,
+    location: 'Budapest',
     specs: {
       processor: 'M1 8-core',
       ram: '8GB',

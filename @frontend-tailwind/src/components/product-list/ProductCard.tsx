@@ -3,6 +3,7 @@ import { calculateValueScore, getValueLabel } from '../../utils/productUtils';
 import { classNames } from '../../utils/classNames';
 import { ProductCardProps } from './types';
 import { useProductList } from './ProductListContext';
+import { format } from 'date-fns';
 
 const ProductCard = ({ product }: Omit<ProductCardProps, 'category'>) => {
   const { category } = useProductList();
@@ -10,6 +11,9 @@ const ProductCard = ({ product }: Omit<ProductCardProps, 'category'>) => {
   // Calculate value score for the product
   const valueScore = calculateValueScore(product.score, product.price);
   const valueLabel = getValueLabel(valueScore);
+
+  // Format the posted date
+  const formattedPostedDate = format(new Date(product.postedAt), 'MMM d, yyyy');
 
   return (
     <Link
@@ -36,11 +40,19 @@ const ProductCard = ({ product }: Omit<ProductCardProps, 'category'>) => {
           </span>
         </div>
 
-        {!category && (
-          <span className='text-xs text-purple-600 dark:text-purple-400 font-medium transition-colors duration-200 block mb-2'>
-            {product.category}
+        <div className='flex flex-col mb-2'>
+          {!category && (
+            <span className='text-xs text-purple-600 dark:text-purple-400 font-medium transition-colors duration-200'>
+              {product.category}
+            </span>
+          )}
+          <span className='text-xs text-gray-600 dark:text-gray-400 transition-colors duration-200'>
+            {product.location}
           </span>
-        )}
+          <span className='text-xs text-gray-500 dark:text-gray-500 transition-colors duration-200'>
+            Posted: {formattedPostedDate}
+          </span>
+        </div>
 
         <div className='flex items-center justify-between mb-3'>
           <span className='text-lg text-orange-600 dark:text-orange-500 font-semibold'>
@@ -141,11 +153,19 @@ const ProductCard = ({ product }: Omit<ProductCardProps, 'category'>) => {
                   {product.status}
                 </span>
               </div>
-              {!category && (
-                <span className='text-xs text-purple-600 dark:text-purple-400 font-medium transition-colors duration-200'>
-                  {product.category}
+              <div className='flex flex-col'>
+                {!category && (
+                  <span className='text-xs text-purple-600 dark:text-purple-400 font-medium transition-colors duration-200'>
+                    {product.category}
+                  </span>
+                )}
+                <span className='text-xs text-gray-600 dark:text-gray-400 transition-colors duration-200'>
+                  {product.location}
                 </span>
-              )}
+                <span className='text-xs text-gray-500 dark:text-gray-500 transition-colors duration-200'>
+                  Posted: {formattedPostedDate}
+                </span>
+              </div>
             </div>
 
             <div className='flex flex-wrap items-center gap-2 flex-shrink-0 mt-1 sm:mt-0'>
