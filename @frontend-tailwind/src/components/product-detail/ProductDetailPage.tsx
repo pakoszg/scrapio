@@ -2,13 +2,16 @@ import {
   ProductDetailProvider,
   useProductDetail,
 } from './ProductDetailContext';
-import { ProductDetailPageProps } from './types';
 import BackNavigation from './BackNavigation';
 import ProductImage from './ProductImage';
 import ProductInfo from './ProductInfo';
 import ProductNotFound from './ProductNotFound';
+import { useParams } from 'react-router-dom';
 
-const ProductDetailPage = ({ productId }: ProductDetailPageProps) => {
+const ProductDetailPage = () => {
+  const { id } = useParams<{ id: string }>();
+  const productId = Number(id);
+
   return (
     <ProductDetailProvider productId={productId}>
       <ProductDetailContent />

@@ -5,7 +5,7 @@ import {
   ComputerDesktopIcon,
 } from '@heroicons/react/24/outline';
 import { useState } from 'react';
-import ThemeToggle from '../components/ThemeToggle';
+import ThemeToggle from '../components/ui/ThemeToggle';
 
 const DashboardLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);

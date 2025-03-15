@@ -2,9 +2,9 @@ import { Routes, Route } from 'react-router-dom';
 import Dashboard from './pages/Dashboard';
 import MacBookPro from './pages/MacBookPro';
 import MacBookAir from './pages/MacBookAir';
-import ProductDetail from './pages/ProductDetail';
 import DashboardLayout from './layouts/DashboardLayout';
 import { ThemeProvider } from './contexts/ThemeContext';
+import ProductDetailPage from './components/product-detail/ProductDetailPage';
 
 function App() {
   return (
@@ -14,7 +14,7 @@ function App() {
           <Route index element={<Dashboard />} />
           <Route path='macbook-pro' element={<MacBookPro />} />
           <Route path='macbook-air' element={<MacBookAir />} />
-          <Route path='product/:id' element={<ProductDetail />} />
+          <Route path='product/:id' element={<ProductDetailPage />} />
         </Route>
       </Routes>
     </ThemeProvider>
