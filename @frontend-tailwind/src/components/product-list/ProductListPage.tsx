@@ -39,20 +39,6 @@ const ProductListContent = () => {
         <p className='text-dark-700 dark:text-dark-400 text-lg transition-colors duration-200'>
           {description}
         </p>
-        <div className='mt-3 flex flex-wrap gap-4 text-xs text-dark-600 dark:text-dark-400'>
-          <div className='flex items-center'>
-            <div className='h-5 w-5 rounded-full flex items-center justify-center font-bold text-xs bg-gradient-to-br from-green-500 to-green-700 text-white mr-1.5'>
-              9+
-            </div>
-            <span>Quality score (specs vs latest models)</span>
-          </div>
-          <div className='flex items-center'>
-            <div className='h-5 w-5 rounded-md border-2 border-green-500 text-green-700 bg-green-50 dark:bg-green-900/10 flex items-center justify-center text-xs font-bold mr-1.5'>
-              7+
-            </div>
-            <span>Value score (quality vs price)</span>
-          </div>
-        </div>
       </div>
 
       {/* Search and Filter Controls */}

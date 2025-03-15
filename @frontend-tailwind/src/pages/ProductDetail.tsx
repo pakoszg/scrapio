@@ -135,12 +135,6 @@ const ProductDetail = () => {
 
           {/* Product Info with improved hierarchy and spacing */}
           <div className='p-8'>
-            <div className='mb-1'>
-              <span className='text-dark-600 dark:text-dark-400 text-sm transition-colors duration-200'>
-                Released: {product.specs.releaseYear}
-              </span>
-            </div>
-
             <div className='flex items-center gap-3 mb-3'>
               <h1 className='text-2xl md:text-3xl font-bold text-dark-900 dark:text-white transition-colors duration-200'>
                 {product.title}
