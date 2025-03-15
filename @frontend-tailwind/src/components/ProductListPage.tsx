@@ -441,6 +441,12 @@ const ProductListPage = ({
                     <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
                       {product.specs.screenSize}
                     </span>
+                    <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
+                      {product.specs.color}
+                    </span>
+                    <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
+                      {product.specs.releaseYear}
+                    </span>
                   </div>
                 </div>
               </div>
