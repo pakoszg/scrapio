@@ -440,7 +440,102 @@ const ProductListPage = ({
                 className='block w-full bg-white dark:bg-dark-800 backdrop-blur-sm border border-gray-200/50 dark:border-dark-800/50 rounded-lg shadow-sm hover:shadow-md dark:shadow-none dark:hover:shadow-none transition-all duration-300 hover:bg-gray-50 dark:hover:bg-dark-750 focus:outline-none focus:ring-2 focus:ring-purple-600'
                 aria-label={`View details for ${product.title}`}
               >
-                <div className='flex items-start p-4'>
+                {/* Mobile layout - reordered for better visibility */}
+                <div className='block sm:hidden p-4'>
+                  <div className='flex items-center gap-2 mb-2'>
+                    <h3 className='text-base font-semibold text-dark-900 dark:text-white transition-colors duration-200'>
+                      {product.title}
+                    </h3>
+                    <span
+                      className={classNames(
+                        'text-xs px-2 py-0.5 rounded-full flex-shrink-0 transition-colors duration-200',
+                        product.status === 'active'
+                          ? 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-400'
+                          : 'bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-400'
+                      )}
+                    >
+                      {product.status}
+                    </span>
+                  </div>
+
+                  {!category && (
+                    <span className='text-xs text-purple-600 dark:text-purple-400 font-medium transition-colors duration-200 block mb-2'>
+                      {product.category}
+                    </span>
+                  )}
+
+                  <div className='flex items-center justify-between mb-3'>
+                    <span className='text-lg text-orange-600 dark:text-orange-500 font-semibold'>
+                      ${product.price}
+                    </span>
+
+                    <div className='flex items-center gap-2'>
+                      {/* Quality score */}
+                      <div
+                        className={`h-7 w-7 rounded-full flex items-center justify-center font-bold text-xs ${
+                          product.score >= 9
+                            ? 'bg-gradient-to-br from-green-500 to-green-700 text-white'
+                            : product.score >= 8
+                            ? 'bg-gradient-to-br from-blue-500 to-blue-700 text-white'
+                            : product.score >= 7
+                            ? 'bg-gradient-to-br from-yellow-500 to-yellow-700 text-white'
+                            : 'bg-gradient-to-br from-red-500 to-red-700 text-white'
+                        }`}
+                        aria-label={`Quality score: ${product.score} out of 10`}
+                        title='Quality Score: Based on comparison to latest MacBook models'
+                      >
+                        {product.score}
+                      </div>
+
+                      {/* Value score */}
+                      <div
+                        className={`h-7 w-7 rounded-md flex items-center justify-center font-bold text-xs border-2 ${
+                          valueScore >= 7
+                            ? 'border-green-500 text-green-700 dark:text-green-500 bg-green-50 dark:bg-green-900/10'
+                            : valueScore >= 5
+                            ? 'border-blue-500 text-blue-700 dark:text-blue-500 bg-blue-50 dark:bg-blue-900/10'
+                            : valueScore >= 3
+                            ? 'border-yellow-500 text-yellow-700 dark:text-yellow-500 bg-yellow-50 dark:bg-yellow-900/10'
+                            : 'border-red-500 text-red-700 dark:text-red-500 bg-red-50 dark:bg-red-900/10'
+                        }`}
+                        aria-label={`Value score: ${valueScore} out of 10`}
+                        title={`Value Score: ${valueLabel}`}
+                      >
+                        {valueScore}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className='flex mb-3'>
+                    <div className='w-24 h-24 flex-shrink-0 rounded-md overflow-hidden mr-4 bg-gray-100 dark:bg-dark-900/50 flex items-center justify-center transition-colors duration-200'>
+                      <img
+                        src={product.imageUrl}
+                        alt={product.title}
+                        className='w-full h-full object-contain'
+                        loading='lazy'
+                      />
+                    </div>
+
+                    <p className='text-dark-700 dark:text-dark-400 text-sm line-clamp-4 transition-colors duration-200'>
+                      {product.description}
+                    </p>
+                  </div>
+
+                  <div className='flex flex-wrap gap-2 text-xs'>
+                    <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
+                      {product.specs.processor}
+                    </span>
+                    <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
+                      {product.specs.ram}
+                    </span>
+                    <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
+                      {product.specs.storage}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Desktop layout - unchanged */}
+                <div className='hidden sm:flex items-start p-4'>
                   <div className='w-24 h-24 flex-shrink-0 rounded-md overflow-hidden mr-4 bg-gray-100 dark:bg-dark-900/50 flex items-center justify-center transition-colors duration-200'>
                     <img
                       src={product.imageUrl}
@@ -553,22 +648,6 @@ const ProductListPage = ({
                       <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
                         {product.specs.releaseYear}
                       </span>
-
-                      {/* Score legend for mobile - only shown on smaller screens */}
-                      <div className='w-full mt-2 flex gap-2 sm:hidden'>
-                        <div className='flex items-center'>
-                          <div className='h-5 w-5 rounded-full bg-gradient-to-br from-green-500 to-green-700 text-white flex items-center justify-center text-xs font-bold'>
-                            9+
-                          </div>
-                          <span className='ml-1 text-xs'>Quality</span>
-                        </div>
-                        <div className='flex items-center ml-2'>
-                          <div className='h-5 w-5 rounded-md border-2 border-green-500 text-green-700 bg-green-50 dark:bg-green-900/10 flex items-center justify-center text-xs font-bold'>
-                            7+
-                          </div>
-                          <span className='ml-1 text-xs'>Value</span>
-                        </div>
-                      </div>
                     </div>
                   </div>
                 </div>
