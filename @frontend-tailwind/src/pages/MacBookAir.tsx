@@ -1,4 +1,4 @@
-import ProductListPage from '../components/ProductListPage';
+import ProductListPage from '@/components/product-list/ProductListPage';
 
 const MacBookAir = () => {
   return (

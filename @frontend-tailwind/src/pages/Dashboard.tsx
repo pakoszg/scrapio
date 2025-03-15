@@ -1,5 +1,4 @@
-import ProductListPage from '../components/ProductListPage';
-
+import ProductListPage from '@/components/product-list/ProductListPage';
 const Dashboard = () => {
   return (
     <ProductListPage
