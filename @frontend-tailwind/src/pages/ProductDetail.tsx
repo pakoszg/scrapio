@@ -48,26 +48,6 @@ const ProductDetail = () => {
     setAddedToWishlist(!addedToWishlist);
   };
 
-  // Get condition badge color
-  const getConditionColor = (condition: string) => {
-    switch (condition.toLowerCase()) {
-      case 'like new':
-        return 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-400 transition-colors duration-200';
-      case 'excellent':
-        return 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-400 transition-colors duration-200';
-      case 'very good':
-        return 'bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-400 transition-colors duration-200';
-      case 'good':
-        return 'bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-400 transition-colors duration-200';
-      case 'fair':
-        return 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-400 transition-colors duration-200';
-      case 'refurbished':
-        return 'bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-orange-400 transition-colors duration-200';
-      default:
-        return 'bg-gray-200 dark:bg-dark-700 text-dark-700 dark:text-dark-300 transition-colors duration-200';
-    }
-  };
-
   // Format specs with icons for better visual hierarchy
   const specsList = [
     {
@@ -135,25 +115,6 @@ const ProductDetail = () => {
                 />
               </div>
             </div>
-            {/* Status badge positioned over image */}
-            <div className='absolute top-4 left-4 flex gap-2'>
-              <span
-                className={`text-sm px-3 py-1 rounded-full font-medium transition-colors duration-200 ${
-                  product.status === 'active'
-                    ? 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-400'
-                    : 'bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-400'
-                }`}
-              >
-                {product.status}
-              </span>
-              <span
-                className={`text-sm px-3 py-1 rounded-full font-medium ${getConditionColor(
-                  product.condition
-                )}`}
-              >
-                {product.condition}
-              </span>
-            </div>
           </div>
 
           {/* Product Info with improved hierarchy and spacing */}
@@ -171,6 +132,15 @@ const ProductDetail = () => {
             <div className='flex items-center mb-6'>
               <span className='text-3xl font-bold bg-gradient-to-r from-purple-800 to-orange-800 bg-clip-text text-transparent'>
                 ${product.price}
+              </span>
+              <span
+                className={`text-sm px-3 py-1 rounded-full font-medium transition-colors duration-200 ${
+                  product.status === 'active'
+                    ? 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-400'
+                    : 'bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-400'
+                }`}
+              >
+                {product.status}
               </span>
             </div>
 
