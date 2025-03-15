@@ -14,7 +14,6 @@ export interface Product {
     color: string;
     releaseYear: number;
   };
-  tags: string[];
   imageUrl: string;
   websiteUrl: string;
   condition: string;
@@ -39,7 +38,6 @@ export const dummyProducts: Product[] = [
       color: 'Space Black',
       releaseYear: 2023,
     },
-    tags: ['pro', 'M3', 'refurbished'],
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp14-spacegray-select-202310?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1697311054290',
     websiteUrl: 'https://www.ebay.com/itm/macbook-pro-m3-pro',
@@ -62,7 +60,6 @@ export const dummyProducts: Product[] = [
       color: 'Space Black',
       releaseYear: 2023,
     },
-    tags: ['pro', 'M3', 'premium', 'applecare'],
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp16-spacegray-select-202310?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1697311053688',
     websiteUrl: 'https://www.swappa.com/listing/macbook-pro-m3-max',
@@ -85,7 +82,6 @@ export const dummyProducts: Product[] = [
       color: 'Silver',
       releaseYear: 2023,
     },
-    tags: ['pro', 'M3', 'used'],
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp14-silver-select-202310?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1697311054290',
     websiteUrl: 'https://www.facebook.com/marketplace/item/macbook-pro-m3',
@@ -108,7 +104,6 @@ export const dummyProducts: Product[] = [
       color: 'Space Gray',
       releaseYear: 2023,
     },
-    tags: ['pro', 'M2', 'refurbished', 'warranty'],
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp16-spacegray-select-202301?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1671304673202',
     websiteUrl: 'https://www.backmarket.com/macbook-pro-m2-pro',
@@ -131,7 +126,6 @@ export const dummyProducts: Product[] = [
       color: 'Space Gray',
       releaseYear: 2023,
     },
-    tags: ['pro', 'M2', 'high-performance', 'used'],
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp14-spacegray-select-202301?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1671304673229',
     websiteUrl: 'https://www.amazon.com/used/macbook-pro-m2-max',
@@ -154,7 +148,6 @@ export const dummyProducts: Product[] = [
       color: 'Silver',
       releaseYear: 2022,
     },
-    tags: ['pro', 'M2', 'touch-bar', 'used'],
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp-silver-select-202206?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1664497095569',
     websiteUrl: 'https://www.ebay.com/itm/macbook-pro-m2-touchbar',
@@ -177,7 +170,6 @@ export const dummyProducts: Product[] = [
       color: 'Silver',
       releaseYear: 2021,
     },
-    tags: ['pro', 'M1', 'used'],
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp16-silver-select-202110?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1632788574000',
     websiteUrl: 'https://www.swappa.com/listing/macbook-pro-m1-pro-16',
@@ -200,7 +192,6 @@ export const dummyProducts: Product[] = [
       color: 'Space Gray',
       releaseYear: 2021,
     },
-    tags: ['pro', 'M1', 'refurbished', 'warranty'],
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp14-spacegray-select-202110?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1632788573000',
     websiteUrl: 'https://www.backmarket.com/macbook-pro-m1-pro-14',
@@ -223,7 +214,6 @@ export const dummyProducts: Product[] = [
       color: 'Space Gray',
       releaseYear: 2020,
     },
-    tags: ['pro', 'M1', 'used'],
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp-spacegray-select-202011?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1603406905000',
     websiteUrl: 'https://www.facebook.com/marketplace/item/macbook-pro-m1-13',
@@ -246,7 +236,6 @@ export const dummyProducts: Product[] = [
       color: 'Space Gray',
       releaseYear: 2019,
     },
-    tags: ['pro', 'intel', 'dedicated-gpu', 'used'],
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp16touch-space-select-201911?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1572825197207',
     websiteUrl: 'https://www.ebay.com/itm/macbook-pro-16-intel-i9',
@@ -271,7 +260,6 @@ export const dummyProducts: Product[] = [
       color: 'Midnight',
       releaseYear: 2023,
     },
-    tags: ['air', 'M2', 'large-screen', 'used'],
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba15-midnight-select-202306?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1684518479433',
     websiteUrl: 'https://www.swappa.com/listing/macbook-air-m2-15',
@@ -294,7 +282,6 @@ export const dummyProducts: Product[] = [
       color: 'Starlight',
       releaseYear: 2022,
     },
-    tags: ['air', 'M2', 'used'],
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba-starlight-select-202206?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1653084303732',
     websiteUrl: 'https://www.facebook.com/marketplace/item/macbook-air-m2-13',
@@ -317,7 +304,6 @@ export const dummyProducts: Product[] = [
       color: 'Space Gray',
       releaseYear: 2022,
     },
-    tags: ['air', 'M2', 'refurbished', 'upgraded'],
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba-spacegray-select-202206?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1653084303733',
     websiteUrl: 'https://www.backmarket.com/macbook-air-m2-16gb',
@@ -340,7 +326,6 @@ export const dummyProducts: Product[] = [
       color: 'Gold',
       releaseYear: 2020,
     },
-    tags: ['air', 'M1', 'used'],
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba-gold-select-202011?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1603399121000',
     websiteUrl: 'https://www.ebay.com/itm/macbook-air-m1-gold',
@@ -363,7 +348,6 @@ export const dummyProducts: Product[] = [
       color: 'Silver',
       releaseYear: 2020,
     },
-    tags: ['air', 'M1', 'upgraded', 'used'],
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba-silver-select-202011?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1603399121000',
     websiteUrl: 'https://www.swappa.com/listing/macbook-air-m1-16gb',
@@ -386,7 +370,6 @@ export const dummyProducts: Product[] = [
       color: 'Space Gray',
       releaseYear: 2020,
     },
-    tags: ['air', 'intel', 'used'],
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba-spacegray-select-201810?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1603332211000',
     websiteUrl:
@@ -410,7 +393,6 @@ export const dummyProducts: Product[] = [
       color: 'Silver',
       releaseYear: 2020,
     },
-    tags: ['air', 'intel', 'refurbished', 'high-end'],
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba-silver-select-201810?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1603332212000',
     websiteUrl: 'https://www.backmarket.com/macbook-air-i7-2020',
@@ -433,7 +415,6 @@ export const dummyProducts: Product[] = [
       color: 'Midnight',
       releaseYear: 2022,
     },
-    tags: ['air', 'M2', 'used'],
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba-midnight-select-202206?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1653084303732',
     websiteUrl: 'https://www.amazon.com/used/macbook-air-m2-midnight',
@@ -456,7 +437,6 @@ export const dummyProducts: Product[] = [
       color: 'Starlight',
       releaseYear: 2023,
     },
-    tags: ['air', 'M2', 'upgraded', 'applecare'],
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba15-starlight-select-202306?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1684518479434',
     websiteUrl: 'https://www.swappa.com/listing/macbook-air-m2-15-16gb',
@@ -479,7 +459,6 @@ export const dummyProducts: Product[] = [
       color: 'Space Gray',
       releaseYear: 2020,
     },
-    tags: ['air', 'M1', 'used'],
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba-spacegray-select-202011?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1603399121000',
     websiteUrl: 'https://www.ebay.com/itm/macbook-air-m1-512gb',
