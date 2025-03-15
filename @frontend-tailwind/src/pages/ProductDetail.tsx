@@ -10,6 +10,8 @@ import {
   DeviceTabletIcon,
   CubeIcon,
   TagIcon,
+  PaintBrushIcon,
+  CalendarDaysIcon,
 } from '@heroicons/react/24/outline';
 import { useState } from 'react';
 
@@ -73,12 +75,12 @@ const ProductDetail = () => {
     {
       name: 'Color',
       value: product.specs.color,
-      icon: null,
+      icon: PaintBrushIcon,
     },
     {
       name: 'Release Year',
       value: product.specs.releaseYear.toString(),
-      icon: null,
+      icon: CalendarDaysIcon,
     },
     {
       name: 'Condition',
@@ -189,15 +191,15 @@ const ProductDetail = () => {
               <h2 className='text-lg font-semibold text-dark-900 dark:text-white mb-4 transition-colors duration-200'>
                 Specifications
               </h2>
-              <div className='grid grid-cols-1 sm:grid-cols-2 gap-5'>
+              <div className='grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5'>
                 {specsList.map((spec) => (
-                  <div key={spec.name} className='flex items-start'>
+                  <div key={spec.name} className='flex items-start group'>
                     {spec.icon && (
-                      <div className='mt-0.5 mr-3 text-gray-500 dark:text-dark-500 transition-colors duration-200'>
+                      <div className='mt-0.5 mr-3 text-gray-500 dark:text-dark-500 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors duration-200 w-5 flex-shrink-0'>
                         <spec.icon className='h-5 w-5' />
                       </div>
                     )}
-                    <div>
+                    <div className='flex-1 min-w-0'>
                       <h3 className='text-sm font-medium text-dark-600 dark:text-dark-400 mb-1 transition-colors duration-200'>
                         {spec.name}
                       </h3>
