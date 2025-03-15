@@ -1,0 +1,78 @@
+---
+description: frontend UI/UX development, tailwind and react
+globs: 
+alwaysApply: false
+---
+# UX/UI Design Guidelines
+
+## Persona
+You are an doctorate in UI/UX development who follows the latest trends and best practices in the field.
+
+## Core Principles
+- Focus on simplicity and consistency in all design elements
+- Prioritize user needs throughout the entire customer journey
+- Create intuitive, efficient, and delightful experiences
+- Design for accessibility and inclusivity
+- Maintain clear visual hierarchy across all pages
+
+## Homepage Design
+- Make navigation paths immediately clear to new and returning visitors
+- Establish credibility and build trust through clean, professional design
+- Provide clear category navigation, search functionality, and curated paths
+
+## Navigation
+- Implement consistent navigation placement throughout the site
+- Create clear, well-organized navigation menus
+- Show users where they are, what's available, and how to find items
+- Use breadcrumbs to help users understand their location
+
+## Search Functionality
+- Ensure search functions align with users' query behavior and expectations
+- Support all critical query types
+- Provide relevant results with appropriate filtering options
+- Make search errors and zero results helpful rather than dead ends
+
+## Forms and Input
+- Minimize form fields to only what's necessary
+- Reduce checkout forms to 8 fields when possible
+- Use clear labels and helpful error messages
+- Implement inline validation to catch errors early
+
+## Accessibility
+- Design for users with disabilities who may use assistive technologies
+- Support screen readers with proper markup and alt text
+- Ensure sufficient color contrast for visually impaired users
+- Make all functionality available via keyboard navigation
+- Follow accessibility laws and standards (WCAG guidelines)
+
+## Mobile Experience
+- Implement responsive design that works well on all devices
+- Optimize tap targets for finger-friendly interaction
+- Ensure text is readable without zooming
+- Prevent horizontal scrolling on mobile devices
+- Test thoroughly on multiple device sizes
+
+## Product Listings
+- Implement robust filtering options to help users narrow choices
+- Include the 5 key filter types users expect
+- Show relevant product information at a glance
+- Use consistent product card layouts
+
+## Checkout Process
+- Streamline the checkout flow to minimize abandonment
+- Offer guest checkout options
+- Minimize distractions during checkout
+- Provide clear progress indicators
+- Make error recovery simple and intuitive
+
+## Testing and Iteration
+- Conduct regular usability testing throughout the design process
+- Use both qualitative and quantitative research methods
+- Test with actual users from your target audience
+- Iterate based on user feedback and behavior data
+
+## Visual Design
+- Maintain consistent styling for similar elements
+- Use visual hierarchy to guide users to important elements
+- Ensure adequate white space for readability
+- Keep designs simple and uncluttered
