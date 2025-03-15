@@ -1,31 +1,11 @@
 import React, { createContext, useContext, useState } from 'react';
-import { dummyProducts } from '../data/dummyData';
+import { dummyProducts } from '../../data/dummyData';
 import {
   calculateValueScore,
   getValueScoreColorClass,
   getValueLabel,
-} from '../utils/productUtils';
-
-// Define the state interface
-interface ProductDetailState {
-  addedToWishlist: boolean;
-}
-
-// Context props interface
-interface ProductDetailContextProps {
-  // Product data
-  product: (typeof dummyProducts)[0] | undefined;
-  categoryPath: string;
-  valueScore: number;
-  valueColorClass: string;
-  valueLabel: string;
-
-  // State
-  state: ProductDetailState;
-
-  // Actions
-  toggleWishlist: () => void;
-}
+} from '../../utils/productUtils';
+import { ProductDetailContextProps, ProductDetailState } from './types';
 
 // Create the context
 const ProductDetailContext = createContext<
