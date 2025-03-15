@@ -1,28 +1,31 @@
 import Pagination from '../ui/Pagination';
-import { PaginationControlsProps } from './types';
+import { useProductList } from './ProductListContext';
 
-const PaginationControls = ({
-  currentPage,
-  totalPages,
-  indexOfFirstItem,
-  indexOfLastItem,
-  totalItems,
-  onPageChange,
-  activeFilterCount,
-  clearFilters,
-}: PaginationControlsProps) => {
+const PaginationControls = () => {
+  const {
+    currentPage,
+    totalPages,
+    indexOfFirstItem,
+    indexOfLastItem,
+    filteredProducts,
+    handlePageChange,
+    activeFilterCount,
+    clearFilters,
+  } = useProductList();
+
   return (
     <div className='mb-4 flex flex-col sm:flex-row justify-between items-center'>
       <p className='text-dark-700 dark:text-dark-400 mb-3 sm:mb-0 transition-colors duration-200'>
         Showing{' '}
         <span className='font-medium text-dark-900 dark:text-white transition-colors duration-200'>
-          {indexOfFirstItem + 1}-{Math.min(indexOfLastItem, totalItems)}
+          {indexOfFirstItem + 1}-
+          {Math.min(indexOfLastItem, filteredProducts.length)}
         </span>{' '}
         of{' '}
         <span className='font-medium text-dark-900 dark:text-white transition-colors duration-200'>
-          {totalItems}
+          {filteredProducts.length}
         </span>{' '}
-        {totalItems === 1 ? 'result' : 'results'}
+        {filteredProducts.length === 1 ? 'result' : 'results'}
         {activeFilterCount > 0 && (
           <button
             type='button'
@@ -40,7 +43,7 @@ const PaginationControls = ({
           <Pagination
             currentPage={currentPage}
             totalPages={totalPages}
-            onPageChange={onPageChange}
+            onPageChange={handlePageChange}
             maxPagesToShow={5}
             size='sm'
             variant='default'

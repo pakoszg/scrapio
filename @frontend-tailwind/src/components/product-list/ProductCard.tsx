@@ -2,8 +2,11 @@ import { Link } from 'react-router-dom';
 import { calculateValueScore, getValueLabel } from '../../utils/productUtils';
 import { classNames } from '../../utils/classNames';
 import { ProductCardProps } from './types';
+import { useProductList } from './ProductListContext';
 
-const ProductCard = ({ product, category }: ProductCardProps) => {
+const ProductCard = ({ product }: Omit<ProductCardProps, 'category'>) => {
+  const { category } = useProductList();
+
   // Calculate value score for the product
   const valueScore = calculateValueScore(product.score, product.price);
   const valueLabel = getValueLabel(valueScore);

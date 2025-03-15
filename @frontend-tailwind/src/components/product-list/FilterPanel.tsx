@@ -1,35 +1,37 @@
 import FilterSelect from '../ui/FilterSelect';
 import Button from '../ui/Button';
 import { classNames } from '../../utils/classNames';
-import { FilterPanelProps } from './types';
+import { useProductList } from './ProductListContext';
 
-const FilterPanel = ({
-  category,
-  showFilters,
-  categoryFilter,
-  processorFilter,
-  ramFilter,
-  storageFilter,
-  screenSizeFilter,
-  statusFilter,
-  scoreFilter,
-  valueFilter,
-  itemsPerPage,
-  processors,
-  ramOptions,
-  storageOptions,
-  screenSizes,
-  setCategoryFilter,
-  setProcessorFilter,
-  setRamFilter,
-  setStorageFilter,
-  setScreenSizeFilter,
-  setStatusFilter,
-  setScoreFilter,
-  setValueFilter,
-  setItemsPerPage,
-  clearFilters,
-}: FilterPanelProps) => {
+const FilterPanel = () => {
+  const {
+    category,
+    showFilters,
+    categoryFilter,
+    processorFilter,
+    ramFilter,
+    storageFilter,
+    screenSizeFilter,
+    statusFilter,
+    scoreFilter,
+    valueFilter,
+    itemsPerPage,
+    processors,
+    ramOptions,
+    storageOptions,
+    screenSizes,
+    setCategoryFilter,
+    setProcessorFilter,
+    setRamFilter,
+    setStorageFilter,
+    setScreenSizeFilter,
+    setStatusFilter,
+    setScoreFilter,
+    setValueFilter,
+    setItemsPerPage,
+    clearFilters,
+  } = useProductList();
+
   return (
     <div
       id='filter-panel'

@@ -5,18 +5,20 @@ import {
 } from '@heroicons/react/24/outline';
 import Button from '../ui/Button';
 import { classNames } from '../../utils/classNames';
-import { SearchBarProps } from './types';
+import { useProductList } from './ProductListContext';
 
-const SearchBar = ({
-  searchPlaceholder,
-  searchTerm,
-  setSearchTerm,
-  isSearchFocused,
-  setIsSearchFocused,
-  showFilters,
-  setShowFilters,
-  activeFilterCount,
-}: SearchBarProps) => {
+const SearchBar = () => {
+  const {
+    searchPlaceholder,
+    searchTerm,
+    setSearchTerm,
+    isSearchFocused,
+    setIsSearchFocused,
+    showFilters,
+    setShowFilters,
+    activeFilterCount,
+  } = useProductList();
+
   return (
     <div className='flex flex-col md:flex-row gap-3 items-start md:items-center mb-4'>
       {/* Search with visual feedback */}
