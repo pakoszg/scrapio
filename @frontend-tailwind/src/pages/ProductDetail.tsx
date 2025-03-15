@@ -239,23 +239,6 @@ const ProductDetail = () => {
                 ))}
               </div>
             </div>
-
-            {/* Tags with improved visual design */}
-            <div className='border-t border-gray-200 dark:border-dark-700 pt-6 transition-colors duration-200'>
-              <h3 className='text-sm font-medium text-dark-600 dark:text-dark-400 mb-3 transition-colors duration-200'>
-                Tags
-              </h3>
-              <div className='flex flex-wrap gap-2'>
-                {product.tags.map((tag, index) => (
-                  <span
-                    key={index}
-                    className='bg-gray-200 dark:bg-dark-700 text-dark-700 dark:text-dark-300 px-3 py-1.5 rounded-full text-sm hover:bg-gray-300 dark:hover:bg-dark-600 transition-colors duration-200'
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </div>
