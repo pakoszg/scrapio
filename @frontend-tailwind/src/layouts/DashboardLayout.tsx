@@ -37,9 +37,9 @@ const DashboardLayout = () => {
           <div className='flex items-center justify-between'>
             <h2 className='text-xl font-bold bg-gradient-to-r from-purple-600 via-purple-500 to-orange-500 bg-clip-text text-transparent'>
               <span className='text-dark-900 dark:text-white transition-colors duration-200'>
-                Mac
+                Scrap
               </span>
-              Book Store
+              io
             </h2>
             <div className='flex items-center space-x-2'>
               <ThemeToggle />
@@ -77,9 +77,9 @@ const DashboardLayout = () => {
           <div className='flex items-center justify-between'>
             <h2 className='text-2xl font-bold bg-gradient-to-r from-purple-600 via-purple-500 to-orange-500 bg-clip-text text-transparent'>
               <span className='text-dark-900 dark:text-white transition-colors duration-200'>
-                Mac
+                Scrap
               </span>
-              Book Store
+              io
             </h2>
           </div>
           <nav className='flex flex-1 flex-col mt-8'>
