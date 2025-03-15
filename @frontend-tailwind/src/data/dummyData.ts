@@ -6,6 +6,7 @@ export interface Product {
   createdAt: string;
   category: 'MacBook Pro' | 'MacBook Air';
   price: number;
+  score: number;
   specs: {
     processor: string;
     ram: string;
@@ -30,6 +31,7 @@ export const dummyProducts: Product[] = [
     createdAt: '2023-11-10T10:30:00Z',
     category: 'MacBook Pro',
     price: 1699,
+    score: 9.2,
     specs: {
       processor: 'M3 Pro 12-core',
       ram: '18GB',
@@ -52,6 +54,7 @@ export const dummyProducts: Product[] = [
     createdAt: '2023-11-15T14:45:00Z',
     category: 'MacBook Pro',
     price: 2999,
+    score: 9.5,
     specs: {
       processor: 'M3 Max 16-core',
       ram: '36GB',
@@ -74,6 +77,7 @@ export const dummyProducts: Product[] = [
     createdAt: '2023-11-05T09:15:00Z',
     category: 'MacBook Pro',
     price: 1299,
+    score: 8.5,
     specs: {
       processor: 'M3 8-core',
       ram: '16GB',
@@ -96,6 +100,7 @@ export const dummyProducts: Product[] = [
     createdAt: '2023-01-10T11:00:00Z',
     category: 'MacBook Pro',
     price: 1999,
+    score: 9.0,
     specs: {
       processor: 'M2 Pro 12-core',
       ram: '16GB',
@@ -118,6 +123,7 @@ export const dummyProducts: Product[] = [
     createdAt: '2023-01-28T16:20:00Z',
     category: 'MacBook Pro',
     price: 2499,
+    score: 9.3,
     specs: {
       processor: 'M2 Max 12-core',
       ram: '32GB',
@@ -140,6 +146,7 @@ export const dummyProducts: Product[] = [
     createdAt: '2022-06-15T13:40:00Z',
     category: 'MacBook Pro',
     price: 899,
+    score: 8.0,
     specs: {
       processor: 'M2 8-core',
       ram: '8GB',
@@ -162,6 +169,7 @@ export const dummyProducts: Product[] = [
     createdAt: '2021-10-25T10:10:00Z',
     category: 'MacBook Pro',
     price: 1699,
+    score: 9.5,
     specs: {
       processor: 'M1 Pro 10-core',
       ram: '16GB',
@@ -184,6 +192,7 @@ export const dummyProducts: Product[] = [
     createdAt: '2021-10-20T09:30:00Z',
     category: 'MacBook Pro',
     price: 1499,
+    score: 9.0,
     specs: {
       processor: 'M1 Pro 8-core',
       ram: '16GB',
@@ -206,6 +215,7 @@ export const dummyProducts: Product[] = [
     createdAt: '2020-11-10T11:45:00Z',
     category: 'MacBook Pro',
     price: 799,
+    score: 8.2,
     specs: {
       processor: 'M1 8-core',
       ram: '8GB',
@@ -228,6 +238,7 @@ export const dummyProducts: Product[] = [
     createdAt: '2019-11-15T14:20:00Z',
     category: 'MacBook Pro',
     price: 1199,
+    score: 8.5,
     specs: {
       processor: 'Intel Core i9',
       ram: '16GB',
@@ -252,6 +263,7 @@ export const dummyProducts: Product[] = [
     createdAt: '2023-06-05T10:00:00Z',
     category: 'MacBook Air',
     price: 1099,
+    score: 9.0,
     specs: {
       processor: 'M2 8-core',
       ram: '8GB',
@@ -274,6 +286,7 @@ export const dummyProducts: Product[] = [
     createdAt: '2022-07-08T11:30:00Z',
     category: 'MacBook Air',
     price: 899,
+    score: 8.8,
     specs: {
       processor: 'M2 8-core',
       ram: '8GB',
@@ -296,6 +309,7 @@ export const dummyProducts: Product[] = [
     createdAt: '2022-07-10T09:45:00Z',
     category: 'MacBook Air',
     price: 1199,
+    score: 9.2,
     specs: {
       processor: 'M2 8-core',
       ram: '16GB',
@@ -318,6 +332,7 @@ export const dummyProducts: Product[] = [
     createdAt: '2020-11-10T12:00:00Z',
     category: 'MacBook Air',
     price: 699,
+    score: 8.9,
     specs: {
       processor: 'M1 8-core',
       ram: '8GB',
@@ -340,6 +355,7 @@ export const dummyProducts: Product[] = [
     createdAt: '2020-11-12T14:30:00Z',
     category: 'MacBook Air',
     price: 899,
+    score: 9.0,
     specs: {
       processor: 'M1 8-core',
       ram: '16GB',
@@ -362,6 +378,7 @@ export const dummyProducts: Product[] = [
     createdAt: '2020-03-18T10:15:00Z',
     category: 'MacBook Air',
     price: 499,
+    score: 7.5,
     specs: {
       processor: 'Intel Core i5 dual-core',
       ram: '8GB',
@@ -385,6 +402,7 @@ export const dummyProducts: Product[] = [
     createdAt: '2020-03-20T11:45:00Z',
     category: 'MacBook Air',
     price: 699,
+    score: 8.5,
     specs: {
       processor: 'Intel Core i7 quad-core',
       ram: '16GB',
@@ -407,6 +425,7 @@ export const dummyProducts: Product[] = [
     createdAt: '2022-07-15T13:20:00Z',
     category: 'MacBook Air',
     price: 999,
+    score: 9.5,
     specs: {
       processor: 'M2 8-core',
       ram: '8GB',
@@ -429,6 +448,7 @@ export const dummyProducts: Product[] = [
     createdAt: '2023-06-10T09:30:00Z',
     category: 'MacBook Air',
     price: 1399,
+    score: 9.2,
     specs: {
       processor: 'M2 8-core',
       ram: '16GB',
@@ -451,6 +471,7 @@ export const dummyProducts: Product[] = [
     createdAt: '2020-11-15T15:45:00Z',
     category: 'MacBook Air',
     price: 799,
+    score: 8.7,
     specs: {
       processor: 'M1 8-core',
       ram: '8GB',

@@ -12,13 +12,26 @@ import {
   TagIcon,
   PaintBrushIcon,
   CalendarDaysIcon,
+  ScaleIcon,
 } from '@heroicons/react/24/outline';
 import { useState } from 'react';
+import {
+  calculateValueScore,
+  getValueScoreColorClass,
+  getValueLabel,
+} from '../utils/productUtils';
 
 const ProductDetail = () => {
   const { id } = useParams<{ id: string }>();
   const product = dummyProducts.find((p) => p.id === Number(id));
   const [addedToWishlist, setAddedToWishlist] = useState(false);
+
+  // Calculate value score
+  const valueScore = product
+    ? calculateValueScore(product.score, product.price)
+    : 0;
+  const valueColorClass = getValueScoreColorClass(valueScore);
+  const valueLabel = getValueLabel(valueScore);
 
   if (!product) {
     return (
@@ -28,15 +41,16 @@ const ProductDetail = () => {
             Product not found
           </h2>
           <p className='text-dark-700 dark:text-dark-400 mb-8 transition-colors duration-200'>
-            The MacBook you're looking for doesn't exist or has been removed.
+            The product you're looking for doesn't exist or has been removed
+            from Scrapio.
           </p>
           <Link
             to='/'
             className='inline-flex items-center text-dark-900 dark:text-white hover:text-purple-700 dark:hover:text-purple-400 transition-colors focus:outline-none focus:ring-2 focus:ring-purple-800 focus:ring-offset-2 focus:ring-offset-gray-50 dark:focus:ring-offset-dark-950 rounded-md px-2 py-1'
-            aria-label='Return to all MacBooks'
+            aria-label='Return to all products on Scrapio'
           >
             <ArrowLeftIcon className='h-5 w-5 mr-2' />
-            Back to All MacBooks
+            Back to All Products
           </Link>
         </div>
       </div>
@@ -121,6 +135,12 @@ const ProductDetail = () => {
 
           {/* Product Info with improved hierarchy and spacing */}
           <div className='p-8'>
+            <div className='mb-1'>
+              <span className='text-dark-600 dark:text-dark-400 text-sm transition-colors duration-200'>
+                Released: {product.specs.releaseYear}
+              </span>
+            </div>
+
             <h1 className='text-2xl md:text-3xl font-bold text-dark-900 dark:text-white mb-3 transition-colors duration-200'>
               {product.title}
             </h1>
@@ -138,6 +158,62 @@ const ProductDetail = () => {
               >
                 {product.status}
               </span>
+            </div>
+
+            {/* Value and Score Information */}
+            <div className='flex items-center space-x-6 mb-8'>
+              {/* Score indicator */}
+              <div className='flex items-center'>
+                <div
+                  className={`h-12 w-12 rounded-full flex items-center justify-center font-bold text-lg ${
+                    product.score >= 9
+                      ? 'bg-gradient-to-br from-green-500 to-green-700 text-white'
+                      : product.score >= 8
+                      ? 'bg-gradient-to-br from-blue-500 to-blue-700 text-white'
+                      : product.score >= 7
+                      ? 'bg-gradient-to-br from-yellow-500 to-yellow-700 text-white'
+                      : 'bg-gradient-to-br from-red-500 to-red-700 text-white'
+                  } shadow-md`}
+                  aria-label={`Product score: ${product.score} out of 10`}
+                >
+                  {product.score}
+                </div>
+                <div className='ml-2'>
+                  <span className='text-xs uppercase text-dark-500 dark:text-dark-400 font-medium tracking-wider block transition-colors duration-200'>
+                    Quality
+                  </span>
+                  <span className='text-dark-900 dark:text-white font-medium transition-colors duration-200'>
+                    {product.score >= 9
+                      ? 'Excellent'
+                      : product.score >= 8
+                      ? 'Very Good'
+                      : product.score >= 7
+                      ? 'Good'
+                      : 'Average'}
+                  </span>
+                </div>
+              </div>
+
+              {/* Value indicator */}
+              <div className='flex items-center'>
+                <div
+                  className={`h-12 w-12 rounded-full flex items-center justify-center font-bold text-lg ${valueColorClass} shadow-md`}
+                  aria-label={`Value score: ${valueScore} out of 10`}
+                >
+                  {valueScore}
+                </div>
+                <div className='ml-2'>
+                  <span className='text-xs uppercase text-dark-500 dark:text-dark-400 font-medium tracking-wider block transition-colors duration-200'>
+                    Value
+                  </span>
+                  <span className='text-dark-900 dark:text-white font-medium transition-colors duration-200'>
+                    {valueLabel}
+                  </span>
+                  <span className='text-xs text-dark-500 dark:text-dark-400 block mt-0.5 transition-colors duration-200'>
+                    Quality relative to price
+                  </span>
+                </div>
+              </div>
             </div>
 
             <p className='text-dark-700 dark:text-dark-300 text-lg mb-8 leading-relaxed transition-colors duration-200'>
@@ -173,7 +249,7 @@ const ProductDetail = () => {
                 target='_blank'
                 rel='noopener noreferrer'
                 className='flex-1 px-6 py-3 rounded-lg font-medium transition-all duration-200 flex items-center justify-center bg-gradient-to-r from-purple-800 to-orange-800 hover:from-purple-900 hover:to-orange-900 text-white'
-                aria-label='Visit website to purchase this MacBook'
+                aria-label='Visit website to purchase this product'
               >
                 <ArrowTopRightOnSquareIcon className='h-5 w-5 mr-2' />
                 Visit on Website
@@ -203,6 +279,33 @@ const ProductDetail = () => {
                     </div>
                   </div>
                 ))}
+              </div>
+            </div>
+
+            {/* Value score explanation */}
+            <div className='bg-gray-50 dark:bg-dark-900/20 rounded-lg p-4 border border-gray-200/50 dark:border-dark-700/50 mb-6 transition-colors duration-200'>
+              <h3 className='text-base font-medium text-dark-900 dark:text-white mb-2 transition-colors duration-200 flex items-center'>
+                <ScaleIcon className='h-5 w-5 mr-2 text-purple-600 dark:text-purple-400' />
+                About Value Score
+              </h3>
+              <p className='text-dark-700 dark:text-dark-400 text-sm mb-2 transition-colors duration-200'>
+                The Value Score combines the product's quality rating and price
+                into a single metric, helping you find the best value for your
+                money.
+              </p>
+              <div className='flex flex-wrap gap-2 mt-3'>
+                <span className='inline-flex px-2 py-1 rounded-md bg-gradient-to-br from-green-500 to-green-700 text-white text-xs font-medium'>
+                  7+ = Excellent Value
+                </span>
+                <span className='inline-flex px-2 py-1 rounded-md bg-gradient-to-br from-blue-500 to-blue-700 text-white text-xs font-medium'>
+                  5+ = Good Value
+                </span>
+                <span className='inline-flex px-2 py-1 rounded-md bg-gradient-to-br from-yellow-500 to-yellow-700 text-white text-xs font-medium'>
+                  3+ = Fair Value
+                </span>
+                <span className='inline-flex px-2 py-1 rounded-md bg-gradient-to-br from-red-500 to-red-700 text-white text-xs font-medium'>
+                  &lt;3 = Poor Value
+                </span>
               </div>
             </div>
           </div>

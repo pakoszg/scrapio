@@ -10,6 +10,11 @@ import FilterSelect from './ui/FilterSelect';
 import Pagination from './ui/Pagination';
 import Button from './ui/Button';
 import { classNames } from '../utils/classNames';
+import {
+  calculateValueScore,
+  getValueScoreColorClass,
+  getValueLabel,
+} from '../utils/productUtils';
 
 interface ProductListPageProps {
   title: string;
@@ -22,7 +27,7 @@ const ProductListPage = ({
   title,
   description,
   category,
-  searchPlaceholder = 'Search MacBooks...',
+  searchPlaceholder = 'Search products...',
 }: ProductListPageProps) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all');
@@ -31,6 +36,8 @@ const ProductListPage = ({
   const [storageFilter, setStorageFilter] = useState('all');
   const [screenSizeFilter, setScreenSizeFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all');
+  const [scoreFilter, setScoreFilter] = useState('all');
+  const [valueFilter, setValueFilter] = useState('all');
   const [showFilters, setShowFilters] = useState(false);
   const [isSearchFocused, setIsSearchFocused] = useState(false);
 
@@ -77,6 +84,8 @@ const ProductListPage = ({
     storageFilter !== 'all',
     screenSizeFilter !== 'all',
     statusFilter !== 'all',
+    scoreFilter !== 'all',
+    valueFilter !== 'all',
   ].filter(Boolean).length;
 
   const filteredProducts = filteredByCategory.filter((product) => {
@@ -102,6 +111,13 @@ const ProductListPage = ({
     const matchesStatus =
       statusFilter === 'all' || product.status === statusFilter;
 
+    const matchesScore =
+      scoreFilter === 'all' || product.score >= Number(scoreFilter);
+
+    const productValueScore = calculateValueScore(product.score, product.price);
+    const matchesValue =
+      valueFilter === 'all' || productValueScore >= Number(valueFilter);
+
     return (
       matchesSearch &&
       (category || matchesCategory) && // Only apply category filter if no category prop is provided
@@ -109,7 +125,9 @@ const ProductListPage = ({
       matchesRam &&
       matchesStorage &&
       matchesScreenSize &&
-      matchesStatus
+      matchesStatus &&
+      matchesScore &&
+      matchesValue
     );
   });
 
@@ -133,6 +151,8 @@ const ProductListPage = ({
     storageFilter,
     screenSizeFilter,
     statusFilter,
+    scoreFilter,
+    valueFilter,
   ]);
 
   const clearFilters = () => {
@@ -143,6 +163,8 @@ const ProductListPage = ({
     setStorageFilter('all');
     setScreenSizeFilter('all');
     setStatusFilter('all');
+    setScoreFilter('all');
+    setValueFilter('all');
   };
 
   // Pagination handler
@@ -308,6 +330,33 @@ const ProductListPage = ({
                 ]}
               />
 
+              {/* Quality score filter */}
+              <FilterSelect
+                label='Minimum Quality'
+                value={scoreFilter}
+                onChange={setScoreFilter}
+                options={[
+                  { value: 'all', label: 'Any Quality' },
+                  { value: '9', label: '9+ (Excellent)' },
+                  { value: '8', label: '8+ (Very Good)' },
+                  { value: '7', label: '7+ (Good)' },
+                  { value: '6', label: '6+ (Average)' },
+                ]}
+              />
+
+              {/* Value score filter */}
+              <FilterSelect
+                label='Minimum Value'
+                value={valueFilter}
+                onChange={setValueFilter}
+                options={[
+                  { value: 'all', label: 'Any Value' },
+                  { value: '7', label: '7+ (Excellent Value)' },
+                  { value: '5', label: '5+ (Good Value)' },
+                  { value: '3', label: '3+ (Fair Value)' },
+                ]}
+              />
+
               {/* Items per page filter */}
               <FilterSelect
                 label='Items per page'
@@ -380,78 +429,130 @@ const ProductListPage = ({
       {/* Product List with improved visual hierarchy and accessibility */}
       {filteredProducts.length > 0 ? (
         <div className='space-y-4'>
-          {currentItems.map((product) => (
-            <Link
-              key={product.id}
-              to={`/product/${product.id}`}
-              className='block w-full bg-white dark:bg-dark-800 backdrop-blur-sm border border-gray-200/50 dark:border-dark-800/50 rounded-lg shadow-sm hover:shadow-md dark:shadow-none dark:hover:shadow-none transition-all duration-300 hover:bg-gray-50 dark:hover:bg-dark-750 focus:outline-none focus:ring-2 focus:ring-purple-600'
-              aria-label={`View details for ${product.title}`}
-            >
-              <div className='flex items-start p-4'>
-                <div className='w-24 h-24 flex-shrink-0 rounded-md overflow-hidden mr-4 bg-gray-100 dark:bg-dark-900/50 flex items-center justify-center transition-colors duration-200'>
-                  <img
-                    src={product.imageUrl}
-                    alt={product.title}
-                    className='w-full h-full object-contain'
-                    loading='lazy'
-                  />
-                </div>
+          {currentItems.map((product) => {
+            // Calculate value score for each product
+            const valueScore = calculateValueScore(
+              product.score,
+              product.price
+            );
+            const valueColorClass = getValueScoreColorClass(valueScore);
+            const valueLabel = getValueLabel(valueScore);
 
-                <div className='flex-grow min-w-0'>
-                  <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2'>
-                    <div>
-                      <h3 className='text-base font-semibold text-dark-900 dark:text-white truncate pr-2 mb-1 transition-colors duration-200'>
-                        {product.title}
-                      </h3>
-                      {!category && (
-                        <span className='text-xs text-purple-600 dark:text-purple-400 font-medium transition-colors duration-200'>
-                          {product.category}
-                        </span>
-                      )}
-                    </div>
-                    <div className='flex items-center gap-2 flex-shrink-0 mt-1 sm:mt-0'>
-                      <span className='text-lg text-orange-500 font-semibold'>
-                        ${product.price}
-                      </span>
-                      <span
-                        className={classNames(
-                          'text-xs px-2 py-1 rounded-full flex-shrink-0 transition-colors duration-200',
-                          product.status === 'active'
-                            ? 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-400'
-                            : 'bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-400'
-                        )}
-                      >
-                        {product.status}
-                      </span>
-                    </div>
+            return (
+              <Link
+                key={product.id}
+                to={`/product/${product.id}`}
+                className='block w-full bg-white dark:bg-dark-800 backdrop-blur-sm border border-gray-200/50 dark:border-dark-800/50 rounded-lg shadow-sm hover:shadow-md dark:shadow-none dark:hover:shadow-none transition-all duration-300 hover:bg-gray-50 dark:hover:bg-dark-750 focus:outline-none focus:ring-2 focus:ring-purple-600'
+                aria-label={`View details for ${product.title}`}
+              >
+                <div className='flex items-start p-4'>
+                  <div className='w-24 h-24 flex-shrink-0 rounded-md overflow-hidden mr-4 bg-gray-100 dark:bg-dark-900/50 flex items-center justify-center transition-colors duration-200'>
+                    <img
+                      src={product.imageUrl}
+                      alt={product.title}
+                      className='w-full h-full object-contain'
+                      loading='lazy'
+                    />
                   </div>
-                  <p className='text-dark-700 dark:text-dark-400 text-sm line-clamp-2 mb-3 transition-colors duration-200'>
-                    {product.description}
-                  </p>
-                  <div className='flex flex-wrap gap-2 text-xs'>
-                    <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
-                      {product.specs.processor}
-                    </span>
-                    <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
-                      {product.specs.ram}
-                    </span>
-                    <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
-                      {product.specs.storage}
-                    </span>
-                    <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
-                      {product.specs.screenSize}
-                    </span>
-                    <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
-                      {product.specs.color}
-                    </span>
-                    <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
-                      {product.specs.releaseYear}
-                    </span>
+
+                  <div className='flex-grow min-w-0'>
+                    <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2'>
+                      <div>
+                        <h3 className='text-base font-semibold text-dark-900 dark:text-white truncate pr-2 mb-1 transition-colors duration-200'>
+                          {product.title}
+                        </h3>
+                        {!category && (
+                          <span className='text-xs text-purple-600 dark:text-purple-400 font-medium transition-colors duration-200'>
+                            {product.category}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className='flex flex-wrap items-center gap-2 flex-shrink-0 mt-1 sm:mt-0'>
+                        {/* Price */}
+                        <span className='text-lg text-orange-500 font-semibold'>
+                          ${product.price}
+                        </span>
+
+                        {/* Score and Value badges side-by-side */}
+                        <div className='flex items-center gap-1'>
+                          {/* Quality score */}
+                          <div
+                            className={`h-7 w-7 rounded-full flex items-center justify-center font-bold text-xs ${
+                              product.score >= 9
+                                ? 'bg-gradient-to-br from-green-500 to-green-700 text-white'
+                                : product.score >= 8
+                                ? 'bg-gradient-to-br from-blue-500 to-blue-700 text-white'
+                                : product.score >= 7
+                                ? 'bg-gradient-to-br from-yellow-500 to-yellow-700 text-white'
+                                : 'bg-gradient-to-br from-red-500 to-red-700 text-white'
+                            }`}
+                            aria-label={`Quality score: ${product.score} out of 10`}
+                            title='Quality Score'
+                          >
+                            {product.score}
+                          </div>
+
+                          {/* Value score */}
+                          <div
+                            className={`h-7 w-7 rounded-full flex items-center justify-center font-bold text-xs ${valueColorClass}`}
+                            aria-label={`Value score: ${valueScore} out of 10`}
+                            title={`Value Score: ${valueLabel}`}
+                          >
+                            {valueScore}
+                          </div>
+                        </div>
+
+                        {/* Status tag */}
+                        <span
+                          className={classNames(
+                            'text-xs px-2 py-1 rounded-full flex-shrink-0 transition-colors duration-200',
+                            product.status === 'active'
+                              ? 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-400'
+                              : 'bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-400'
+                          )}
+                        >
+                          {product.status}
+                        </span>
+                      </div>
+                    </div>
+
+                    <p className='text-dark-700 dark:text-dark-400 text-sm line-clamp-2 mb-3 transition-colors duration-200'>
+                      {product.description}
+                    </p>
+
+                    <div className='flex flex-wrap gap-2 text-xs'>
+                      <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
+                        {product.specs.processor}
+                      </span>
+                      <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
+                        {product.specs.ram}
+                      </span>
+                      <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
+                        {product.specs.storage}
+                      </span>
+                      <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
+                        {product.specs.screenSize}
+                      </span>
+                      <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
+                        {product.specs.color}
+                      </span>
+                      <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
+                        {product.specs.releaseYear}
+                      </span>
+
+                      {/* Value badge for smaller screens, visible below specs */}
+                      <span
+                        className={`hidden sm:inline-flex px-2 py-1 rounded-md ${valueColorClass} text-xs font-medium`}
+                      >
+                        {valueLabel}
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </Link>
-          ))}
+              </Link>
+            );
+          })}
 
           {/* Bottom pagination - right aligned */}
           <div className='flex justify-end mt-8'>
@@ -472,7 +573,7 @@ const ProductListPage = ({
       ) : (
         <div className='text-center py-12 bg-gray-100 dark:bg-dark-900/10 backdrop-blur-sm border border-gray-200/30 dark:border-dark-800/30 rounded-lg shadow-sm dark:shadow-none transition-colors duration-200'>
           <p className='text-dark-700 dark:text-dark-400 text-lg mb-2 transition-colors duration-200'>
-            No {category || 'MacBooks'} found matching your filters
+            No {category || 'products'} found matching your filters
           </p>
           <p className='text-dark-600 dark:text-dark-500 mb-6 max-w-md mx-auto transition-colors duration-200'>
             Try adjusting your search or filter criteria to find what you're
