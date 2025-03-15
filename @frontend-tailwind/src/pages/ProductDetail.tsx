@@ -1,5 +1,4 @@
 import { useParams, Link } from 'react-router-dom';
-import { dummyProducts } from '../data/dummyData';
 import {
   ArrowLeftIcon,
   ArrowTopRightOnSquareIcon,
@@ -14,24 +13,33 @@ import {
   CalendarDaysIcon,
   ScaleIcon,
 } from '@heroicons/react/24/outline';
-import { useState } from 'react';
 import {
-  calculateValueScore,
-  getValueScoreColorClass,
-  getValueLabel,
-} from '../utils/productUtils';
+  ProductDetailProvider,
+  useProductDetail,
+} from './ProductDetailContext';
 
 const ProductDetail = () => {
   const { id } = useParams<{ id: string }>();
-  const product = dummyProducts.find((p) => p.id === Number(id));
-  const [addedToWishlist, setAddedToWishlist] = useState(false);
+  const productId = Number(id);
 
-  // Calculate value score
-  const valueScore = product
-    ? calculateValueScore(product.score, product.price)
-    : 0;
-  const valueColorClass = getValueScoreColorClass(valueScore);
-  const valueLabel = getValueLabel(valueScore);
+  return (
+    <ProductDetailProvider productId={productId}>
+      <ProductDetailContent />
+    </ProductDetailProvider>
+  );
+};
+
+// Separate component that consumes the context
+const ProductDetailContent = () => {
+  const {
+    product,
+    categoryPath,
+    valueScore,
+    valueColorClass,
+    valueLabel,
+    state: { addedToWishlist },
+    toggleWishlist,
+  } = useProductDetail();
 
   if (!product) {
     return (
@@ -56,13 +64,6 @@ const ProductDetail = () => {
       </div>
     );
   }
-
-  const categoryPath =
-    product.category === 'MacBook Pro' ? '/macbook-pro' : '/macbook-air';
-
-  const handleAddToWishlist = () => {
-    setAddedToWishlist(!addedToWishlist);
-  };
 
   // Format specs with icons for better visual hierarchy
   const specsList = [
@@ -227,7 +228,7 @@ const ProductDetail = () => {
                     ? 'bg-gradient-to-r from-purple-900/80 to-orange-900/80 text-orange-300 border border-orange-800'
                     : 'bg-gray-200 dark:bg-dark-700 text-dark-900 dark:text-white hover:bg-gray-300 dark:hover:bg-dark-600 transition-colors duration-200'
                 }`}
-                onClick={handleAddToWishlist}
+                onClick={toggleWishlist}
                 aria-pressed={addedToWishlist}
                 aria-label='Add to wishlist'
               >
