@@ -117,9 +117,9 @@ const DashboardLayout = () => {
             </button>
             <h2 className='text-xl font-bold bg-gradient-to-r from-purple-600 via-purple-500 to-orange-500 bg-clip-text text-transparent lg:hidden'>
               <span className='text-dark-900 dark:text-white transition-colors duration-200'>
-                Mac
+                Scrap
               </span>
-              Book Store
+              io
             </h2>
           </div>
           <ThemeToggle />
