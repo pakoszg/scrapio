@@ -56,7 +56,7 @@ const ProductCard = ({ product }: Omit<ProductCardProps, 'category'>) => {
         </div>
 
         <div className='flex items-center justify-between mb-3'>
-          <span className='text-lg text-orange-600 dark:text-orange-500 font-semibold'>
+          <span className='text-lg font-bold bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-400 px-2 py-1 rounded transition-colors duration-200'>
             ${product.price}
           </span>
 
@@ -171,7 +171,7 @@ const ProductCard = ({ product }: Omit<ProductCardProps, 'category'>) => {
 
             <div className='flex flex-wrap items-center gap-2 flex-shrink-0 mt-1 sm:mt-0'>
               {/* Price */}
-              <span className='text-lg text-orange-600 dark:text-orange-500 font-semibold mr-1'>
+              <span className='text-lg font-bold bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-400 px-2 py-1 rounded transition-colors duration-200'>
                 ${product.price}
               </span>
 

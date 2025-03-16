@@ -36,7 +36,7 @@ const ProductHeader = () => {
       </div>
 
       <div className='flex items-center mb-6'>
-        <span className='text-3xl font-bold text-orange-600 dark:text-orange-500'>
+        <span className='text-3xl font-bold bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-400 px-3 py-1.5 rounded transition-colors duration-200'>
           ${product.price}
         </span>
       </div>
