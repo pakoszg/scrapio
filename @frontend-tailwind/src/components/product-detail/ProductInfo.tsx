@@ -34,16 +34,17 @@ const ProductInfo = () => {
         </div>
       </div>
 
-      {/* Two-column layout for action buttons and specifications on larger screens */}
-      <div className='grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8'>
-        <div className='space-y-6'>
-          <ActionButtons />
-          <SpecificationsList />
-        </div>
+      {/* Visit website button */}
+      <ActionButtons />
 
-        <div className='border-t lg:border-t-0 lg:border-l border-gray-200 dark:border-dark-700 pt-6 lg:pt-0 lg:pl-6 transition-colors duration-200'>
-          <ScoringSystem />
-        </div>
+      {/* Specifications section */}
+      <div className='mb-8'>
+        <SpecificationsList />
+      </div>
+
+      {/* Scoring system section */}
+      <div className='mb-8'>
+        <ScoringSystem />
       </div>
     </div>
   );
