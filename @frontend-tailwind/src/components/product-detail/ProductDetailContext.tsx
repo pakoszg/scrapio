@@ -1,7 +1,6 @@
 import React, { createContext, useContext, useState } from 'react';
 import { dummyProducts } from '../../data/dummyData';
 import {
-  calculateValueScore,
   getValueScoreColorClass,
   getValueLabel,
 } from '../../utils/productUtils';
@@ -32,10 +31,8 @@ export const ProductDetailProvider: React.FC<ProductDetailProviderProps> = ({
       : '/macbook-air'
     : '/';
 
-  // Calculate value score
-  const valueScore = product
-    ? calculateValueScore(product.score, product.price)
-    : 0;
+  // Get value score directly from product specs
+  const valueScore = product ? product.specs.valuce_score : 0;
   const valueColorClass = getValueScoreColorClass(valueScore);
   const valueLabel = getValueLabel(valueScore);
 

@@ -6,7 +6,6 @@ import React, {
   ReactNode,
 } from 'react';
 import { dummyProducts } from '../../data/dummyData';
-import { calculateValueScore } from '../../utils/productUtils';
 
 interface ProductListContextProps {
   // General
@@ -171,9 +170,10 @@ export const ProductListProvider: React.FC<ProductListProviderProps> = ({
       statusFilter === 'all' || product.status === statusFilter;
 
     const matchesScore =
-      scoreFilter === 'all' || product.score >= Number(scoreFilter);
+      scoreFilter === 'all' ||
+      product.specs.product_score >= Number(scoreFilter);
 
-    const productValueScore = calculateValueScore(product.score, product.price);
+    const productValueScore = product.specs.valuce_score;
     const matchesValue =
       valueFilter === 'all' || productValueScore >= Number(valueFilter);
 

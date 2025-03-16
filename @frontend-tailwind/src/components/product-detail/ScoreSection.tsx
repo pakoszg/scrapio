@@ -6,34 +6,37 @@ const ScoreSection = () => {
 
   if (!product) return null;
 
+  // Get the product score from specs
+  const productScore = product.specs.product_score;
+
   return (
     <div className='flex items-center space-x-6 mb-8'>
       {/* Quality Score */}
       <div className='flex items-center'>
         <div
           className={`h-12 w-12 rounded-full flex items-center justify-center font-bold text-lg ${
-            product.score >= 9
+            productScore >= 9
               ? 'bg-gradient-to-br from-green-500 to-green-700 text-white'
-              : product.score >= 8
+              : productScore >= 8
               ? 'bg-gradient-to-br from-blue-500 to-blue-700 text-white'
-              : product.score >= 7
+              : productScore >= 7
               ? 'bg-gradient-to-br from-yellow-500 to-yellow-700 text-white'
               : 'bg-gradient-to-br from-red-500 to-red-700 text-white'
           } shadow-md`}
-          aria-label={`Product score: ${product.score} out of 10`}
+          aria-label={`Product score: ${productScore} out of 10`}
         >
-          {product.score}
+          {productScore}
         </div>
         <div className='ml-2'>
           <span className='text-xs uppercase text-dark-500 dark:text-dark-400 font-medium tracking-wider block transition-colors duration-200'>
             Quality
           </span>
           <span className='text-dark-900 dark:text-white font-medium transition-colors duration-200'>
-            {product.score >= 9
+            {productScore >= 9
               ? 'Excellent'
-              : product.score >= 8
+              : productScore >= 8
               ? 'Very Good'
-              : product.score >= 7
+              : productScore >= 7
               ? 'Good'
               : 'Average'}
           </span>

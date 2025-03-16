@@ -5,10 +5,11 @@ export interface Product {
   status: 'active' | 'inactive';
   createdAt: string;
   postedAt: string;
-  category: 'MacBook Pro' | 'MacBook Air';
+  category: 'MacBook Pro' | 'MacBook Air'; // TODO: rename product type?
   price: number;
-  score: number;
   location: string;
+  imageUrl: string;
+  websiteUrl: string;
   specs: {
     processor: string;
     ram: string;
@@ -16,10 +17,10 @@ export interface Product {
     screenSize: string;
     color: string;
     releaseYear: number;
+    condition: string;
+    product_score: number;
+    valuce_score: number;
   };
-  imageUrl: string;
-  websiteUrl: string;
-  condition: string;
 }
 
 export const dummyProducts: Product[] = [
@@ -34,7 +35,6 @@ export const dummyProducts: Product[] = [
     postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Pro',
     price: 1699,
-    score: 9.2,
     location: 'Budapest',
     specs: {
       processor: 'M3 Pro 12-core',
@@ -43,11 +43,13 @@ export const dummyProducts: Product[] = [
       screenSize: '14-inch',
       color: 'Space Black',
       releaseYear: 2023,
+      condition: 'Excellent',
+      product_score: 9.2,
+      valuce_score: 7.5,
     },
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp14-spacegray-select-202310?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1697311054290',
     websiteUrl: 'https://www.ebay.com/itm/macbook-pro-m3-pro',
-    condition: 'Excellent',
   },
   {
     id: 2,
@@ -59,7 +61,6 @@ export const dummyProducts: Product[] = [
     postedAt: '2025-02-06T20:25:00Z',
     category: 'MacBook Pro',
     price: 2999,
-    score: 9.5,
     location: 'Győr',
     specs: {
       processor: 'M3 Max 16-core',
@@ -68,11 +69,13 @@ export const dummyProducts: Product[] = [
       screenSize: '16-inch',
       color: 'Space Black',
       releaseYear: 2023,
+      condition: 'Like New',
+      product_score: 9.5,
+      valuce_score: 6.8,
     },
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp16-spacegray-select-202310?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1697311053688',
     websiteUrl: 'https://www.swappa.com/listing/macbook-pro-m3-max',
-    condition: 'Like New',
   },
   {
     id: 3,
@@ -84,7 +87,6 @@ export const dummyProducts: Product[] = [
     postedAt: '2025-02-09T22:11:00Z',
     category: 'MacBook Pro',
     price: 1299,
-    score: 8.5,
     location: 'XIV. kerület / X. kerület',
     specs: {
       processor: 'M3 8-core',
@@ -93,11 +95,13 @@ export const dummyProducts: Product[] = [
       screenSize: '14-inch',
       color: 'Silver',
       releaseYear: 2023,
+      condition: 'Good',
+      product_score: 8.5,
+      valuce_score: 8.0,
     },
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp14-silver-select-202310?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1697311054290',
     websiteUrl: 'https://www.facebook.com/marketplace/item/macbook-pro-m3',
-    condition: 'Good',
   },
   {
     id: 4,
@@ -109,7 +113,6 @@ export const dummyProducts: Product[] = [
     postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Pro',
     price: 1999,
-    score: 9.0,
     location: 'Budapest',
     specs: {
       processor: 'M2 Pro 12-core',
@@ -118,11 +121,13 @@ export const dummyProducts: Product[] = [
       screenSize: '16-inch',
       color: 'Space Gray',
       releaseYear: 2023,
+      condition: 'Refurbished',
+      product_score: 9.0,
+      valuce_score: 7.2,
     },
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp16-spacegray-select-202301?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1671304673202',
     websiteUrl: 'https://www.backmarket.com/macbook-pro-m2-pro',
-    condition: 'Refurbished',
   },
   {
     id: 5,
@@ -134,7 +139,6 @@ export const dummyProducts: Product[] = [
     postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Pro',
     price: 2499,
-    score: 9.3,
     location: 'Győr',
     specs: {
       processor: 'M2 Max 12-core',
@@ -143,11 +147,13 @@ export const dummyProducts: Product[] = [
       screenSize: '14-inch',
       color: 'Space Gray',
       releaseYear: 2023,
+      condition: 'Very Good',
+      product_score: 9.3,
+      valuce_score: 6.9,
     },
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp14-spacegray-select-202301?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1671304673229',
     websiteUrl: 'https://www.amazon.com/used/macbook-pro-m2-max',
-    condition: 'Very Good',
   },
   {
     id: 6,
@@ -159,7 +165,6 @@ export const dummyProducts: Product[] = [
     postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Pro',
     price: 899,
-    score: 8.0,
     location: 'Budapest',
     specs: {
       processor: 'M2 8-core',
@@ -168,11 +173,13 @@ export const dummyProducts: Product[] = [
       screenSize: '13-inch',
       color: 'Silver',
       releaseYear: 2022,
+      condition: 'Fair',
+      product_score: 8.0,
+      valuce_score: 7.5,
     },
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp-silver-select-202206?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1664497095569',
     websiteUrl: 'https://www.ebay.com/itm/macbook-pro-m2-touchbar',
-    condition: 'Fair',
   },
   {
     id: 7,
@@ -184,7 +191,6 @@ export const dummyProducts: Product[] = [
     postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Pro',
     price: 1699,
-    score: 9.5,
     location: 'Győr',
     specs: {
       processor: 'M1 Pro 10-core',
@@ -193,11 +199,13 @@ export const dummyProducts: Product[] = [
       screenSize: '16-inch',
       color: 'Silver',
       releaseYear: 2021,
+      condition: 'Excellent',
+      product_score: 9.5,
+      valuce_score: 7.8,
     },
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp16-silver-select-202110?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1632788574000',
     websiteUrl: 'https://www.swappa.com/listing/macbook-pro-m1-pro-16',
-    condition: 'Excellent',
   },
   {
     id: 8,
@@ -209,7 +217,6 @@ export const dummyProducts: Product[] = [
     postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Pro',
     price: 1499,
-    score: 9.0,
     location: 'Budapest',
     specs: {
       processor: 'M1 Pro 8-core',
@@ -218,11 +225,13 @@ export const dummyProducts: Product[] = [
       screenSize: '14-inch',
       color: 'Space Gray',
       releaseYear: 2021,
+      condition: 'Refurbished',
+      product_score: 9.0,
+      valuce_score: 7.2,
     },
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp14-spacegray-select-202110?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1632788573000',
     websiteUrl: 'https://www.backmarket.com/macbook-pro-m1-pro-14',
-    condition: 'Refurbished',
   },
   {
     id: 9,
@@ -234,7 +243,6 @@ export const dummyProducts: Product[] = [
     postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Pro',
     price: 799,
-    score: 8.2,
     location: 'Budapest',
     specs: {
       processor: 'M1 8-core',
@@ -243,11 +251,13 @@ export const dummyProducts: Product[] = [
       screenSize: '13-inch',
       color: 'Space Gray',
       releaseYear: 2020,
+      condition: 'Good',
+      product_score: 8.2,
+      valuce_score: 7.8,
     },
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp-spacegray-select-202011?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1603406905000',
     websiteUrl: 'https://www.facebook.com/marketplace/item/macbook-pro-m1-13',
-    condition: 'Good',
   },
   {
     id: 10,
@@ -259,7 +269,6 @@ export const dummyProducts: Product[] = [
     postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Pro',
     price: 1199,
-    score: 8.5,
     location: 'Budapest',
     specs: {
       processor: 'Intel Core i9',
@@ -268,11 +277,13 @@ export const dummyProducts: Product[] = [
       screenSize: '16-inch',
       color: 'Space Gray',
       releaseYear: 2019,
+      condition: 'Good',
+      product_score: 8.5,
+      valuce_score: 7.8,
     },
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp16touch-space-select-201911?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1572825197207',
     websiteUrl: 'https://www.ebay.com/itm/macbook-pro-16-intel-i9',
-    condition: 'Good',
   },
 
   // MacBook Air models
@@ -286,7 +297,6 @@ export const dummyProducts: Product[] = [
     postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Air',
     price: 1099,
-    score: 9.0,
     location: 'Budapest',
     specs: {
       processor: 'M2 8-core',
@@ -295,11 +305,13 @@ export const dummyProducts: Product[] = [
       screenSize: '15-inch',
       color: 'Midnight',
       releaseYear: 2023,
+      condition: 'Like New',
+      product_score: 9.0,
+      valuce_score: 7.2,
     },
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba15-midnight-select-202306?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1684518479433',
     websiteUrl: 'https://www.swappa.com/listing/macbook-air-m2-15',
-    condition: 'Like New',
   },
   {
     id: 12,
@@ -311,7 +323,6 @@ export const dummyProducts: Product[] = [
     postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Air',
     price: 899,
-    score: 8.8,
     location: 'Budapest',
     specs: {
       processor: 'M2 8-core',
@@ -320,11 +331,13 @@ export const dummyProducts: Product[] = [
       screenSize: '13-inch',
       color: 'Starlight',
       releaseYear: 2022,
+      condition: 'Very Good',
+      product_score: 8.8,
+      valuce_score: 7.8,
     },
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba-starlight-select-202206?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1653084303732',
     websiteUrl: 'https://www.facebook.com/marketplace/item/macbook-air-m2-13',
-    condition: 'Very Good',
   },
   {
     id: 13,
@@ -336,7 +349,6 @@ export const dummyProducts: Product[] = [
     postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Air',
     price: 1199,
-    score: 9.2,
     location: 'Budapest',
     specs: {
       processor: 'M2 8-core',
@@ -345,11 +357,13 @@ export const dummyProducts: Product[] = [
       screenSize: '13-inch',
       color: 'Space Gray',
       releaseYear: 2022,
+      condition: 'Refurbished',
+      product_score: 9.2,
+      valuce_score: 7.8,
     },
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba-spacegray-select-202206?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1653084303733',
     websiteUrl: 'https://www.backmarket.com/macbook-air-m2-16gb',
-    condition: 'Refurbished',
   },
   {
     id: 14,
@@ -361,7 +375,6 @@ export const dummyProducts: Product[] = [
     postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Air',
     price: 699,
-    score: 8.9,
     location: 'Budapest',
     specs: {
       processor: 'M1 8-core',
@@ -370,11 +383,13 @@ export const dummyProducts: Product[] = [
       screenSize: '13-inch',
       color: 'Gold',
       releaseYear: 2020,
+      condition: 'Very Good',
+      product_score: 8.9,
+      valuce_score: 7.2,
     },
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba-gold-select-202011?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1603399121000',
     websiteUrl: 'https://www.ebay.com/itm/macbook-air-m1-gold',
-    condition: 'Very Good',
   },
   {
     id: 15,
@@ -386,7 +401,6 @@ export const dummyProducts: Product[] = [
     postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Air',
     price: 899,
-    score: 9.0,
     location: 'Budapest',
     specs: {
       processor: 'M1 8-core',
@@ -395,11 +409,13 @@ export const dummyProducts: Product[] = [
       screenSize: '13-inch',
       color: 'Silver',
       releaseYear: 2020,
+      condition: 'Very Good',
+      product_score: 9.0,
+      valuce_score: 7.8,
     },
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba-silver-select-202011?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1603399121000',
     websiteUrl: 'https://www.swappa.com/listing/macbook-air-m1-16gb',
-    condition: 'Very Good',
   },
   {
     id: 16,
@@ -411,7 +427,6 @@ export const dummyProducts: Product[] = [
     postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Air',
     price: 499,
-    score: 7.5,
     location: 'Budapest',
     specs: {
       processor: 'Intel Core i5 dual-core',
@@ -420,12 +435,14 @@ export const dummyProducts: Product[] = [
       screenSize: '13-inch',
       color: 'Space Gray',
       releaseYear: 2020,
+      condition: 'Fair',
+      product_score: 7.5,
+      valuce_score: 7.0,
     },
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba-spacegray-select-201810?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1603332211000',
     websiteUrl:
       'https://www.facebook.com/marketplace/item/macbook-air-intel-2020',
-    condition: 'Fair',
   },
   {
     id: 17,
@@ -437,7 +454,6 @@ export const dummyProducts: Product[] = [
     postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Air',
     price: 699,
-    score: 8.5,
     location: 'Budapest',
     specs: {
       processor: 'Intel Core i7 quad-core',
@@ -446,11 +462,13 @@ export const dummyProducts: Product[] = [
       screenSize: '13-inch',
       color: 'Silver',
       releaseYear: 2020,
+      condition: 'Refurbished',
+      product_score: 8.5,
+      valuce_score: 7.2,
     },
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba-silver-select-201810?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1603332212000',
     websiteUrl: 'https://www.backmarket.com/macbook-air-i7-2020',
-    condition: 'Refurbished',
   },
   {
     id: 18,
@@ -462,7 +480,6 @@ export const dummyProducts: Product[] = [
     postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Air',
     price: 999,
-    score: 9.5,
     location: 'Budapest',
     specs: {
       processor: 'M2 8-core',
@@ -471,11 +488,13 @@ export const dummyProducts: Product[] = [
       screenSize: '13-inch',
       color: 'Midnight',
       releaseYear: 2022,
+      condition: 'Excellent',
+      product_score: 9.5,
+      valuce_score: 7.8,
     },
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba-midnight-select-202206?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1653084303732',
     websiteUrl: 'https://www.amazon.com/used/macbook-air-m2-midnight',
-    condition: 'Excellent',
   },
   {
     id: 19,
@@ -487,7 +506,6 @@ export const dummyProducts: Product[] = [
     postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Air',
     price: 1399,
-    score: 9.2,
     location: 'Budapest',
     specs: {
       processor: 'M2 8-core',
@@ -496,11 +514,13 @@ export const dummyProducts: Product[] = [
       screenSize: '15-inch',
       color: 'Starlight',
       releaseYear: 2023,
+      condition: 'Like New',
+      product_score: 9.2,
+      valuce_score: 7.8,
     },
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba15-starlight-select-202306?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1684518479434',
     websiteUrl: 'https://www.swappa.com/listing/macbook-air-m2-15-16gb',
-    condition: 'Like New',
   },
   {
     id: 20,
@@ -512,7 +532,6 @@ export const dummyProducts: Product[] = [
     postedAt: '2025-02-06T11:03:00Z',
     category: 'MacBook Air',
     price: 799,
-    score: 8.7,
     location: 'Budapest',
     specs: {
       processor: 'M1 8-core',
@@ -521,10 +540,12 @@ export const dummyProducts: Product[] = [
       screenSize: '13-inch',
       color: 'Space Gray',
       releaseYear: 2020,
+      condition: 'Good',
+      product_score: 8.7,
+      valuce_score: 7.8,
     },
     imageUrl:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba-spacegray-select-202011?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1603399121000',
     websiteUrl: 'https://www.ebay.com/itm/macbook-air-m1-512gb',
-    condition: 'Good',
   },
 ];

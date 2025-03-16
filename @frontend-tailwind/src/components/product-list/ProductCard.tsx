@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { calculateValueScore, getValueLabel } from '../../utils/productUtils';
+import { getValueLabel } from '../../utils/productUtils';
 import { classNames } from '../../utils/classNames';
 import { ProductCardProps } from './types';
 import { useProductList } from './ProductListContext';
@@ -8,8 +8,9 @@ import { format } from 'date-fns';
 const ProductCard = ({ product }: Omit<ProductCardProps, 'category'>) => {
   const { category } = useProductList();
 
-  // Calculate value score for the product
-  const valueScore = calculateValueScore(product.score, product.price);
+  // Get product scores from specs
+  const productScore = product.specs.product_score;
+  const valueScore = product.specs.valuce_score;
   const valueLabel = getValueLabel(valueScore);
 
   // Format the posted date
@@ -63,18 +64,18 @@ const ProductCard = ({ product }: Omit<ProductCardProps, 'category'>) => {
             {/* Quality score */}
             <div
               className={`h-7 w-7 rounded-full flex items-center justify-center font-bold text-xs ${
-                product.score >= 9
+                productScore >= 9
                   ? 'bg-gradient-to-br from-green-500 to-green-700 text-white'
-                  : product.score >= 8
+                  : productScore >= 8
                   ? 'bg-gradient-to-br from-blue-500 to-blue-700 text-white'
-                  : product.score >= 7
+                  : productScore >= 7
                   ? 'bg-gradient-to-br from-yellow-500 to-yellow-700 text-white'
                   : 'bg-gradient-to-br from-red-500 to-red-700 text-white'
               }`}
-              aria-label={`Quality score: ${product.score} out of 10`}
+              aria-label={`Quality score: ${productScore} out of 10`}
               title='Quality Score: Based on comparison to latest MacBook models'
             >
-              {product.score}
+              {productScore}
             </div>
 
             {/* Value score */}
@@ -180,18 +181,18 @@ const ProductCard = ({ product }: Omit<ProductCardProps, 'category'>) => {
                 <div className='flex items-center'>
                   <div
                     className={`h-7 w-7 rounded-full flex items-center justify-center font-bold text-xs ${
-                      product.score >= 9
+                      productScore >= 9
                         ? 'bg-gradient-to-br from-green-500 to-green-700 text-white'
-                        : product.score >= 8
+                        : productScore >= 8
                         ? 'bg-gradient-to-br from-blue-500 to-blue-700 text-white'
-                        : product.score >= 7
+                        : productScore >= 7
                         ? 'bg-gradient-to-br from-yellow-500 to-yellow-700 text-white'
                         : 'bg-gradient-to-br from-red-500 to-red-700 text-white'
                     }`}
-                    aria-label={`Quality score: ${product.score} out of 10`}
+                    aria-label={`Quality score: ${productScore} out of 10`}
                     title='Quality Score: Based on comparison to latest MacBook models'
                   >
-                    {product.score}
+                    {productScore}
                   </div>
                   <span className='ml-1 text-xs font-medium text-dark-500 dark:text-dark-400 hidden xs:inline'>
                     Quality
@@ -245,6 +246,9 @@ const ProductCard = ({ product }: Omit<ProductCardProps, 'category'>) => {
             </span>
             <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
               {product.specs.releaseYear}
+            </span>
+            <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
+              {product.specs.condition}
             </span>
           </div>
         </div>

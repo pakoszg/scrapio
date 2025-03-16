@@ -19,7 +19,7 @@ const ProductImage = () => {
           </div>
           <div className='absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/10 to-transparent p-2'>
             <span className='text-xs text-dark-500 dark:text-dark-400 block text-center'>
-              {product.condition} condition
+              {product.specs.condition} condition
             </span>
           </div>
         </div>
