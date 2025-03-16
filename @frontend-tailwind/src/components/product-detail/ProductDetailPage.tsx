@@ -27,12 +27,16 @@ const ProductDetailContent = () => {
   }
 
   return (
-    <div>
+    <div className='max-w-7xl mx-auto'>
       <BackNavigation />
       <div className='bg-white dark:bg-dark-800 rounded-xl shadow-md overflow-hidden transition-colors duration-200'>
-        <div className='grid grid-cols-1 md:grid-cols-2 gap-8'>
-          <ProductImage />
-          <ProductInfo />
+        <div className='flex flex-col lg:flex-row'>
+          <div className='lg:w-2/5 xl:w-1/3'>
+            <ProductImage />
+          </div>
+          <div className='lg:w-3/5 xl:w-2/3'>
+            <ProductInfo />
+          </div>
         </div>
       </div>
     </div>
