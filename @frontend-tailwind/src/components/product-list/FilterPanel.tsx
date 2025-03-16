@@ -43,7 +43,7 @@ const FilterPanel = () => {
       )}
       aria-hidden={!showFilters}
     >
-      <div className='rounded-lg border border-gray-100 dark:border-dark-700 bg-white/50 dark:bg-dark-850/50 backdrop-blur-sm p-4'>
+      <div className='rounded-lg border border-gray-300 dark:border-dark-700 bg-white dark:bg-dark-850/50 backdrop-blur-sm p-4 shadow-sm dark:shadow-none'>
         <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4'>
           {/* Category filter - only show if no category is specified */}
           {!category && (
@@ -163,7 +163,7 @@ const FilterPanel = () => {
             size='sm'
             onClick={clearFilters}
             aria-label='Clear all filters'
-            className='dark:shadow-none'
+            className='border border-gray-300 dark:border-transparent dark:shadow-none'
           >
             Clear All Filters
           </Button>
