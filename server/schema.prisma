@@ -29,33 +29,30 @@ model User {
   @@map("users")
 }
 
-model Listing {
+model ScrapedProduct {
   id            String         @id @default(uuid()) @db.Uuid
   created_at    DateTime       @default(now())
   updated_at    DateTime       @updatedAt
   deleted       Boolean        @default(false)
   posted_at     DateTime?
   url           String
-  website       String
   product_type  String
-  product_details Json?
   price         Int?
   description   String?
   title         String?
   location      String?
-  productScoring     ProductScoring?     // Added relation field for ProductScoring
-  @@map("listings")
+  @@map("scraped_products")
 }
 
-model ProductScoring {
+model ProductSpecs {
   id            String   @id @default(uuid()) @db.Uuid
   created_at    DateTime @default(now())
   updated_at    DateTime @updatedAt
   deleted       Boolean  @default(false)
-  scoring_params Json?
-  listing_id     String   @unique @db.Uuid  // Changed to String with UUID type
-  listing       Listing  @relation(fields: [listing_id], references: [id])
-  @@map("product_scorings")
+  specs         Json?
+  listing       ScrapedProduct  @relation(fields: [scraped_product_id], references: [id])
+  scraped_product_id     String  @db.Uuid
+  @@map("product_specs")
 }
 
 model Log {
