@@ -30,19 +30,19 @@ const ProductListContent = () => {
     useProductList();
 
   return (
-    <div className='bg-gray-50 dark:bg-transparent p-6 rounded-xl transition-colors duration-200'>
+    <div className='bg-gray-50 dark:bg-transparent p-4 sm:p-6 rounded-xl transition-colors duration-200'>
       {/* Page Header with improved visual hierarchy */}
       <div className='mb-6'>
-        <h1 className='text-3xl font-bold text-dark-900 dark:text-white mb-1 transition-colors duration-200'>
+        <h1 className='text-2xl sm:text-3xl font-bold text-dark-900 dark:text-white mb-1 transition-colors duration-200'>
           {title}
         </h1>
-        <p className='text-dark-700 dark:text-dark-400 text-lg transition-colors duration-200'>
+        <p className='text-dark-700 dark:text-dark-400 text-base sm:text-lg transition-colors duration-200'>
           {description}
         </p>
       </div>
 
       {/* Search and Filter Controls */}
-      <div className='mb-6 bg-white dark:bg-dark-800 backdrop-blur-sm rounded-xl p-4 shadow-md dark:shadow-none border border-gray-200/30 dark:border-dark-800/30 transition-colors duration-200'>
+      <div className='mb-6'>
         <SearchBar />
         <FilterPanel />
       </div>

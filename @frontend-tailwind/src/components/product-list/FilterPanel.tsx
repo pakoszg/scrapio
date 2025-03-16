@@ -36,13 +36,14 @@ const FilterPanel = () => {
     <div
       id='filter-panel'
       className={classNames(
-        'grid gap-4 transition-all duration-300 overflow-hidden',
+        'transition-all duration-300 overflow-hidden',
         showFilters
-          ? 'grid-rows-[1fr] opacity-100 max-h-96'
-          : 'grid-rows-[0fr] opacity-0 max-h-0'
+          ? 'max-h-[1000px] opacity-100 translate-y-0 mt-4'
+          : 'max-h-0 opacity-0 -translate-y-4'
       )}
+      aria-hidden={!showFilters}
     >
-      <div className='min-h-0'>
+      <div className='rounded-lg border border-gray-100 dark:border-dark-700 bg-white/50 dark:bg-dark-850/50 backdrop-blur-sm p-4'>
         <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4'>
           {/* Category filter - only show if no category is specified */}
           {!category && (
