@@ -38,18 +38,16 @@ const PaginationControls = () => {
       </p>
 
       {/* Top pagination */}
-      <div className='bg-gray-100/50 dark:bg-dark-900/5 rounded-lg p-1 shadow-sm dark:shadow-none transition-colors duration-200'>
-        {totalPages > 1 && (
-          <Pagination
-            currentPage={currentPage}
-            totalPages={totalPages}
-            onPageChange={handlePageChange}
-            maxPagesToShow={5}
-            size='sm'
-            variant='default'
-          />
-        )}
-      </div>
+      {totalPages > 1 && (
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPageChange={handlePageChange}
+          maxPagesToShow={5}
+          size='sm'
+          variant='default'
+        />
+      )}
     </div>
   );
 };
