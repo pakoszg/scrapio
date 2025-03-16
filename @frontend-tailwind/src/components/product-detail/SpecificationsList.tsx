@@ -48,7 +48,7 @@ const SpecificationsList = () => {
     },
     {
       name: 'Condition',
-      value: product.condition,
+      value: product.specs.condition,
       icon: TagIcon,
     },
   ];
