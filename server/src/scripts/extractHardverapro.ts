@@ -19,7 +19,7 @@ export const skipExistingListings = async ({
   listingsService: ListingsService;
 }) => {
   const scrapedListingUrls = scrapedListings.map((l) => l.website_url);
-  const listingsInDB = await listingsService.findMany(scrapedListingUrls);
+  const listingsInDB = await listingsService.getAllUrls(scrapedListingUrls);
 
   console.log(
     `Skipping saving ${listingsInDB.length} existing listings in database`,

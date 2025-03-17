@@ -27,9 +27,35 @@ export class ListingsService {
     return createdListing;
   }
 
-  findMany(urls: string[]) {
+  async getList(
+    filter: Prisma.ScrapedProductWhereInput,
+    offset: number,
+    limit: number,
+    orderBy: { field: string; direction: 'asc' | 'desc' },
+  ) {
+    return this.prisma.scrapedProduct.findMany({
+      where: filter,
+      skip: offset,
+      take: limit,
+      orderBy: {
+        [orderBy?.field]: orderBy?.direction,
+      },
+    });
+  }
+
+  async getAllUrls(urls: string[]) {
     return this.prisma.scrapedProduct.findMany({
       where: { website_url: { in: urls } },
     });
+  }
+
+  async findUnique(id: string) {
+    const listing = await this.prisma.scrapedProduct.findUnique({
+      where: {
+        id,
+      },
+    });
+
+    return listing;
   }
 }
