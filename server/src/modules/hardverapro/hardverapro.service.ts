@@ -113,13 +113,11 @@ export class HardveraproScraperService {
    */
   public async extractHardveraproListingUrls({
     url,
-    website,
     productType,
   }: {
     url: string;
-    website: string;
     productType: string;
-  }): Promise<Prisma.ListingCreateInput[]> {
+  }): Promise<Prisma.ScrapedProductCreateInput[]> {
     const pageOffsetNumbers = await this.getOffsetNumbers({ url });
 
     const { results } = await PromisePool.for(pageOffsetNumbers)
@@ -147,7 +145,6 @@ export class HardveraproScraperService {
           titleSelector,
           titleExcludedWords,
           listingUrlSelector,
-          website,
           productType,
         });
 
@@ -170,8 +167,8 @@ export class HardveraproScraperService {
   }
 
   public async extractListingDetailFromUrl(
-    listing: Prisma.ListingCreateInput,
-  ): Promise<Prisma.ListingCreateInput> {
+    listing: Prisma.ScrapedProductCreateInput,
+  ): Promise<Prisma.ScrapedProductCreateInput> {
     this.logger.log(
       `Starting to extract details from ${listing.url}`,
       JSON.stringify(listing),
@@ -205,7 +202,7 @@ export class HardveraproScraperService {
     await page.close();
     await browser.close();
 
-    const listingDescription: Prisma.ListingCreateInput = {
+    const listingDescription: Prisma.ScrapedProductCreateInput = {
       ...listing,
       description,
       price,
@@ -234,7 +231,6 @@ export class HardveraproScraperService {
     this.logger.log('Starting Hardverapo data extraction...');
     const listingUrls = await this.extractHardveraproListingUrls({
       url,
-      website: 'hardverapro',
       productType,
     });
 

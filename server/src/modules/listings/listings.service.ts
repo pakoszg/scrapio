@@ -13,19 +13,23 @@ export class ListingsService {
   }
 
   async create(
-    listing: Prisma.ListingCreateInput,
-  ): Promise<Prisma.ListingCreateInput> {
+    listing: Prisma.ScrapedProductCreateInput,
+  ): Promise<Prisma.ScrapedProductCreateInput> {
     this.logger.log(
       `Creating listing ${JSON.stringify(listing)}`,
       JSON.stringify(listing),
     );
 
-    const createdListing = await this.prisma.listing.create({ data: listing });
+    const createdListing = await this.prisma.scrapedProduct.create({
+      data: listing,
+    });
 
     return createdListing;
   }
 
   findMany(urls: string[]) {
-    return this.prisma.listing.findMany({ where: { url: { in: urls } } });
+    return this.prisma.scrapedProduct.findMany({
+      where: { url: { in: urls } },
+    });
   }
 }

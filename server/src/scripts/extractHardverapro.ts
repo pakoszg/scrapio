@@ -15,7 +15,7 @@ export const skipExistingListings = async ({
   scrapedListings,
   listingsService,
 }: {
-  scrapedListings: Prisma.ListingCreateInput[];
+  scrapedListings: Prisma.ScrapedProductCreateInput[];
   listingsService: ListingsService;
 }) => {
   const scrapedListingUrls = scrapedListings.map((l) => l.url);
@@ -67,7 +67,6 @@ async function extractHardverapro(url: string, numberOfListings: string) {
     const scrapedListings =
       await hardveraproScraperService.extractHardveraproListingUrls({
         url,
-        website: 'hardverapro.hu',
         productType: 'macbook_pro',
       });
 

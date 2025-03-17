@@ -4,7 +4,9 @@ import { HardveraproScraperService } from '../hardverapro.service';
 import { ScraperService } from '../../general/scraper.service';
 
 // TODO: Move to separate utility module
-export function convertToCSV(array: Prisma.ListingCreateInput[]): string {
+export function convertToCSV(
+  array: Prisma.ScrapedProductCreateInput[],
+): string {
   const headers = ['title', 'price', 'location', 'url']; // CSV headers
   const rows = array.map((obj) => [
     obj.title,
@@ -49,7 +51,7 @@ test.describe('HardveraproScraperService', () => {
     const listing = await hardveraproScraperService.extractListingDetailFromUrl(
       {
         url: 'https://hardverapro.hu/apro/macbook_pro_m1_pro_16gb_512ssd_14_hu/friss.html',
-      } as Prisma.ListingCreateInput,
+      } as Prisma.ScrapedProductCreateInput,
     );
 
     console.log(listing);

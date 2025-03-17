@@ -14,7 +14,8 @@ export class ScraperController {
   async handler(@Request() req: any, @Res() res: Response) {
     // check if search is present
     if (req.body?.params?.filter?.where) {
-      const prismaModule: keyof typeof this.prisma.listing = req.body.resource;
+      const prismaModule: keyof typeof this.prisma.scrapedProduct =
+        req.body.resource;
 
       console.log('Search filter', req.body.params.filter.where);
 

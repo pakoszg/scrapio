@@ -7,7 +7,7 @@ export class ListingsController {
   constructor(private readonly listingsService: ListingsService) {}
 
   @Post()
-  create(@Body() createListingDto: Prisma.ListingCreateInput) {
+  create(@Body() createListingDto: Prisma.ScrapedProductCreateInput) {
     return this.listingsService.create(createListingDto);
   }
 }

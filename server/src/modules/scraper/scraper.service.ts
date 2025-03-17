@@ -166,7 +166,6 @@ export class ScraperService {
     titleSelector,
     titleExcludedWords,
     listingUrlSelector,
-    website,
     productType,
   }: {
     url: string;
@@ -175,9 +174,8 @@ export class ScraperService {
     titleSelector: string;
     titleExcludedWords: (string | RegExp)[];
     listingUrlSelector: string;
-    website: string;
     productType: string;
-  }): Promise<Prisma.ListingCreateInput[]> {
+  }): Promise<Prisma.ScrapedProductCreateInput[]> {
     // Navigate to the page and wait for content to load
     await page.goto(url, { waitUntil: 'domcontentloaded' });
 
@@ -194,7 +192,7 @@ export class ScraperService {
     );
 
     const listingsArray = await page.$$(listingSelector);
-    const resultArray: Prisma.ListingCreateInput[] = [];
+    const resultArray: Prisma.ScrapedProductCreateInput[] = [];
 
     for (const listing of listingsArray) {
       const title = await this.extractListingTitle(listing, titleSelector);
@@ -212,7 +210,6 @@ export class ScraperService {
       resultArray.push({
         title,
         url,
-        website,
         product_type: productType,
       });
     }

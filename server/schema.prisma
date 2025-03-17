@@ -17,54 +17,60 @@ enum Role {
   USER
   ADMIN
 }
+
 model User {
-  id        String   @id @default(uuid()) @db.Uuid
+  id         String   @id @default(uuid()) @db.Uuid
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
   deleted    Boolean  @default(false)
-  email     String   @unique
-  name      String
-  password  String
-  role      Role     @default(USER)
+  email      String   @unique
+  name       String
+  password   String
+  role       Role     @default(USER)
+
   @@map("users")
 }
 
 model ScrapedProduct {
-  id            String         @id @default(uuid()) @db.Uuid
-  created_at    DateTime       @default(now())
-  updated_at    DateTime       @updatedAt
-  deleted       Boolean        @default(false)
-  posted_at     DateTime?
-  url           String
-  product_type  String          // TODO: Create enum or separate table for product type
-  price         Int?
-  description   String?
-  title         String?
-  location      String?
+  id           String         @id @default(uuid()) @db.Uuid
+  created_at   DateTime       @default(now())
+  updated_at   DateTime       @updatedAt
+  deleted      Boolean        @default(false)
+  posted_at    DateTime?
+  url          String
+  product_type String // TODO: Create enum or separate table for product type
+  price        Int?
+  description  String?
+  title        String?
+  location     String?
+  ProductSpecs ProductSpecs[]
+
   @@map("scraped_products")
 }
 
 model ProductSpecs {
-  id            String   @id @default(uuid()) @db.Uuid
-  created_at    DateTime @default(now())
-  updated_at    DateTime @updatedAt
-  deleted       Boolean  @default(false)
-  specs         Json?
-  listing       ScrapedProduct  @relation(fields: [scraped_product_id], references: [id])
-  scraped_product_id     String  @db.Uuid
+  id                 String         @id @default(uuid()) @db.Uuid
+  created_at         DateTime       @default(now())
+  updated_at         DateTime       @updatedAt
+  deleted            Boolean        @default(false)
+  specs              Json?
+  listing            ScrapedProduct @relation(fields: [scraped_product_id], references: [id])
+  scraped_product_id String         @db.Uuid
+
   @@map("product_specs")
 }
 
 model Log {
-  id            String   @id @default(uuid()) @db.Uuid
-  created_at    DateTime @default(now())
-  updated_at    DateTime @updatedAt
-  deleted       Boolean  @default(false)
-  message       String
-  level         String
-  context       String?
-  data          String?
-  service_name  String?
-  timestamp     DateTime
+  id           String   @id @default(uuid()) @db.Uuid
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+  deleted      Boolean  @default(false)
+  message      String
+  level        String
+  context      String?
+  data         String?
+  service_name String?
+  timestamp    DateTime
+
   @@map("logs")
 }
