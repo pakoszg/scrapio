@@ -170,13 +170,13 @@ export class HardveraproScraperService {
     listing: Prisma.ScrapedProductCreateInput,
   ): Promise<Prisma.ScrapedProductCreateInput> {
     this.logger.log(
-      `Starting to extract details from ${listing.url}`,
+      `Starting to extract details from ${listing.website_url}`,
       JSON.stringify(listing),
     );
 
     const browser = await chromium.launch({ headless: true });
     const page = await browser.newPage();
-    await page.goto(listing.url);
+    await page.goto(listing.website_url);
 
     await this.scraperService.waitForTimeout(page, 1000);
 
@@ -213,7 +213,7 @@ export class HardveraproScraperService {
     this.logger.log(
       `Extracted details from listing.`,
       JSON.stringify({
-        url: listingDescription.url,
+        url: listingDescription.website_url,
         title: listingDescription.title,
       }),
     );

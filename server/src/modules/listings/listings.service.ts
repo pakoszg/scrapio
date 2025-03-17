@@ -29,7 +29,7 @@ export class ListingsService {
 
   findMany(urls: string[]) {
     return this.prisma.scrapedProduct.findMany({
-      where: { url: { in: urls } },
+      where: { website_url: { in: urls } },
     });
   }
 }

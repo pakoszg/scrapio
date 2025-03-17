@@ -205,11 +205,14 @@ export class ScraperService {
         continue;
       }
 
-      const url = await this.extractListingUrl(listing, listingUrlSelector);
+      const websiteUrl = await this.extractListingUrl(
+        listing,
+        listingUrlSelector,
+      );
 
       resultArray.push({
         title,
-        url,
+        website_url: websiteUrl,
         product_type: productType,
       });
     }

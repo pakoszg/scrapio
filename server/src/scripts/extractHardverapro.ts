@@ -18,7 +18,7 @@ export const skipExistingListings = async ({
   scrapedListings: Prisma.ScrapedProductCreateInput[];
   listingsService: ListingsService;
 }) => {
-  const scrapedListingUrls = scrapedListings.map((l) => l.url);
+  const scrapedListingUrls = scrapedListings.map((l) => l.website_url);
   const listingsInDB = await listingsService.findMany(scrapedListingUrls);
 
   console.log(
@@ -27,7 +27,9 @@ export const skipExistingListings = async ({
 
   const remainingListingUrls = scrapedListings.filter(
     (listing) =>
-      !listingsInDB.some((dbListing) => dbListing.url === listing.url),
+      !listingsInDB.some(
+        (dbListing) => dbListing.website_url === listing.website_url,
+      ),
   );
 
   return remainingListingUrls;
@@ -94,7 +96,7 @@ async function extractHardverapro(url: string, numberOfListings: string) {
 
         const currentListing = remainingListingUrls[index];
         console.log(
-          `Processing listing ${index + 1}/${iterations.length}: ${currentListing.url}`,
+          `Processing listing ${index + 1}/${iterations.length}: ${currentListing.website_url}`,
         );
 
         const listingDetails =
