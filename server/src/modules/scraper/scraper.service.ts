@@ -146,6 +146,12 @@ export class ScraperService {
     return location;
   }
 
+  public async extractImageUrl(page: Page, selector: string): Promise<string> {
+    const imageElement = page.locator(selector);
+    const imageUrl = (await imageElement.getAttribute('src')) || '';
+    return imageUrl;
+  }
+
   public async extractPostedAt(page: Page, selector: string): Promise<Date> {
     const postedAtElement = page.locator(selector);
     const postedAtText = await postedAtElement.textContent();

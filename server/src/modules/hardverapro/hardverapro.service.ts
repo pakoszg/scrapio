@@ -31,7 +31,7 @@ const titleSelector = '.uad-col.uad-col-title h1 a';
 const listingUrlSelector = 'a.uad-image';
 const postedAtSelector = 'span[data-original-title="Feladás időpontja"]';
 const offsetNumberSelector = 'li.dropdown.nav-pager > a';
-
+const imageUrlSelector = '#uad-images-carousel > div > div > a > img';
 @Injectable()
 export class HardveraproScraperService {
   constructor(
@@ -195,6 +195,10 @@ export class HardveraproScraperService {
       page,
       locationSelector,
     );
+    const imageUrl = await this.scraperService.extractImageUrl(
+      page,
+      imageUrlSelector,
+    );
     const postedAt = await this.scraperService.extractPostedAt(
       page,
       postedAtSelector,
@@ -205,6 +209,7 @@ export class HardveraproScraperService {
     const listingDescription: Prisma.ScrapedProductCreateInput = {
       ...listing,
       description,
+      image_url: imageUrl,
       price,
       location,
       posted_at: postedAt,
