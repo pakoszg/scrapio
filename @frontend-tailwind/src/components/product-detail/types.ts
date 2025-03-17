@@ -2,7 +2,7 @@ import { ReactNode } from 'react';
 import { dummyProducts } from '../../data/dummyData';
 
 export interface ProductDetailPageProps {
-  productId: number;
+  productId: string;
 }
 
 export interface ProductNotFoundProps {

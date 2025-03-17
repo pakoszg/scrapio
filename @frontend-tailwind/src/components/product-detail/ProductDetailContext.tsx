@@ -14,7 +14,7 @@ const ProductDetailContext = createContext<
 // Provider props
 interface ProductDetailProviderProps {
   children: React.ReactNode;
-  productId: number;
+  productId: string;
 }
 
 export const ProductDetailProvider: React.FC<ProductDetailProviderProps> = ({

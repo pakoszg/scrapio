@@ -10,10 +10,9 @@ import { useParams } from 'react-router-dom';
 
 const ProductDetailPage = () => {
   const { id } = useParams<{ id: string }>();
-  const productId = Number(id);
 
   return (
-    <ProductDetailProvider productId={productId}>
+    <ProductDetailProvider productId={id || ''}>
       <ProductDetailContent />
     </ProductDetailProvider>
   );
