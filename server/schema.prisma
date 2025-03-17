@@ -37,7 +37,8 @@ model ScrapedProduct {
   updated_at   DateTime       @updatedAt
   deleted      Boolean        @default(false)
   posted_at    DateTime?
-  url          String
+  website_url  String
+  image_url    String?
   product_type String // TODO: Create enum or separate table for product type
   price        Int?
   description  String?
