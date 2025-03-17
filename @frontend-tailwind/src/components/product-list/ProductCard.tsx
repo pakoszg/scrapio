@@ -14,7 +14,10 @@ const ProductCard = ({ product }: Omit<ProductCardProps, 'category'>) => {
   const valueLabel = getValueLabel(valueScore);
 
   // Format the posted date
-  const formattedPostedDate = format(new Date(product.postedAt), 'MMM d, yyyy');
+  const formattedPostedDate = format(
+    new Date(product.posted_at),
+    'MMM d, yyyy'
+  );
 
   return (
     <Link
@@ -100,7 +103,7 @@ const ProductCard = ({ product }: Omit<ProductCardProps, 'category'>) => {
         <div className='flex mb-3'>
           <div className='w-24 h-24 flex-shrink-0 rounded-md overflow-hidden mr-4 bg-gray-100 dark:bg-dark-900/50 flex items-center justify-center transition-colors duration-200'>
             <img
-              src={product.imageUrl}
+              src={product.image_url}
               alt={product.title}
               className='w-full h-full object-contain'
               loading='lazy'
@@ -129,7 +132,7 @@ const ProductCard = ({ product }: Omit<ProductCardProps, 'category'>) => {
       <div className='hidden sm:flex items-start p-4'>
         <div className='w-24 h-24 flex-shrink-0 rounded-md overflow-hidden mr-4 bg-gray-100 dark:bg-dark-900/50 flex items-center justify-center transition-colors duration-200'>
           <img
-            src={product.imageUrl}
+            src={product.image_url}
             alt={product.title}
             className='w-full h-full object-contain'
             loading='lazy'
@@ -239,13 +242,13 @@ const ProductCard = ({ product }: Omit<ProductCardProps, 'category'>) => {
               {product.specs.storage}
             </span>
             <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
-              {product.specs.screenSize}
+              {product.specs.screen_size}
             </span>
             <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
               {product.specs.color}
             </span>
             <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
-              {product.specs.releaseYear}
+              {product.specs.release_year}
             </span>
             <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
               {product.specs.condition}

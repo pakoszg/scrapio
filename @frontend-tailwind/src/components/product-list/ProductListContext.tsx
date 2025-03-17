@@ -130,7 +130,9 @@ export const ProductListProvider: React.FC<ProductListProviderProps> = ({
     ]);
     setScreenSizes([
       'all',
-      ...new Set(filteredByCategory.map((product) => product.specs.screenSize)),
+      ...new Set(
+        filteredByCategory.map((product) => product.specs.screen_size)
+      ),
     ]);
   }, [category]);
 
@@ -164,7 +166,7 @@ export const ProductListProvider: React.FC<ProductListProviderProps> = ({
 
     const matchesScreenSize =
       screenSizeFilter === 'all' ||
-      product.specs.screenSize === screenSizeFilter;
+      product.specs.screen_size === screenSizeFilter;
 
     const matchesStatus =
       statusFilter === 'all' || product.status === statusFilter;

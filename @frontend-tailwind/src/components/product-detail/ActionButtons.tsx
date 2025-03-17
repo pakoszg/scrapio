@@ -9,7 +9,7 @@ const ActionButtons = () => {
   return (
     <div className='mb-8'>
       <a
-        href={product.websiteUrl}
+        href={product.website_url}
         target='_blank'
         rel='noopener noreferrer'
         className='w-full px-6 py-3 rounded-lg font-medium transition-all duration-200 flex items-center justify-center bg-gradient-to-r from-purple-800 to-orange-800 hover:from-purple-900 hover:to-orange-900 text-white shadow-sm'

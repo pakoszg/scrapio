@@ -15,7 +15,7 @@ export interface BackNavigationProps {
 }
 
 export interface ProductImageProps {
-  imageUrl?: string;
+  image_url?: string;
   title?: string;
 }
 
@@ -35,7 +35,7 @@ export interface ScoreSectionProps {
 export interface ActionButtonsProps {
   addedToWishlist: boolean;
   toggleWishlist: () => void;
-  websiteUrl: string;
+  website_url: string;
 }
 
 export interface SpecificationsListProps {

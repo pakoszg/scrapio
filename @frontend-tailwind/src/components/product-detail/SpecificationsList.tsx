@@ -33,7 +33,7 @@ const SpecificationsList = () => {
     },
     {
       name: 'Screen Size',
-      value: product.specs.screenSize,
+      value: product.specs.screen_size,
       icon: DeviceTabletIcon,
     },
     {
@@ -43,7 +43,7 @@ const SpecificationsList = () => {
     },
     {
       name: 'Release Year',
-      value: product.specs.releaseYear.toString(),
+      value: product.specs.release_year.toString(),
       icon: CalendarDaysIcon,
     },
     {

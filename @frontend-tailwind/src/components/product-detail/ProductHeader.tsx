@@ -7,7 +7,10 @@ const ProductHeader = () => {
   if (!product) return null;
 
   // Format the posted date
-  const formattedPostedDate = format(new Date(product.postedAt), 'MMM d, yyyy');
+  const formattedPostedDate = format(
+    new Date(product.posted_at),
+    'MMM d, yyyy'
+  );
 
   return (
     <>

@@ -11,7 +11,7 @@ const ProductImage = () => {
         <div className='relative rounded-lg overflow-hidden bg-white dark:bg-dark-900 shadow-sm transition-colors duration-200'>
           <div className='aspect-w-1 aspect-h-1'>
             <img
-              src={product.imageUrl}
+              src={product.image_url}
               alt={product.title}
               className='w-full h-full object-contain p-2'
               loading='lazy'
