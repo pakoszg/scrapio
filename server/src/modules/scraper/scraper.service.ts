@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { ElementHandle, Page } from 'playwright';
 import { DatabaseLogger } from '../logger/logger.service';
+import { expect } from '@playwright/test';
 
 @Injectable()
 export class ScraperService {
@@ -147,9 +148,11 @@ export class ScraperService {
   }
 
   public async extractImageUrl(page: Page, selector: string): Promise<string> {
-    const imageElement = page.locator(selector);
+    const imageElement = page.locator(selector).locator('nth=0');
+    await expect(imageElement).toHaveAttribute('src');
+
     const imageUrl = (await imageElement.getAttribute('src')) || '';
-    return imageUrl;
+    return `https:${imageUrl}`;
   }
 
   public async extractPostedAt(page: Page, selector: string): Promise<Date> {
