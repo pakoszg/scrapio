@@ -18,37 +18,37 @@ const SpecificationsList = () => {
   const specsList = [
     {
       name: 'Processor',
-      value: product.specs.processor,
+      value: product?.specs?.processor,
       icon: CpuChipIcon,
     },
     {
       name: 'RAM',
-      value: product.specs.ram,
+      value: product?.specs?.ram,
       icon: ComputerDesktopIcon,
     },
     {
       name: 'Storage',
-      value: product.specs.storage,
+      value: product?.specs?.storage,
       icon: CubeIcon,
     },
     {
       name: 'Screen Size',
-      value: product.specs.screen_size,
+      value: product?.specs?.screen_size,
       icon: DeviceTabletIcon,
     },
     {
       name: 'Color',
-      value: product.specs.color,
+      value: product?.specs?.color,
       icon: PaintBrushIcon,
     },
     {
       name: 'Release Year',
-      value: product.specs.release_year.toString(),
+      value: product?.specs?.release_year?.toString() || '',
       icon: CalendarDaysIcon,
     },
     {
       name: 'Condition',
-      value: product.specs.condition,
+      value: product?.specs?.condition,
       icon: TagIcon,
     },
   ];
@@ -70,7 +70,7 @@ const SpecificationsList = () => {
 const SpecItem = ({
   spec,
 }: {
-  spec: { name: string; value: string; icon: React.ElementType };
+  spec: { name: string; value: string | null; icon: React.ElementType };
 }) => {
   const { name, value, icon: Icon } = spec;
 
@@ -86,7 +86,7 @@ const SpecItem = ({
           {name}
         </h3>
         <p className='text-dark-900 dark:text-white font-medium transition-colors duration-200'>
-          {value}
+          {value || 'Not found'}
         </p>
       </div>
     </div>

@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import { dummyProducts } from '../../data/dummyData';
+import { dummyProducts, Product } from '../../data/dummyData';
 
 export interface ProductDetailPageProps {
   productId: string;
@@ -49,7 +49,7 @@ export interface ScoringSystemProps {
 
 export interface ProductDetailContextProps {
   // Product data
-  product: (typeof dummyProducts)[0] | undefined;
+  product: Product | undefined;
   categoryPath: string;
   valueScore: number;
   valueColorClass: string;

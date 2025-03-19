@@ -2,6 +2,7 @@ export interface Product {
   id: string;
   created_at: string;
   title: string;
+  product_score: number | null;
   description: string;
   status: 'active' | 'inactive';
   posted_at: string;
@@ -11,14 +12,13 @@ export interface Product {
   image_url: string;
   website_url: string;
   specs: {
-    processor: string;
-    ram: string;
-    storage: string;
-    screen_size: string;
-    color: string;
-    release_year: number;
-    condition: string;
-    product_score: number;
+    processor: string | null;
+    ram: string | null;
+    storage: string | null;
+    screen_size: string | null;
+    color: string | null;
+    release_year: number | null;
+    condition: string | null;
   };
 }
 
@@ -35,15 +35,15 @@ export const dummyProducts: Product[] = [
     product_type: 'macbook_pro',
     price: 1699,
     location: 'Budapest',
+    product_score: 9.2,
     specs: {
       processor: 'M3 Pro 12-core',
-      ram: '18GB',
+      ram: null,
       storage: '512GB SSD',
       screen_size: '14-inch',
       color: 'Space Black',
       release_year: 2023,
       condition: 'Excellent',
-      product_score: 9.2,
     },
     image_url:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp14-spacegray-select-202310?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1697311054290',
@@ -60,6 +60,7 @@ export const dummyProducts: Product[] = [
     product_type: 'macbook_pro',
     price: 2999,
     location: 'Győr',
+    product_score: 9.5,
     specs: {
       processor: 'M3 Max 16-core',
       ram: '36GB',
@@ -68,7 +69,6 @@ export const dummyProducts: Product[] = [
       color: 'Space Black',
       release_year: 2023,
       condition: 'Like New',
-      product_score: 9.5,
     },
     image_url:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp16-spacegray-select-202310?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1697311053688',
@@ -85,6 +85,7 @@ export const dummyProducts: Product[] = [
     product_type: 'macbook_pro',
     price: 1299,
     location: 'XIV. kerület / X. kerület',
+    product_score: 8.5,
     specs: {
       processor: 'M3 8-core',
       ram: '16GB',
@@ -93,7 +94,6 @@ export const dummyProducts: Product[] = [
       color: 'Silver',
       release_year: 2023,
       condition: 'Good',
-      product_score: 8.5,
     },
     image_url:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp14-silver-select-202310?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1697311054290',
@@ -110,6 +110,7 @@ export const dummyProducts: Product[] = [
     product_type: 'macbook_pro',
     price: 1999,
     location: 'Budapest',
+    product_score: null,
     specs: {
       processor: 'M2 Pro 12-core',
       ram: '16GB',
@@ -118,7 +119,6 @@ export const dummyProducts: Product[] = [
       color: 'Space Gray',
       release_year: 2023,
       condition: 'Refurbished',
-      product_score: 9.0,
     },
     image_url:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp16-spacegray-select-202301?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1671304673202',
@@ -135,6 +135,7 @@ export const dummyProducts: Product[] = [
     product_type: 'macbook_pro',
     price: 2499,
     location: 'Győr',
+    product_score: 9.3,
     specs: {
       processor: 'M2 Max 12-core',
       ram: '32GB',
@@ -143,7 +144,6 @@ export const dummyProducts: Product[] = [
       color: 'Space Gray',
       release_year: 2023,
       condition: 'Very Good',
-      product_score: 9.3,
     },
     image_url:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp14-spacegray-select-202301?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1671304673229',
@@ -160,6 +160,7 @@ export const dummyProducts: Product[] = [
     product_type: 'macbook_pro',
     price: 899,
     location: 'Budapest',
+    product_score: 8.0,
     specs: {
       processor: 'M2 8-core',
       ram: '8GB',
@@ -168,7 +169,6 @@ export const dummyProducts: Product[] = [
       color: 'Silver',
       release_year: 2022,
       condition: 'Fair',
-      product_score: 8.0,
     },
     image_url:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp-silver-select-202206?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1664497095569',
@@ -185,6 +185,7 @@ export const dummyProducts: Product[] = [
     product_type: 'macbook_pro',
     price: 1699,
     location: 'Győr',
+    product_score: 9.5,
     specs: {
       processor: 'M1 Pro 10-core',
       ram: '16GB',
@@ -193,7 +194,6 @@ export const dummyProducts: Product[] = [
       color: 'Silver',
       release_year: 2021,
       condition: 'Excellent',
-      product_score: 9.5,
     },
     image_url:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp16-silver-select-202110?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1632788574000',
@@ -210,6 +210,7 @@ export const dummyProducts: Product[] = [
     product_type: 'macbook_pro',
     price: 1499,
     location: 'Budapest',
+    product_score: 9.0,
     specs: {
       processor: 'M1 Pro 8-core',
       ram: '16GB',
@@ -218,7 +219,6 @@ export const dummyProducts: Product[] = [
       color: 'Space Gray',
       release_year: 2021,
       condition: 'Refurbished',
-      product_score: 9.0,
     },
     image_url:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp14-spacegray-select-202110?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1632788573000',
@@ -235,6 +235,7 @@ export const dummyProducts: Product[] = [
     product_type: 'macbook_pro',
     price: 799,
     location: 'Budapest',
+    product_score: 8.2,
     specs: {
       processor: 'M1 8-core',
       ram: '8GB',
@@ -243,7 +244,6 @@ export const dummyProducts: Product[] = [
       color: 'Space Gray',
       release_year: 2020,
       condition: 'Good',
-      product_score: 8.2,
     },
     image_url:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp-spacegray-select-202011?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1603406905000',
@@ -260,6 +260,7 @@ export const dummyProducts: Product[] = [
     product_type: 'macbook_pro',
     price: 1199,
     location: 'Budapest',
+    product_score: 8.5,
     specs: {
       processor: 'Intel Core i9',
       ram: '16GB',
@@ -268,7 +269,6 @@ export const dummyProducts: Product[] = [
       color: 'Space Gray',
       release_year: 2019,
       condition: 'Good',
-      product_score: 8.5,
     },
     image_url:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp16touch-space-select-201911?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1572825197207',
@@ -287,6 +287,7 @@ export const dummyProducts: Product[] = [
     product_type: 'macbook_air',
     price: 1099,
     location: 'Budapest',
+    product_score: 9.0,
     specs: {
       processor: 'M2 8-core',
       ram: '8GB',
@@ -295,7 +296,6 @@ export const dummyProducts: Product[] = [
       color: 'Midnight',
       release_year: 2023,
       condition: 'Like New',
-      product_score: 9.0,
     },
     image_url:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba15-midnight-select-202306?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1684518479433',
@@ -312,6 +312,7 @@ export const dummyProducts: Product[] = [
     product_type: 'macbook_air',
     price: 899,
     location: 'Budapest',
+    product_score: 8.8,
     specs: {
       processor: 'M2 8-core',
       ram: '8GB',
@@ -320,7 +321,6 @@ export const dummyProducts: Product[] = [
       color: 'Starlight',
       release_year: 2022,
       condition: 'Very Good',
-      product_score: 8.8,
     },
     image_url:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba-starlight-select-202206?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1653084303732',
@@ -337,6 +337,7 @@ export const dummyProducts: Product[] = [
     product_type: 'macbook_air',
     price: 1199,
     location: 'Budapest',
+    product_score: 9.2,
     specs: {
       processor: 'M2 8-core',
       ram: '16GB',
@@ -345,7 +346,6 @@ export const dummyProducts: Product[] = [
       color: 'Space Gray',
       release_year: 2022,
       condition: 'Refurbished',
-      product_score: 9.2,
     },
     image_url:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba-spacegray-select-202206?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1653084303733',
@@ -362,6 +362,7 @@ export const dummyProducts: Product[] = [
     product_type: 'macbook_air',
     price: 699,
     location: 'Budapest',
+    product_score: 8.9,
     specs: {
       processor: 'M1 8-core',
       ram: '8GB',
@@ -370,7 +371,6 @@ export const dummyProducts: Product[] = [
       color: 'Gold',
       release_year: 2020,
       condition: 'Very Good',
-      product_score: 8.9,
     },
     image_url:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba-gold-select-202011?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1603399121000',
@@ -387,6 +387,7 @@ export const dummyProducts: Product[] = [
     product_type: 'macbook_air',
     price: 899,
     location: 'Budapest',
+    product_score: 9.0,
     specs: {
       processor: 'M1 8-core',
       ram: '16GB',
@@ -395,7 +396,6 @@ export const dummyProducts: Product[] = [
       color: 'Silver',
       release_year: 2020,
       condition: 'Very Good',
-      product_score: 9.0,
     },
     image_url:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba-silver-select-202011?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1603399121000',
@@ -412,6 +412,7 @@ export const dummyProducts: Product[] = [
     product_type: 'macbook_air',
     price: 499,
     location: 'Budapest',
+    product_score: 7.5,
     specs: {
       processor: 'Intel Core i5 dual-core',
       ram: '8GB',
@@ -420,7 +421,6 @@ export const dummyProducts: Product[] = [
       color: 'Space Gray',
       release_year: 2020,
       condition: 'Fair',
-      product_score: 7.5,
     },
     image_url:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba-spacegray-select-201810?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1603332211000',
@@ -438,6 +438,7 @@ export const dummyProducts: Product[] = [
     product_type: 'macbook_air',
     price: 699,
     location: 'Budapest',
+    product_score: 8.5,
     specs: {
       processor: 'Intel Core i7 quad-core',
       ram: '16GB',
@@ -446,7 +447,6 @@ export const dummyProducts: Product[] = [
       color: 'Silver',
       release_year: 2020,
       condition: 'Refurbished',
-      product_score: 8.5,
     },
     image_url:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba-silver-select-201810?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1603332212000',
@@ -463,6 +463,7 @@ export const dummyProducts: Product[] = [
     product_type: 'macbook_air',
     price: 999,
     location: 'Budapest',
+    product_score: 9.5,
     specs: {
       processor: 'M2 8-core',
       ram: '8GB',
@@ -471,7 +472,6 @@ export const dummyProducts: Product[] = [
       color: 'Midnight',
       release_year: 2022,
       condition: 'Excellent',
-      product_score: 9.5,
     },
     image_url:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba-midnight-select-202206?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1653084303732',
@@ -488,6 +488,7 @@ export const dummyProducts: Product[] = [
     product_type: 'macbook_air',
     price: 1399,
     location: 'Budapest',
+    product_score: 9.2,
     specs: {
       processor: 'M2 8-core',
       ram: '16GB',
@@ -496,7 +497,6 @@ export const dummyProducts: Product[] = [
       color: 'Starlight',
       release_year: 2023,
       condition: 'Like New',
-      product_score: 9.2,
     },
     image_url:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba15-starlight-select-202306?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1684518479434',
@@ -513,6 +513,7 @@ export const dummyProducts: Product[] = [
     product_type: 'macbook_air',
     price: 799,
     location: 'Budapest',
+    product_score: 8.7,
     specs: {
       processor: 'M1 8-core',
       ram: '8GB',
@@ -521,7 +522,6 @@ export const dummyProducts: Product[] = [
       color: 'Space Gray',
       release_year: 2020,
       condition: 'Good',
-      product_score: 8.7,
     },
     image_url:
       'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba-spacegray-select-202011?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1603399121000',

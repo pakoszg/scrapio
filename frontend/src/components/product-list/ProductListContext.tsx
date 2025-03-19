@@ -119,20 +119,34 @@ export const ProductListProvider: React.FC<ProductListProviderProps> = ({
     // Extract unique values for filters from the product_type-filtered products
     setProcessors([
       'all',
-      ...new Set(filteredByCategory.map((product) => product.specs.processor)),
+      ...new Set(
+        filteredByCategory
+          .map((product) => product.specs.processor)
+          .filter((processor) => processor !== null)
+      ),
     ]);
     setRamOptions([
       'all',
-      ...new Set(filteredByCategory.map((product) => product.specs.ram)),
+      ...new Set(
+        filteredByCategory
+          .map((product) => product.specs.ram)
+          .filter((ram) => ram !== null)
+      ),
     ]);
     setStorageOptions([
       'all',
-      ...new Set(filteredByCategory.map((product) => product.specs.storage)),
+      ...new Set(
+        filteredByCategory
+          .map((product) => product.specs.storage)
+          .filter((storage) => storage !== null)
+      ),
     ]);
     setScreenSizes([
       'all',
       ...new Set(
-        filteredByCategory.map((product) => product.specs.screen_size)
+        filteredByCategory
+          .map((product) => product.specs.screen_size)
+          .filter((screenSize) => screenSize !== null)
       ),
     ]);
   }, [product_type]);
@@ -174,7 +188,7 @@ export const ProductListProvider: React.FC<ProductListProviderProps> = ({
 
     const matchesScore =
       scoreFilter === 'all' ||
-      product.specs.product_score >= Number(scoreFilter);
+      (product?.product_score || 0) >= Number(scoreFilter);
 
     const productValueScore = getValueScore(product);
     const matchesValue =
