@@ -5,6 +5,7 @@ import { ProductCardProps } from './types';
 import { useProductList } from './ProductListContext';
 import { format } from 'date-fns';
 import { getValueScore } from '@/utils/getValueScore';
+import ScoreIndicator from '../common/ScoreIndicator';
 
 const ProductCard = ({ product }: Omit<ProductCardProps, 'product_type'>) => {
   const { product_type } = useProductList();
@@ -82,58 +83,31 @@ const ProductCard = ({ product }: Omit<ProductCardProps, 'product_type'>) => {
 
           <div className='flex items-center gap-2'>
             {/* Quality score */}
-            {product?.product_score ? (
-              <div
-                className={`h-7 w-7 rounded-full flex items-center justify-center font-bold text-xs ${
-                  productScore >= 9
-                    ? 'bg-gradient-to-br from-green-500 to-green-700 text-white'
+            <ScoreIndicator
+              score={productScore || null}
+              size='sm'
+              showText={false}
+              statusText={
+                product?.product_score
+                  ? productScore >= 9
+                    ? 'Excellent'
                     : productScore >= 8
-                    ? 'bg-gradient-to-br from-blue-500 to-blue-700 text-white'
+                    ? 'Very Good'
                     : productScore >= 7
-                    ? 'bg-gradient-to-br from-yellow-500 to-yellow-700 text-white'
-                    : 'bg-gradient-to-br from-red-500 to-red-700 text-white'
-                }`}
-                aria-label={`Quality score: ${productScore} out of 10`}
-                title='Quality Score: Based on comparison to latest MacBook models'
-              >
-                {productScore}
-              </div>
-            ) : (
-              <div
-                className='h-7 w-7 rounded-full flex items-center justify-center font-bold text-white text-xs bg-gradient-to-br from-red-500 to-red-700 shadow-sm'
-                aria-label='Quality score not available'
-                title='Quality score not available'
-              >
-                N/A
-              </div>
-            )}
+                    ? 'Good'
+                    : 'Average'
+                  : 'Not Available'
+              }
+            />
 
             {/* Value score */}
-            {product?.product_score ? (
-              <div
-                className={`h-7 w-7 rounded-md flex items-center justify-center font-bold text-xs border-2 ${
-                  valueScore >= 7
-                    ? 'border-green-500 text-green-700 dark:text-green-500 bg-green-50 dark:bg-green-900/10'
-                    : valueScore >= 5
-                    ? 'border-blue-500 text-blue-700 dark:text-blue-500 bg-blue-50 dark:bg-blue-900/10'
-                    : valueScore >= 3
-                    ? 'border-yellow-500 text-yellow-700 dark:text-yellow-500 bg-yellow-50 dark:bg-yellow-900/10'
-                    : 'border-red-500 text-red-700 dark:text-red-500 bg-red-50 dark:bg-red-900/10'
-                }`}
-                aria-label={`Value score: ${valueScore} out of 10`}
-                title={`Value Score: ${valueLabel}`}
-              >
-                {valueScore}
-              </div>
-            ) : (
-              <div
-                className='h-7 w-7 rounded-md flex items-center justify-center font-bold text-xs border-2 border-red-500 text-red-700 dark:text-red-500 bg-red-50 dark:bg-red-900/10'
-                aria-label='Value score not available'
-                title='Value score not available'
-              >
-                -
-              </div>
-            )}
+            <ScoreIndicator
+              score={productScore ? valueScore : null}
+              size='sm'
+              isHollow={true}
+              showText={false}
+              statusText={valueLabel}
+            />
           </div>
         </div>
 
@@ -211,70 +185,45 @@ const ProductCard = ({ product }: Omit<ProductCardProps, 'product_type'>) => {
               <div className='flex items-center gap-2 border-l border-gray-200 dark:border-dark-700 pl-2 ml-1'>
                 {/* Quality score */}
                 <div className='flex items-center'>
-                  {product?.product_score ? (
-                    <div
-                      className={`h-7 w-7 rounded-full flex items-center justify-center font-bold text-xs ${
-                        productScore >= 9
-                          ? 'bg-gradient-to-br from-green-500 to-green-700 text-white'
+                  <ScoreIndicator
+                    score={productScore || null}
+                    size='sm'
+                    showText={false}
+                    statusText={
+                      product?.product_score
+                        ? productScore >= 9
+                          ? 'Excellent'
                           : productScore >= 8
-                          ? 'bg-gradient-to-br from-blue-500 to-blue-700 text-white'
+                          ? 'Very Good'
                           : productScore >= 7
-                          ? 'bg-gradient-to-br from-yellow-500 to-yellow-700 text-white'
-                          : 'bg-gradient-to-br from-red-500 to-red-700 text-white'
-                      }`}
-                      aria-label={`Quality score: ${productScore} out of 10`}
-                      title='Quality Score: Based on comparison to latest MacBook models'
-                    >
-                      {productScore}
-                    </div>
-                  ) : (
-                    <div
-                      className='h-7 w-7 rounded-full flex items-center justify-center font-bold text-white text-xs bg-gradient-to-br from-red-500 to-red-700 shadow-sm'
-                      aria-label='Quality score not available'
-                      title='Quality score not available'
-                    >
-                      N/A
-                    </div>
-                  )}
+                          ? 'Good'
+                          : 'Average'
+                        : 'Not Available'
+                    }
+                  />
                   <span className='ml-1 text-xs font-medium text-dark-500 dark:text-dark-400 hidden xs:inline'>
                     Quality
                   </span>
                 </div>
 
                 {/* Value score */}
-
                 <div className='flex items-center'>
-                  {product?.product_score ? (
-                    <div
-                      className={`h-7 w-7 rounded-md flex items-center justify-center font-bold text-xs border-2 ${
-                        valueScore >= 7
-                          ? 'border-green-500 text-green-700 dark:text-green-500 bg-green-50 dark:bg-green-900/10'
-                          : valueScore >= 5
-                          ? 'border-blue-500 text-blue-700 dark:text-blue-500 bg-blue-50 dark:bg-blue-900/10'
-                          : valueScore >= 3
-                          ? 'border-yellow-500 text-yellow-700 dark:text-yellow-500 bg-yellow-50 dark:bg-yellow-900/10'
-                          : 'border-red-500 text-red-700 dark:text-red-500 bg-red-50 dark:bg-red-900/10'
-                      }`}
-                      aria-label={`Value score: ${valueScore} out of 10`}
-                      title={`Value Score: ${valueLabel}`}
-                    >
-                      {valueScore}
-                    </div>
-                  ) : (
-                    <div
-                      className='h-7 w-7 rounded-md flex items-center justify-center font-bold text-xs border-2 border-red-500 text-red-700 dark:text-red-500 bg-red-50 dark:bg-red-900/10'
-                      aria-label='Value score not available'
-                      title='Value score not available'
-                    >
-                      -
-                    </div>
-                  )}
+                  <ScoreIndicator
+                    score={productScore ? valueScore : null}
+                    size='sm'
+                    isHollow={true}
+                    showText={false}
+                    statusText={valueLabel}
+                  />
+                  <span className='ml-1 text-xs font-medium text-dark-500 dark:text-dark-400 hidden xs:inline'>
+                    Value
+                  </span>
                 </div>
               </div>
             </div>
           </div>
 
-          <p className='text-dark-700 dark:text-dark-400 text-sm line-clamp-2 mb-3 transition-colors duration-200'>
+          <p className='text-dark-700 dark:text-dark-400 text-sm line-clamp-2 mb-2 transition-colors duration-200'>
             {product.description}
           </p>
 
