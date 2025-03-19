@@ -3,17 +3,17 @@ import { Product } from '../../data/dummyData';
 export interface ProductListPageProps {
   title: string;
   description: string;
-  category?: 'MacBook Pro' | 'MacBook Air';
+  product_type?: 'macbook_pro' | 'macbook_air';
   searchPlaceholder?: string;
 }
 
 export interface ProductCardProps {
   product: Product;
-  category?: string;
+  product_type?: string;
 }
 
 export interface FilterPanelProps {
-  category?: string;
+  product_type?: string;
   showFilters: boolean;
   activeFilterCount: number;
   categoryFilter: string;
@@ -64,6 +64,6 @@ export interface PaginationControlsProps {
 }
 
 export interface EmptyStateProps {
-  category?: string;
+  product_type?: string;
   clearFilters: () => void;
 }

@@ -9,14 +9,14 @@ import EmptyState from './EmptyState';
 const ProductListPage = ({
   title,
   description,
-  category,
+  product_type,
   searchPlaceholder = 'Search products...',
 }: ProductListPageProps) => {
   return (
     <ProductListProvider
       title={title}
       description={description}
-      category={category}
+      product_type={product_type}
       searchPlaceholder={searchPlaceholder}
     >
       <ProductListContent />

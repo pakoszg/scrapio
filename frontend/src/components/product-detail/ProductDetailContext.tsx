@@ -1,10 +1,11 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext } from 'react';
 import { dummyProducts } from '../../data/dummyData';
 import {
   getValueScoreColorClass,
   getValueLabel,
 } from '../../utils/productUtils';
-import { ProductDetailContextProps, ProductDetailState } from './types';
+import { ProductDetailContextProps } from './types';
+import { getValueScore } from '@/utils/getValueScore';
 
 // Create the context
 const ProductDetailContext = createContext<
@@ -26,28 +27,23 @@ export const ProductDetailProvider: React.FC<ProductDetailProviderProps> = ({
 
   // Calculate paths and derived values
   const categoryPath = product
-    ? product.category === 'MacBook Pro'
+    ? product.product_type === 'macbook_pro'
       ? '/macbook-pro'
       : '/macbook-air'
     : '/';
 
+  if (!product) {
+    return (
+      <div className='flex items-center justify-center h-screen'>
+        <h1 className='text-2xl font-bold'>Error! Product not found.</h1>
+      </div>
+    );
+  }
+
   // Get value score directly from product specs
-  const valueScore = product ? product.specs.valuce_score : 0;
+  const valueScore = getValueScore(product);
   const valueColorClass = getValueScoreColorClass(valueScore);
   const valueLabel = getValueLabel(valueScore);
-
-  // Use a single state object
-  const [state, setState] = useState<ProductDetailState>({
-    addedToWishlist: false,
-  });
-
-  // Action to toggle wishlist
-  const toggleWishlist = () => {
-    setState((prev) => ({
-      ...prev,
-      addedToWishlist: !prev.addedToWishlist,
-    }));
-  };
 
   const value = {
     product,
@@ -55,8 +51,6 @@ export const ProductDetailProvider: React.FC<ProductDetailProviderProps> = ({
     valueScore,
     valueColorClass,
     valueLabel,
-    state,
-    toggleWishlist,
   };
 
   return (

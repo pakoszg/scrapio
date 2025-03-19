@@ -10,7 +10,7 @@ export interface ProductNotFoundProps {
 }
 
 export interface BackNavigationProps {
-  category?: string;
+  product_type?: string;
   categoryPath: string;
 }
 
@@ -47,11 +47,6 @@ export interface ScoringSystemProps {
   children?: ReactNode;
 }
 
-// For context
-export interface ProductDetailState {
-  addedToWishlist: boolean;
-}
-
 export interface ProductDetailContextProps {
   // Product data
   product: (typeof dummyProducts)[0] | undefined;
@@ -59,10 +54,4 @@ export interface ProductDetailContextProps {
   valueScore: number;
   valueColorClass: string;
   valueLabel: string;
-
-  // State
-  state: ProductDetailState;
-
-  // Actions
-  toggleWishlist: () => void;
 }

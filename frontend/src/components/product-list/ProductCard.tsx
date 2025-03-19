@@ -4,13 +4,14 @@ import { classNames } from '../../utils/classNames';
 import { ProductCardProps } from './types';
 import { useProductList } from './ProductListContext';
 import { format } from 'date-fns';
+import { getValueScore } from '@/utils/getValueScore';
 
-const ProductCard = ({ product }: Omit<ProductCardProps, 'category'>) => {
-  const { category } = useProductList();
+const ProductCard = ({ product }: Omit<ProductCardProps, 'product_type'>) => {
+  const { product_type } = useProductList();
 
   // Get product scores from specs
   const productScore = product.specs.product_score;
-  const valueScore = product.specs.valuce_score;
+  const valueScore = getValueScore(product);
   const valueLabel = getValueLabel(valueScore);
 
   // Format the posted date
@@ -45,9 +46,9 @@ const ProductCard = ({ product }: Omit<ProductCardProps, 'category'>) => {
         </div>
 
         <div className='flex flex-col mb-2'>
-          {!category && (
+          {!product_type && (
             <span className='text-xs text-purple-600 dark:text-purple-400 font-medium transition-colors duration-200'>
-              {product.category}
+              {product.product_type}
             </span>
           )}
           <span className='text-xs text-gray-600 dark:text-gray-400 transition-colors duration-200'>
@@ -158,9 +159,9 @@ const ProductCard = ({ product }: Omit<ProductCardProps, 'category'>) => {
                 </span>
               </div>
               <div className='flex flex-col'>
-                {!category && (
+                {!product_type && (
                   <span className='text-xs text-purple-600 dark:text-purple-400 font-medium transition-colors duration-200'>
-                    {product.category}
+                    {product.product_type}
                   </span>
                 )}
                 <span className='text-xs text-gray-600 dark:text-gray-400 transition-colors duration-200'>

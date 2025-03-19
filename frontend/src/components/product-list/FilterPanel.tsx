@@ -5,7 +5,7 @@ import { useProductList } from './ProductListContext';
 
 const FilterPanel = () => {
   const {
-    category,
+    product_type,
     showFilters,
     categoryFilter,
     processorFilter,
@@ -45,16 +45,16 @@ const FilterPanel = () => {
     >
       <div className='rounded-lg border border-gray-300 dark:border-dark-700 bg-white dark:bg-dark-850/50 backdrop-blur-sm p-4 shadow-sm dark:shadow-none'>
         <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4'>
-          {/* Category filter - only show if no category is specified */}
-          {!category && (
+          {/* Category filter - only show if no product_type is specified */}
+          {!product_type && (
             <FilterSelect
               label='Category'
               value={categoryFilter}
               onChange={setCategoryFilter}
               options={[
                 { value: 'all', label: 'All Categories' },
-                { value: 'MacBook Pro', label: 'MacBook Pro' },
-                { value: 'MacBook Air', label: 'MacBook Air' },
+                { value: 'macbook_pro', label: 'macbook_pro' },
+                { value: 'macbook_air', label: 'macbook_air' },
               ]}
             />
           )}

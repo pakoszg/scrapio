@@ -17,8 +17,8 @@ const DashboardLayout = () => {
 
   const navigation = [
     { name: 'All MacBooks', href: '/', icon: ComputerDesktopIcon },
-    { name: 'MacBook Pro', href: '/macbook-pro', icon: ComputerDesktopIcon },
-    { name: 'MacBook Air', href: '/macbook-air', icon: ComputerDesktopIcon },
+    { name: 'macbook_pro', href: '/macbook-pro', icon: ComputerDesktopIcon },
+    { name: 'macbook_air', href: '/macbook-air', icon: ComputerDesktopIcon },
   ];
 
   return (

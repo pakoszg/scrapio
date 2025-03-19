@@ -3,9 +3,9 @@ import ProductListPage from '@/components/product-list/ProductListPage';
 const MacBookPro = () => {
   return (
     <ProductListPage
-      title='MacBook Pro'
+      title='macbook_pro'
       description='Pro-level performance for demanding workflows'
-      category='MacBook Pro'
+      product_type='macbook_pro'
       searchPlaceholder='Search MacBook Pro...'
     />
   );

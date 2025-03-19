@@ -3,9 +3,9 @@ import ProductListPage from '@/components/product-list/ProductListPage';
 const MacBookAir = () => {
   return (
     <ProductListPage
-      title='MacBook Air'
+      title='macbook_air'
       description='Thin, light, and powerful for everyday use'
-      category='MacBook Air'
+      product_type='macbook_air'
       searchPlaceholder='Search MacBook Air...'
     />
   );

@@ -6,12 +6,13 @@ import React, {
   ReactNode,
 } from 'react';
 import { dummyProducts } from '../../data/dummyData';
+import { getValueScore } from '@/utils/getValueScore';
 
 interface ProductListContextProps {
   // General
   title: string;
   description: string;
-  category?: 'MacBook Pro' | 'MacBook Air';
+  product_type?: 'macbook_pro' | 'macbook_air';
   searchPlaceholder: string;
 
   // Search state
@@ -71,7 +72,7 @@ interface ProductListProviderProps {
   children: ReactNode;
   title: string;
   description: string;
-  category?: 'MacBook Pro' | 'MacBook Air';
+  product_type?: 'macbook_pro' | 'macbook_air';
   searchPlaceholder?: string;
 }
 
@@ -79,7 +80,7 @@ export const ProductListProvider: React.FC<ProductListProviderProps> = ({
   children,
   title,
   description,
-  category,
+  product_type,
   searchPlaceholder = 'Search products...',
 }) => {
   // Search state
@@ -109,13 +110,13 @@ export const ProductListProvider: React.FC<ProductListProviderProps> = ({
   const [storageOptions, setStorageOptions] = useState<string[]>([]);
   const [screenSizes, setScreenSizes] = useState<string[]>([]);
 
-  // Filter products by category if specified
-  const filteredByCategory = category
-    ? dummyProducts.filter((product) => product.category === category)
+  // Filter products by product_type if specified
+  const filteredByCategory = product_type
+    ? dummyProducts.filter((product) => product.product_type === product_type)
     : dummyProducts;
 
   useEffect(() => {
-    // Extract unique values for filters from the category-filtered products
+    // Extract unique values for filters from the product_type-filtered products
     setProcessors([
       'all',
       ...new Set(filteredByCategory.map((product) => product.specs.processor)),
@@ -134,11 +135,11 @@ export const ProductListProvider: React.FC<ProductListProviderProps> = ({
         filteredByCategory.map((product) => product.specs.screen_size)
       ),
     ]);
-  }, [category]);
+  }, [product_type]);
 
   // Count active filters
   const activeFilterCount = [
-    categoryFilter !== 'all' && !category,
+    categoryFilter !== 'all' && !product_type,
     processorFilter !== 'all',
     ramFilter !== 'all',
     storageFilter !== 'all',
@@ -154,7 +155,7 @@ export const ProductListProvider: React.FC<ProductListProviderProps> = ({
       product.description.toLowerCase().includes(searchTerm.toLowerCase());
 
     const matchesCategory =
-      categoryFilter === 'all' || product.category === categoryFilter;
+      categoryFilter === 'all' || product.product_type === categoryFilter;
 
     const matchesProcessor =
       processorFilter === 'all' || product.specs.processor === processorFilter;
@@ -175,13 +176,13 @@ export const ProductListProvider: React.FC<ProductListProviderProps> = ({
       scoreFilter === 'all' ||
       product.specs.product_score >= Number(scoreFilter);
 
-    const productValueScore = product.specs.valuce_score;
+    const productValueScore = getValueScore(product);
     const matchesValue =
       valueFilter === 'all' || productValueScore >= Number(valueFilter);
 
     return (
       matchesSearch &&
-      (category || matchesCategory) && // Only apply category filter if no category prop is provided
+      (product_type || matchesCategory) && // Only apply product_type filter if no product_type prop is provided
       matchesProcessor &&
       matchesRam &&
       matchesStorage &&
@@ -218,7 +219,7 @@ export const ProductListProvider: React.FC<ProductListProviderProps> = ({
 
   const clearFilters = () => {
     setSearchTerm('');
-    if (!category) setCategoryFilter('all');
+    if (!product_type) setCategoryFilter('all');
     setProcessorFilter('all');
     setRamFilter('all');
     setStorageFilter('all');
@@ -241,7 +242,7 @@ export const ProductListProvider: React.FC<ProductListProviderProps> = ({
     // General
     title,
     description,
-    category,
+    product_type,
     searchPlaceholder,
 
     // Search state
