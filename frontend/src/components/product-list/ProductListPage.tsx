@@ -26,7 +26,7 @@ const ProductListPage = ({
 
 // Separate component that consumes the context
 const ProductListContent = () => {
-  const { title, description, filteredProducts, currentItems, totalPages } =
+  const { description, filteredProducts, currentItems, totalPages, title } =
     useProductList();
 
   return (

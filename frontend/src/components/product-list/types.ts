@@ -1,11 +1,11 @@
 import { Product } from '../../data/dummyData';
 
-export interface ProductListPageProps {
-  title: string;
-  description: string;
-  product_type?: 'macbook_pro' | 'macbook_air';
+export type ProductListPageProps = Pick<
+  Product,
+  'title' | 'description' | 'product_type'
+> & {
   searchPlaceholder?: string;
-}
+};
 
 export interface ProductCardProps {
   product: Product;
