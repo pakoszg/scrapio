@@ -6,6 +6,7 @@ import { useProductList } from './ProductListContext';
 import { format } from 'date-fns';
 import { getValueScore } from '@/utils/getValueScore';
 import ScoreIndicator from '../common/ScoreIndicator';
+import { formatPrice } from '@/utils/formatPrice';
 
 const ProductCard = ({ product }: Omit<ProductCardProps, 'product_type'>) => {
   const { product_type } = useProductList();
@@ -21,21 +22,29 @@ const ProductCard = ({ product }: Omit<ProductCardProps, 'product_type'>) => {
     'MMM d, yyyy'
   );
 
-  const productSpecsChips = Object.values(product?.specs)
-    .filter(Boolean)
-    .map((spec) => (
-      <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
-        {spec}
-      </span>
-    ));
+  const productSpecsChips = product?.specs ? (
+    Object.values(product?.specs)
+      .filter(Boolean)
+      .map((spec) => (
+        <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
+          {spec}
+        </span>
+      ))
+  ) : (
+    <></>
+  );
 
-  const productSpecsChipsMobile = Object.values(product?.specs)
-    .filter(Boolean)
-    .map((spec) => (
-      <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
-        {spec}
-      </span>
-    ));
+  const productSpecsChipsMobile = product?.specs ? (
+    Object.values(product?.specs)
+      .filter(Boolean)
+      .map((spec) => (
+        <span className='bg-gray-100 dark:bg-dark-900/30 text-dark-700 dark:text-dark-300 px-2 py-1 rounded-md transition-colors duration-200'>
+          {spec}
+        </span>
+      ))
+  ) : (
+    <></>
+  );
 
   return (
     <Link
@@ -78,7 +87,7 @@ const ProductCard = ({ product }: Omit<ProductCardProps, 'product_type'>) => {
 
         <div className='flex items-center justify-between mb-3'>
           <span className='text-lg font-bold bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-400 px-2 py-1 rounded transition-colors duration-200'>
-            ${product.price}
+            {formatPrice(product.price)}
           </span>
 
           <div className='flex items-center gap-2'>
@@ -178,7 +187,7 @@ const ProductCard = ({ product }: Omit<ProductCardProps, 'product_type'>) => {
             <div className='flex flex-wrap items-center gap-2 flex-shrink-0 mt-1 sm:mt-0'>
               {/* Price */}
               <span className='text-lg font-bold bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-400 px-2 py-1 rounded transition-colors duration-200'>
-                ${product.price}
+                {formatPrice(product.price)}
               </span>
 
               {/* Score indicators */}

@@ -1,3 +1,4 @@
+import { formatPrice } from '@/utils/formatPrice';
 import { useProductDetail } from './ProductDetailContext';
 import { format } from 'date-fns';
 
@@ -40,7 +41,7 @@ const ProductHeader = () => {
 
       <div className='flex items-center mb-6'>
         <span className='text-3xl font-bold bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-400 px-3 py-1.5 rounded transition-colors duration-200'>
-          ${product.price}
+          {formatPrice(product.price)}
         </span>
       </div>
     </>

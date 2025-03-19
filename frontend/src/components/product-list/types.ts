@@ -1,9 +1,7 @@
 import { Product } from '../../data/dummyData';
 
-export type ProductListPageProps = Pick<
-  Product,
-  'title' | 'description' | 'product_type'
-> & {
+export type ProductListPageProps = Pick<Product, 'title' | 'description'> & {
+  product_type?: 'macbook_pro' | 'macbook_air';
   searchPlaceholder?: string;
 };
 

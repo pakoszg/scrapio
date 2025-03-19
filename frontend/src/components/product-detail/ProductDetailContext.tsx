@@ -1,11 +1,12 @@
-import React, { createContext, useContext } from 'react';
-import { dummyProducts } from '../../data/dummyData';
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import { Product } from '../../data/dummyData';
 import {
   getValueScoreColorClass,
   getValueLabel,
 } from '../../utils/productUtils';
 import { ProductDetailContextProps } from './types';
 import { getValueScore } from '@/utils/getValueScore';
+import { useGetOne } from '@/api/getOne';
 
 // Create the context
 const ProductDetailContext = createContext<
@@ -23,7 +24,15 @@ export const ProductDetailProvider: React.FC<ProductDetailProviderProps> = ({
   productId,
 }) => {
   // Find the product
-  const product = dummyProducts.find((p) => p.id === productId);
+  const [product, setProduct] = useState<Product | null>(null);
+
+  useEffect(() => {
+    const fetchProduct = async () => {
+      const product = await useGetOne(productId);
+      setProduct(product);
+    };
+    fetchProduct();
+  }, [productId]);
 
   // Calculate paths and derived values
   const categoryPath = product

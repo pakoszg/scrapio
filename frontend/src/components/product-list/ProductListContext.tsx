@@ -5,8 +5,9 @@ import React, {
   useEffect,
   ReactNode,
 } from 'react';
-import { dummyProducts } from '../../data/dummyData';
+import { dummyProducts, Product } from '../../data/dummyData';
 import { getValueScore } from '@/utils/getValueScore';
+import { useGetList } from '@/api/getList';
 
 interface ProductListContextProps {
   // General
@@ -110,10 +111,19 @@ export const ProductListProvider: React.FC<ProductListProviderProps> = ({
   const [storageOptions, setStorageOptions] = useState<string[]>([]);
   const [screenSizes, setScreenSizes] = useState<string[]>([]);
 
+  const [data, setData] = useState<Product[]>([]);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const data = await useGetList();
+      setData(data);
+    };
+    fetchData();
+  }, []);
   // Filter products by product_type if specified
   const filteredByCategory = product_type
-    ? dummyProducts.filter((product) => product.product_type === product_type)
-    : dummyProducts;
+    ? data.filter((product) => product.product_type === product_type)
+    : data;
 
   useEffect(() => {
     // Extract unique values for filters from the product_type-filtered products
