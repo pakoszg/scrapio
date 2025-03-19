@@ -6,7 +6,7 @@ export interface Product {
   description: string;
   status: 'active' | 'inactive';
   posted_at: string;
-  product_type: 'macbook_pro' | 'macbook_air'; // TODO: rename product type?
+  product_type: 'macbook_pro' | 'macbook_air';
   price: number;
   location: string;
   image_url: string;
