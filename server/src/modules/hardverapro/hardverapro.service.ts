@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { Prisma } from '@prisma/client';
+import { Prisma } from '../../../generated/prisma_client';
 import PromisePool from '@supercharge/promise-pool';
 import { chromium, Page } from 'playwright';
 import { ExtractHardveraproListingsParams } from './dto/ExtractHardverapro.dto';

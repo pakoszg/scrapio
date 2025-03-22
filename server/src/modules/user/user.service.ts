@@ -1,7 +1,7 @@
 import * as bcrypt from 'bcrypt';
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import { User, Prisma } from '@prisma/client';
+import { User, Prisma } from '../../../generated/prisma_client';
 import { DatabaseLogger } from '../logger/logger.service';
 
 @Injectable()

@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { Prisma } from '@prisma/client';
+import { Prisma } from '../../../generated/prisma_client';
 import { ElementHandle, Page } from 'playwright';
 import { DatabaseLogger } from '../logger/logger.service';
 import { expect } from '@playwright/test';

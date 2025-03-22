@@ -47,6 +47,9 @@ services:
         - action: sync
           path: ../server
           target: /server
+          ignore:
+            - node_modules/
+            - .git/
         - action: rebuild
           path: ../server/package.json
         - action: rebuild

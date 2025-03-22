@@ -10,7 +10,7 @@ import {
 import { CreateUserDto } from './dto/create-user';
 import { UserService } from './user.service';
 import { Public } from 'src/modules/auth/decorators/public.decorator';
-import { User } from '@prisma/client';
+import { User } from '../../../generated/prisma_client';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 
 const controllerName = 'users';

@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { Prisma } from '@prisma/client';
+import { Prisma } from '../../../generated/prisma_client';
 import { PrismaService } from '../prisma/prisma.service';
 import { DatabaseLogger } from '../logger/logger.service';
 
@@ -34,7 +34,6 @@ export class ListingsService {
     orderBy: { field: string; direction: 'asc' | 'desc' },
   ) {
     return this.prisma.scrapedProduct.findMany({
-      // where: filter,
       skip: offset,
       take: limit,
       orderBy: {
