@@ -3,7 +3,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import PromisePool from '@supercharge/promise-pool';
-import { Prisma } from '@prisma/client';
+import { Prisma } from '../../generated/prisma_client';
 
 import { HardveraproScraperService } from '../modules/hardverapro/hardverapro.service';
 import { ScraperService } from '../modules/scraper/scraper.service';
@@ -73,7 +73,7 @@ async function extractHardverapro(url: string, numberOfListings: string) {
       });
 
     const remainingListingUrls = await skipExistingListings({
-      scrapedListings,
+      scrapedListings: scrapedListings as Prisma.ScrapedProductCreateInput[],
       listingsService,
     });
 
@@ -100,9 +100,12 @@ async function extractHardverapro(url: string, numberOfListings: string) {
         );
 
         const listingDetails =
-          await hardveraproScraperService.extractListingDetailFromUrl(
-            currentListing,
-          );
+          await hardveraproScraperService.extractListingDetailFromUrl({
+            ...currentListing,
+            ProductSpecs: {
+              create: [],
+            },
+          });
 
         await listingsService.create(listingDetails);
       });

@@ -1,0 +1,68 @@
+# version: '3.9'
+
+# The top-level name property is defined by the Compose Specification as the project name to be used if you don't set one explicitly.
+# Compose offers a way for you to override this name, and sets a default project name to be used if the top-level name element is not set.
+# Whenever a project name is defined by top-level name or by some custom mechanism,
+# it is exposed for interpolation and environment variable resolution as COMPOSE_PROJECT_NAME
+name: scraper
+
+services:
+  db:
+    image: postgres:15
+    container_name: db
+    restart: always
+    volumes:
+      - ../db_data:/var/lib/postgres
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    networks:
+      - prisma-network
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d postgres']
+      interval: 5s
+      timeout: 2s
+      retries: 20
+    ports:
+      - '5433:5432'
+
+  server:
+    build:
+      context: ../server
+      dockerfile: ../server/Dockerfile
+    container_name: nestjs_server
+    ports:
+      - '8000:9999'
+    networks:
+      - prisma-network
+    depends_on:
+      db:
+        condition: service_healthy # Wait until PostgreSQL is fully ready
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=${DATABASE_URL}
+    restart: always
+    command: ['/bin/sh', '-c', 'npm run db:deploy && npm run start:dev']
+    develop:
+      watch:
+        - action: sync
+          path: ../server
+          target: /server
+        - action: rebuild
+          path: ../server/package.json
+        - action: rebuild
+          path: ../server/package-lock.json
+
+networks:
+  prisma-network:
+    name: prisma-network
+
+  # ngnix-proxy-manager:
+  #   image: 'jc21/nginx-proxy-manager:latest'
+  #   restart: unless-stopped
+  #   ports:
+  #     - '80:80'
+  #     - '81:81'
+  #     - '443:443'
+  #   volumes:
+  #     - ./ngnix-proxy-manager/data:/data
+  #     - ./ngnix-proxy-manager/letsencrypt:/etc/letsencrypt

@@ -13,13 +13,12 @@ export class ListingsService {
   }
 
   async create(
-    listing: Prisma.ScrapedProductCreateInput,
+    listing: Omit<Prisma.ScrapedProductCreateInput, 'ProductSpecs'>,
   ): Promise<Prisma.ScrapedProductCreateInput> {
     this.logger.log(
       `Creating listing ${JSON.stringify(listing)}`,
       JSON.stringify(listing),
     );
-
     const createdListing = await this.prisma.scrapedProduct.create({
       data: listing,
     });
@@ -28,13 +27,14 @@ export class ListingsService {
   }
 
   async getList(
-    filter: Prisma.ScrapedProductWhereInput,
+    {},
+    // filter: Prisma.ScrapedProductWhereInput,
     offset: number,
     limit: number,
     orderBy: { field: string; direction: 'asc' | 'desc' },
   ) {
     return this.prisma.scrapedProduct.findMany({
-      where: filter,
+      // where: filter,
       skip: offset,
       take: limit,
       orderBy: {

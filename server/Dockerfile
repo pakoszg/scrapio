@@ -5,7 +5,7 @@ FROM node:23
 WORKDIR /server
 
 # Install PostgreSQL client
-RUN apt update && apt install -y postgresql-client
+# RUN apt update && apt install -y postgresql-client
 
 # Copy package.json and package-lock.json
 COPY package.json package-lock.json ./
@@ -14,10 +14,10 @@ COPY package.json package-lock.json ./
 RUN npm install
 
 # Copy .env.sample file
-COPY .env.sample ./env
+COPY .env.sample .env
 
 # Copy the entire app
 COPY . .
 
 # Start the Next.js app in production mode
-# CMD ["npm", "run", "start"]
+CMD ["npm", "run", "start"]
