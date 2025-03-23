@@ -87,7 +87,7 @@ export class HardveraproScraperService {
           }
 
           const currentListing = remainingListingUrls[index];
-          console.log(
+          this.logger.log(
             `Processing listing ${index + 1}/${iterations.length}: ${currentListing.website_url}`,
           );
 

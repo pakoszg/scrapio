@@ -35,10 +35,7 @@ export class ListingsService {
   async create(
     listing: Omit<Prisma.ScrapedProductCreateInput, 'ProductSpecs'>,
   ): Promise<Prisma.ScrapedProductCreateInput> {
-    this.logger.log(
-      `Creating listing ${JSON.stringify(listing)}`,
-      JSON.stringify(listing),
-    );
+    this.logger.log(`Creating listing ...`, JSON.stringify(listing));
     const createdListing = await this.prisma.scrapedProduct.create({
       data: listing,
     });

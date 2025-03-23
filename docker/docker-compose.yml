@@ -1,9 +1,5 @@
 # version: '3.9'
 
-# The top-level name property is defined by the Compose Specification as the project name to be used if you don't set one explicitly.
-# Compose offers a way for you to override this name, and sets a default project name to be used if the top-level name element is not set.
-# Whenever a project name is defined by top-level name or by some custom mechanism,
-# it is exposed for interpolation and environment variable resolution as COMPOSE_PROJECT_NAME
 name: scraper
 
 services:
@@ -55,17 +51,18 @@ services:
         - action: rebuild
           path: ../server/package-lock.json
 
+  ngnix-proxy-manager:
+    image: 'jc21/nginx-proxy-manager:latest'
+    container_name: ngnix-proxy-manager
+    restart: unless-stopped
+    ports:
+      - '80:80'
+      # - '81:81'
+      - '443:443'
+    volumes:
+      - ./ngnix-proxy-manager/data:/data
+      - ./ngnix-proxy-manager/letsencrypt:/etc/letsencrypt
+
 networks:
   prisma-network:
     name: prisma-network
-
-  # ngnix-proxy-manager:
-  #   image: 'jc21/nginx-proxy-manager:latest'
-  #   restart: unless-stopped
-  #   ports:
-  #     - '80:80'
-  #     - '81:81'
-  #     - '443:443'
-  #   volumes:
-  #     - ./ngnix-proxy-manager/data:/data
-  #     - ./ngnix-proxy-manager/letsencrypt:/etc/letsencrypt
