@@ -108,9 +108,9 @@ export class ScraperService {
   }
 
   public extractOffsetNumber(textContent: string): string {
-    const textContentSplitted = textContent?.split('-');
+    const textContentSplitted = textContent?.split('-') ?? [];
 
-    const higherOffsetNumber = textContentSplitted.reduce(
+    const highestOffsetNumber = textContentSplitted?.reduce(
       (cur: string, acc: string) => {
         if (Number(acc.trim()) < Number(cur.trim())) {
           return cur.trim();
@@ -120,7 +120,7 @@ export class ScraperService {
       },
     );
 
-    return higherOffsetNumber;
+    return highestOffsetNumber;
   }
 
   public async extractOffsetNumberString(

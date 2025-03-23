@@ -12,6 +12,26 @@ export class ListingsService {
     this.logger.setContext(ListingsService.name);
   }
 
+  public async skipExistingListings(
+    scrapedListings: Prisma.ScrapedProductCreateInput[],
+  ) {
+    const scrapedListingUrls = scrapedListings.map((l) => l.website_url);
+    const listingsInDB = await this.getAllUrls(scrapedListingUrls);
+
+    console.log(
+      `Skipping saving ${listingsInDB.length} existing listings in database`,
+    );
+
+    const remainingListingUrls = scrapedListings.filter(
+      (listing) =>
+        !listingsInDB.some(
+          (dbListing) => dbListing.website_url === listing.website_url,
+        ),
+    );
+
+    return remainingListingUrls;
+  }
+
   async create(
     listing: Omit<Prisma.ScrapedProductCreateInput, 'ProductSpecs'>,
   ): Promise<Prisma.ScrapedProductCreateInput> {

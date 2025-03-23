@@ -5,6 +5,7 @@ import { chromium, Page } from 'playwright';
 import { ExtractHardveraproListingsParams } from './dto/ExtractHardverapro.dto';
 import { ScraperService } from '../scraper/scraper.service';
 import { DatabaseLogger } from '../logger/logger.service';
+import { ListingsService } from '../listings/listings.service';
 
 const titleExcludedWords: (string | RegExp)[] = [
   new RegExp('(hib[áa]s)', 'i'), // hibás, hibas
@@ -37,8 +38,73 @@ export class HardveraproScraperService {
   constructor(
     private readonly scraperService: ScraperService,
     private readonly logger: DatabaseLogger,
+    private readonly listingsService: ListingsService,
   ) {
     this.logger.setContext(HardveraproScraperService.name);
+  }
+
+  /**
+   * Extracts hardverapro listings from a given URL and saves them to the database
+   * @param url - The URL of the hardverapro page to extract listings from
+   * @param numberOfListings - The number of listings to extract
+   * @returns A promise that resolves to the number of listings extracted
+   */
+  public async scrapeHardveraproFromUrl(
+    productType: 'macbook_pro' | 'macbook_air',
+    numberOfListings: number,
+  ) {
+    const iterations = new Array<number>(numberOfListings);
+    const HARDVERAPRO_URL = `https://hardverapro.hu/aprok/notebook/apple/${productType}/index.html`;
+    this.logger.log(
+      `Starting Hardverapo data extraction, ${numberOfListings} listings from ${HARDVERAPRO_URL}`,
+    );
+
+    try {
+      const scrapedListings = await this.extractHardveraproListingUrls({
+        url: HARDVERAPRO_URL,
+        productType,
+      });
+
+      const remainingListingUrls =
+        await this.listingsService.skipExistingListings(scrapedListings);
+
+      this.logger.log(
+        `Attempt saving ${numberOfListings} listings from remaining ${remainingListingUrls.length}.`,
+      );
+
+      await PromisePool.for(iterations)
+        .withConcurrency(1)
+        .handleError((error) => {
+          this.logger.error(
+            `Error processing listing: ${error}`,
+            JSON.stringify(error),
+          );
+        })
+        .process(async (_, index) => {
+          if (!remainingListingUrls[index]) {
+            console.log(`No listing found at index ${index}`);
+            return;
+          }
+
+          const currentListing = remainingListingUrls[index];
+          console.log(
+            `Processing listing ${index + 1}/${iterations.length}: ${currentListing.website_url}`,
+          );
+
+          const listingDetails = await this.extractListingDetailFromUrl({
+            ...currentListing,
+            ProductSpecs: {
+              create: [],
+            },
+          });
+
+          await this.listingsService.create(listingDetails);
+        });
+
+      this.logger.log('Data extraction completed successfully!');
+    } catch (error) {
+      this.logger.error(`Error during extraction: ${error}`);
+    }
   }
 
   public async getNextOffsetNumber(
@@ -55,10 +121,10 @@ export class HardveraproScraperService {
 
     await this.scraperService.waitForSelector(page, selector);
 
-    const higherOffsetNumber =
+    const highestOffsetNumber =
       await this.scraperService.extractOffsetNumberString(page, selector);
 
-    return higherOffsetNumber;
+    return highestOffsetNumber;
   }
 
   public async getOffsetNumbers({ url }: { url: string }): Promise<string[]> {
@@ -107,7 +173,7 @@ export class HardveraproScraperService {
   }
 
   /**
-   * Extracts the listing URLs from a hardverapro page
+   * Extracts all listing URLs from a hardverapro page
    * @param url - The URL of an hardverapro index.html page
    * @returns An array of Listing objects
    */

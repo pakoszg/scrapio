@@ -5,5 +5,6 @@ import { ListingsController } from './listings.controller';
 @Module({
   controllers: [ListingsController],
   providers: [ListingsService],
+  exports: [ListingsService],
 })
 export class ListingsModule {}

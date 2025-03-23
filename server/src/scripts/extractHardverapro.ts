@@ -1,8 +1,3 @@
-#!/usr/bin/env node
-
-import * as fs from 'fs';
-import * as path from 'path';
-import PromisePool from '@supercharge/promise-pool';
 import { Prisma } from '../../generated/prisma_client';
 
 import { HardveraproScraperService } from '../modules/hardverapro/hardverapro.service';
@@ -43,72 +38,24 @@ export const skipExistingListings = async ({
  * @param url - The URL to extract data from.
  * @param numberOfListings - The number of listings to extract from the total listings.
  */
-async function extractHardverapro(url: string, numberOfListings: string) {
-  const iterations = new Array<number>(parseInt(numberOfListings));
+async function extractHardverapro(
+  productType: string,
+  numberOfListings: string,
+) {
   const prisma = new PrismaService();
 
   const scraperService = new ScraperService(new DatabaseLogger(prisma));
   const hardveraproScraperService = new HardveraproScraperService(
     scraperService,
     new DatabaseLogger(prisma),
+    new ListingsService(prisma, new DatabaseLogger(prisma)),
   );
-
-  const listingsService = new ListingsService(
-    prisma,
-    new DatabaseLogger(prisma),
-  );
-  const outputFilePath = path.resolve(__dirname, 'hardverapro-data.json');
-
-  // Initialize the output file if it doesn't exist
-  if (!fs.existsSync(outputFilePath)) {
-    fs.writeFileSync(outputFilePath, '[]');
-  }
 
   try {
-    console.log('Starting Hardverapo data extraction...');
-    const scrapedListings =
-      await hardveraproScraperService.extractHardveraproListingUrls({
-        url,
-        productType: 'macbook_pro',
-      });
-
-    const remainingListingUrls = await skipExistingListings({
-      scrapedListings: scrapedListings as Prisma.ScrapedProductCreateInput[],
-      listingsService,
-    });
-
-    console.log(remainingListingUrls[0]);
-
-    console.log(
-      `Attempt saving ${numberOfListings} listings from remaining ${remainingListingUrls.length}.`,
+    await hardveraproScraperService.scrapeHardveraproFromUrl(
+      productType as 'macbook_pro' | 'macbook_air',
+      parseInt(numberOfListings),
     );
-
-    await PromisePool.for(iterations)
-      .withConcurrency(1)
-      .handleError((error) => {
-        console.error('Error processing listing:', error);
-      })
-      .process(async (_, index) => {
-        if (!remainingListingUrls[index]) {
-          console.log(`No listing found at index ${index}`);
-          return;
-        }
-
-        const currentListing = remainingListingUrls[index];
-        console.log(
-          `Processing listing ${index + 1}/${iterations.length}: ${currentListing.website_url}`,
-        );
-
-        const listingDetails =
-          await hardveraproScraperService.extractListingDetailFromUrl({
-            ...currentListing,
-            ProductSpecs: {
-              create: [],
-            },
-          });
-
-        await listingsService.create(listingDetails);
-      });
 
     console.log('Data extraction completed successfully!');
 
@@ -122,7 +69,7 @@ async function extractHardverapro(url: string, numberOfListings: string) {
 (async () => {
   const defaultUrl =
     'https://hardverapro.hu/aprok/notebook/apple/macbook_pro/index.html';
-  const url = process.argv[2] || defaultUrl;
+  const productType = process.argv[2] || defaultUrl;
 
   if (!process.argv[2]) {
     console.log(`No URL provided. Using default URL: ${defaultUrl}`);
@@ -139,5 +86,5 @@ async function extractHardverapro(url: string, numberOfListings: string) {
     process.exit(1);
   }
 
-  await extractHardverapro(url, numberOfListings);
+  await extractHardverapro(productType, numberOfListings);
 })();
