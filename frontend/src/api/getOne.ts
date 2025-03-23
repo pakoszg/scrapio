@@ -1,5 +1,5 @@
 export const useGetOne = async (id: string) => {
-  const response = await fetch(`http://localhost:9999/listings/${id}`, {
+  const response = await fetch(`http://localhost:8000/listings/${id}`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
