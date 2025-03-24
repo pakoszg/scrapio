@@ -8,7 +8,7 @@ services:
     container_name: db
     restart: always
     volumes:
-      - ../db_data:/var/lib/postgres
+      - ${DB_DATA_PATH}:/var/lib/postgres
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     networks:
@@ -57,7 +57,7 @@ services:
     restart: unless-stopped
     ports:
       - '80:80'
-      # - '81:81'
+      - '81:81'
       - '443:443'
     volumes:
       - ./ngnix-proxy-manager/data:/data
