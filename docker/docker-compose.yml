@@ -62,8 +62,8 @@ services:
       - '81:81'
       - '443:443'
     volumes:
-      - ./ngnix-proxy-manager/data:/data
-      - ./ngnix-proxy-manager/letsencrypt:/etc/letsencrypt
+      - ../ngnix-proxy-manager/data:/data
+      - ../ngnix-proxy-manager/letsencrypt:/etc/letsencrypt
 
   frontend:
     build:
