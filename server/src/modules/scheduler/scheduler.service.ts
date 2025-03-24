@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { Cron, CronExpression } from '@nestjs/schedule';
+import { Cron, Timeout } from '@nestjs/schedule';
 import { HardveraproScraperService } from '../hardverapro/hardverapro.service';
 import { DatabaseLogger } from '../logger/logger.service';
 
@@ -14,8 +14,17 @@ export class SchedulerService {
     this.databaseLogger.setContext(SchedulerService.name);
   }
 
-  @Cron(CronExpression.EVERY_5_MINUTES)
-  async runHardveraproScraper() {
+  @Timeout(10000)
+  async runHarveraproScraperOnStart() {
+    await this.runHardveraproScraper();
+  }
+
+  @Cron('0 */20 * * * *')
+  async runHardveraproCron() {
+    await this.runHardveraproScraper();
+  }
+
+  private async runHardveraproScraper() {
     this.databaseLogger.log('Starting scheduled Hardverapro scraping job');
 
     try {
@@ -26,10 +35,10 @@ export class SchedulerService {
       );
 
       // Macbook Air listings
-      // await this.hardveraproService.scrapeHardveraproFromUrl(
-      //   'macbook_air',
-      //   this.LISTING_COUNT,
-      // );
+      await this.hardveraproService.scrapeHardveraproFromUrl(
+        'macbook_air',
+        this.LISTING_COUNT,
+      );
 
       this.databaseLogger.log(
         'Scheduled Hardverapro scraping job completed successfully',

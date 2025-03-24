@@ -1,8 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '../../../generated/prisma_client';
 import PromisePool from '@supercharge/promise-pool';
-import { chromium, Page } from 'playwright';
-import { ExtractHardveraproListingsParams } from './dto/ExtractHardverapro.dto';
+import { BrowserContext, chromium, Page } from 'playwright';
 import { ScraperService } from '../scraper/scraper.service';
 import { DatabaseLogger } from '../logger/logger.service';
 import { ListingsService } from '../listings/listings.service';
@@ -59,10 +58,16 @@ export class HardveraproScraperService {
       `Starting Hardverapo data extraction, ${numberOfListings} listings from ${HARDVERAPRO_URL}`,
     );
 
+    const browser = await chromium.launch({
+      headless: true,
+    });
+    const context = await browser.newContext();
+
     try {
       const scrapedListings = await this.extractHardveraproListingUrls({
         url: HARDVERAPRO_URL,
         productType,
+        context,
       });
 
       const remainingListingUrls =
@@ -180,9 +185,11 @@ export class HardveraproScraperService {
   public async extractHardveraproListingUrls({
     url,
     productType,
+    context,
   }: {
     url: string;
     productType: string;
+    context: BrowserContext;
   }): Promise<Prisma.ScrapedProductCreateInput[]> {
     const pageOffsetNumbers = await this.getOffsetNumbers({ url });
 
@@ -199,8 +206,25 @@ export class HardveraproScraperService {
         urlObject.searchParams.set('offset', offsetNumber);
         const urlWithOffset = urlObject.toString();
 
-        const browser = await chromium.launch({ headless: true }); // Set headless to false for debugging
-        const page = await browser.newPage();
+        const page = await context.newPage();
+
+        this.logger.log(`Attempting to navigate to: ${urlWithOffset}`);
+
+        try {
+          await page.goto(urlWithOffset, {
+            timeout: 60000,
+            waitUntil: 'networkidle',
+          });
+
+          page.once('load', () => this.logger.log('Page loaded!'));
+          this.logger.log('Navigation successful');
+        } catch (error: unknown) {
+          this.logger.error(
+            `Navigation failed: ${error}`,
+            JSON.stringify(error),
+          );
+          throw error;
+        }
 
         await this.scraperService.waitForTimeout(page, 1000);
 
@@ -220,12 +244,14 @@ export class HardveraproScraperService {
         );
 
         await page.close();
-        await browser.close();
 
         return results;
       });
 
     const flatResults = results.flat();
+
+    await context.close();
+    this.logger.log('Closed context and browser Playwright instances');
 
     this.logger.log(`Extracted total ${flatResults.length} listings`);
 
@@ -290,39 +316,5 @@ export class HardveraproScraperService {
     );
 
     return listingDescription;
-  }
-
-  public async extractHardveraproListings({
-    url,
-    productType,
-    numberOfListings,
-  }: ExtractHardveraproListingsParams) {
-    const iterations = new Array<number>(parseInt(numberOfListings));
-
-    this.logger.log('Starting Hardverapo data extraction...');
-    const listingUrls = await this.extractHardveraproListingUrls({
-      url,
-      productType,
-    });
-
-    // TODO: Query DB for existing listings
-    const remainingListingUrls = listingUrls;
-
-    this.logger.log(
-      `Attempt saving ${numberOfListings} listings from remaining listings.`,
-    );
-
-    await PromisePool.for(iterations)
-      .withConcurrency(1)
-      .process(async (_, index) => {
-        const currentListing = remainingListingUrls[index];
-        const listingDetails =
-          await this.extractListingDetailFromUrl(currentListing);
-
-        // TODO: Save to DB
-        return listingDetails;
-      });
-
-    this.logger.log('Data extraction completed successfully!');
   }
 }
