@@ -55,17 +55,20 @@ services:
         - action: rebuild
           path: ../server/package-lock.json
 
+  ngnix-proxy-manager:
+    image: 'jc21/nginx-proxy-manager:latest'
+    restart: unless-stopped
+    networks:
+      - prisma-network
+    ports:
+      - '80:80'
+      - '81:81'
+      - '443:443'
+    volumes:
+      - ./ngnix-proxy-manager/data:/data
+      - ./ngnix-proxy-manager/letsencrypt:/etc/letsencrypt
+
 networks:
   prisma-network:
     name: prisma-network
 
-  # ngnix-proxy-manager:
-  #   image: 'jc21/nginx-proxy-manager:latest'
-  #   restart: unless-stopped
-  #   ports:
-  #     - '80:80'
-  #     - '81:81'
-  #     - '443:443'
-  #   volumes:
-  #     - ./ngnix-proxy-manager/data:/data
-  #     - ./ngnix-proxy-manager/letsencrypt:/etc/letsencrypt
