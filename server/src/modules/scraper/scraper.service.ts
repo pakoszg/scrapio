@@ -192,13 +192,11 @@ export class ScraperService {
       await page.waitForSelector(listingSelector, { timeout: 1000 });
     } catch (error) {
       this.logger.log(
-        `extractPageListings() error waiting for selector ${listingSelector}: ${JSON.stringify(error)}`,
+        `Error waiting for selector ${listingSelector}: ${JSON.stringify(error)}`,
       );
     }
 
-    this.logger.log(
-      `extractPageListings() starting to extract listings from: ${url}`,
-    );
+    this.logger.log(`Starting to extract listings from: ${url}`);
 
     const listingsArray = await page.$$(listingSelector);
     const resultArray: Prisma.ScrapedProductCreateInput[] = [];
