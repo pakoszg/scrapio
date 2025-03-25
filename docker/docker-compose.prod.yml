@@ -73,9 +73,6 @@ services:
     restart: unless-stopped
     networks:
       - prisma-network
-    volumes:
-      - ../frontend:/app
-      - /app/node_modules
     environment:
       - NODE_ENV=production
       - VITE_API_URL=${VITE_API_URL}
