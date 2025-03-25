@@ -24,7 +24,12 @@ async function bootstrap() {
 
   app.useGlobalFilters(new PrismaClientExceptionFilter(httpAdapter));
   app.use(helmet());
-  app.enableCors();
+  app.enableCors({
+    origin: /pakoszg\.com$/,
+    methods: 'GET,HEAD',
+    preflightContinue: false,
+    optionsSuccessStatus: 204,
+  });
   await app.listen(process.env.PORT ?? 9999);
 }
 bootstrap();
