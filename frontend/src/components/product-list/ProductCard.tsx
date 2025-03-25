@@ -53,36 +53,38 @@ const ProductCard = ({ product }: Omit<ProductCardProps, 'product_type'>) => {
       className='block w-full bg-white dark:bg-dark-800 backdrop-blur-sm border border-gray-200/50 dark:border-dark-800/50 rounded-lg shadow-sm hover:shadow-md dark:shadow-none dark:hover:shadow-none transition-all duration-300 hover:bg-gray-50 dark:hover:bg-dark-750 focus:outline-none focus:ring-2 focus:ring-purple-600'
       aria-label={`View details for ${product.title}`}
     >
-      {/* Mobile layout - reordered for better visibility */}
+      {/* Mobile layout */}
       <div className='block sm:hidden p-4'>
-        <div className='flex items-center gap-2 mb-2'>
-          <h3 className='text-base font-semibold text-dark-900 dark:text-white transition-colors duration-200'>
-            {product.title}
-          </h3>
-          <span
-            className={classNames(
-              'text-xs px-2 py-0.5 rounded-full flex-shrink-0 transition-colors duration-200',
-              product.status === 'active'
-                ? 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-400'
-                : 'bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-400'
-            )}
-          >
-            {product.status}
-          </span>
-        </div>
-
-        <div className='flex flex-col mb-2'>
-          {!product_type && (
-            <span className='text-xs text-purple-600 dark:text-purple-400 font-medium transition-colors duration-200'>
-              {product.product_type}
+        <div className='flex flex-col gap-2 mb-2'>
+          <div className='flex items-start gap-2'>
+            <h3 className='text-base font-semibold text-dark-900 dark:text-white truncate flex-1 transition-colors duration-200'>
+              {product.title}
+            </h3>
+            <span
+              className={classNames(
+                'text-xs px-2 py-0.5 rounded-full flex-shrink-0 mt-1 transition-colors duration-200',
+                product.status === 'active'
+                  ? 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-400'
+                  : 'bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-400'
+              )}
+            >
+              {product.status}
             </span>
-          )}
-          <span className='text-xs text-gray-600 dark:text-gray-400 transition-colors duration-200'>
-            {product.location}
-          </span>
-          <span className='text-xs text-gray-500 dark:text-gray-500 transition-colors duration-200'>
-            Posted: {formattedPostedDate}
-          </span>
+          </div>
+
+          <div className='flex flex-col'>
+            {!product_type && (
+              <span className='text-xs text-purple-600 dark:text-purple-400 font-medium truncate transition-colors duration-200'>
+                {product.product_type}
+              </span>
+            )}
+            <span className='text-xs text-gray-600 dark:text-gray-400 truncate transition-colors duration-200'>
+              {product.location}
+            </span>
+            <span className='text-xs text-gray-500 dark:text-gray-500 truncate transition-colors duration-200'>
+              Posted: {formattedPostedDate}
+            </span>
+          </div>
         </div>
 
         <div className='flex items-center justify-between mb-3'>
@@ -140,7 +142,7 @@ const ProductCard = ({ product }: Omit<ProductCardProps, 'product_type'>) => {
         </div>
       </div>
 
-      {/* Desktop layout - unchanged */}
+      {/* Desktop layout */}
       <div className='hidden sm:flex items-start p-4'>
         <div className='w-24 h-24 flex-shrink-0 rounded-md overflow-hidden mr-4 bg-gray-100 dark:bg-dark-900/50 flex items-center justify-center transition-colors duration-200'>
           <img
@@ -153,14 +155,14 @@ const ProductCard = ({ product }: Omit<ProductCardProps, 'product_type'>) => {
 
         <div className='flex-grow min-w-0'>
           <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2'>
-            <div>
-              <div className='flex items-center gap-2'>
-                <h3 className='text-base font-semibold text-dark-900 dark:text-white truncate pr-2 mb-1 transition-colors duration-200'>
+            <div className='min-w-0 flex-1'>
+              <div className='flex items-start gap-2 mb-1'>
+                <h3 className='text-base font-semibold text-dark-900 dark:text-white truncate max-w-[400px] transition-colors duration-200'>
                   {product.title}
                 </h3>
                 <span
                   className={classNames(
-                    'text-xs px-2 py-0.5 rounded-full flex-shrink-0 transition-colors duration-200',
+                    'text-xs px-2 py-0.5 rounded-full flex-shrink-0 mt-1 transition-colors duration-200',
                     product.status === 'active'
                       ? 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-400'
                       : 'bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-400'
@@ -171,27 +173,27 @@ const ProductCard = ({ product }: Omit<ProductCardProps, 'product_type'>) => {
               </div>
               <div className='flex flex-col'>
                 {!product_type && (
-                  <span className='text-xs text-purple-600 dark:text-purple-400 font-medium transition-colors duration-200'>
+                  <span className='text-xs text-purple-600 dark:text-purple-400 font-medium truncate transition-colors duration-200'>
                     {product.product_type}
                   </span>
                 )}
-                <span className='text-xs text-gray-600 dark:text-gray-400 transition-colors duration-200'>
+                <span className='text-xs text-gray-600 dark:text-gray-400 truncate transition-colors duration-200'>
                   {product.location}
                 </span>
-                <span className='text-xs text-gray-500 dark:text-gray-500 transition-colors duration-200'>
+                <span className='text-xs text-gray-500 dark:text-gray-500 truncate transition-colors duration-200'>
                   Posted: {formattedPostedDate}
                 </span>
               </div>
             </div>
 
-            <div className='flex flex-wrap items-center gap-2 flex-shrink-0 mt-1 sm:mt-0'>
+            <div className='flex items-center gap-4 flex-shrink-0 mt-2 sm:mt-0'>
               {/* Price */}
-              <span className='text-lg font-bold bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-400 px-2 py-1 rounded transition-colors duration-200'>
+              <span className='text-lg font-bold bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-400 px-2 py-1 rounded whitespace-nowrap transition-colors duration-200'>
                 {formatPrice(product.price)}
               </span>
 
               {/* Score indicators */}
-              <div className='flex items-center gap-2 border-l border-gray-200 dark:border-dark-700 pl-2 ml-1'>
+              <div className='flex items-center gap-2 border-l border-gray-200 dark:border-dark-700 pl-4'>
                 {/* Quality score */}
                 <div className='flex items-center'>
                   <ScoreIndicator

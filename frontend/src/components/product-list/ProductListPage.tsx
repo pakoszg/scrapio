@@ -53,11 +53,9 @@ const ProductListContent = () => {
       {/* Product List */}
       {filteredProducts.length > 0 ? (
         <div className='space-y-4'>
-          {/* Product Cards */}
           {currentItems.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
-
           {/* Bottom pagination - right aligned */}
           <div className='flex justify-end mt-8'>
             <div className='bg-gray-100/50 dark:bg-dark-900/5 rounded-lg p-1 shadow-sm dark:shadow-none transition-colors duration-200'>
