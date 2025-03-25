@@ -1,0 +1,20 @@
+# Use Node.js LTS version
+FROM node:20-slim
+
+# Install dependencies for better watch functionality
+RUN apt-get update && apt-get install -y \
+    procps \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Expose Vite's port
+EXPOSE 4000
+
+# Set development environment
+ENV NODE_ENV=development
+ENV CHOKIDAR_USEPOLLING=true
+ENV WATCHPACK_POLLING=true
+
+# Start Vite with host flag - wait for node_modules to be mounted
+CMD ["sh", "-c", "[ -d 'node_modules' ] || npm install --legacy-peer-deps && npm run dev -- --host"] 
