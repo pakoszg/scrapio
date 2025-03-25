@@ -1,5 +1,7 @@
+import { API_URL } from '@/consts';
+
 export const useGetList = async () => {
-  const response = await fetch('http://localhost:8000/listings', {
+  const response = await fetch(`${API_URL}/listings`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',

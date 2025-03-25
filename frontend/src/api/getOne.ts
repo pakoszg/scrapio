@@ -1,5 +1,7 @@
+import { API_URL } from '../consts';
+
 export const useGetOne = async (id: string) => {
-  const response = await fetch(`http://localhost:8000/listings/${id}`, {
+  const response = await fetch(`${API_URL}/listings/${id}`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
