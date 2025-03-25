@@ -1,6 +1,7 @@
 server.key
 server.cert
 
+ngnix-proxy-manager/data/*
 
 # dotenv environment variable files
 .env
