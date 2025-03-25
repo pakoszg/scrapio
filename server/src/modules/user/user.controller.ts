@@ -9,7 +9,6 @@ import {
 } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user';
 import { UserService } from './user.service';
-import { Public } from 'src/modules/auth/decorators/public.decorator';
 import { User } from '../../../generated/prisma_client';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 
@@ -19,14 +18,12 @@ const controllerName = 'users';
 export class UserController {
   constructor(private readonly usersService: UserService) {}
 
-  @Public()
   @ApiOperation({ summary: 'Create a new user' })
   @Post()
   create(@Body() createUserDto: CreateUserDto): Promise<User> {
     return this.usersService.create(createUserDto);
   }
 
-  @Public()
   @Get()
   findAll(): Promise<User[]> {
     return this.usersService.users({});
