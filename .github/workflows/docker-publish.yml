@@ -50,8 +50,19 @@ jobs:
           docker build ./server --tag ${{ env.REGISTRY }}/${{ env.SERVER_IMAGE_NAME }}
           docker push ${{ env.REGISTRY }}/${{ env.SERVER_IMAGE_NAME }}
 
+  login:
+    name: Login to GitHub Container Registry
+    runs-on: ubuntu-latest
+    steps:
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.PAT }}
+
   deploy:
-    needs: publish
+    needs: [publish, login]
     name: Deploy images to server
     runs-on: ubuntu-latest
 
@@ -94,13 +105,6 @@ jobs:
           echo "Testing SSH connection with more debug info..."
           ssh -i ~/.ssh/github_action_runner -vvv ${{ secrets.SSH_SERVER_ONE_USER }}@${{ secrets.SSH_HOST }} -p 8888 "echo 'Connection successful'"
         continue-on-error: true
-
-      - name: Login to GitHub Container Registry
-        uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Connect to server and pull images
         run: |
