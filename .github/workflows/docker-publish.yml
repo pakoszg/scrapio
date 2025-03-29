@@ -63,9 +63,15 @@ jobs:
           known_hosts: ${{ secrets.SSH_HOST }}
           if_key_exists: replace # or fail/ignore
 
-      - name: Deploy with rollback
+      - name: Test SSH connection
         run: |
-          ssh ${{ secrets.SSH_SERVER_ONE_USER }}@${{ secrets.SSH_HOST }} "\
+          echo "Testing SSH connection..."
+          ssh -v ${{ secrets.SSH_SERVER_ONE_USER }}@${{ secrets.SSH_HOST }} "echo 'Connection successful'"
+        continue-on-error: true
+
+      - name: Connect to server and pull images
+        run: |
+          ssh -v ${{ secrets.SSH_SERVER_ONE_USER }}@${{ secrets.SSH_HOST }} "\
             cd ${{ secrets.WORK_DIR }}/docker && \
             docker compose pull && \
             (docker compose up -d || \
