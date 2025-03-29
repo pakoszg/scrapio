@@ -97,13 +97,8 @@ jobs:
 
       - name: Connect to server and pull images
         run: |
-          if ! ssh -i ~/.ssh/github_action_runner -v ${{ secrets.SSH_SERVER_ONE_USER }}@${{ secrets.SSH_HOST }} -p 8888 "exit"; then
-            echo "SSH connection failed"
-            exit 1
-          fi
-
           ssh -i ~/.ssh/github_action_runner ${{ secrets.SSH_SERVER_ONE_USER }}@${{ secrets.SSH_HOST }} -p 8888 "\
-            cd ${{ secrets.WORK_DIR }}/docker && \
+            cd ${{ secrets.WORK_DIR }} && \
             docker compose pull && \
             (docker compose up -d || \
             (echo 'Deployment failed, rolling back...' && \
