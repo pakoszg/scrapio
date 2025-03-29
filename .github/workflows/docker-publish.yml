@@ -15,15 +15,37 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
+
+      - name: Check for changes in frontend or server
+        id: changed-files-yaml
+        uses: tj-actions/changed-files@823fcebdb31bb35fdf2229d9f769b400309430d0 # v46
+        with:
+          files_yaml: |
+            frontend:
+              - 'frontend/**'
+              - '!frontend/node_modules/**'
+              - '!frontend/dist/**'
+              - '!frontend/**.md'
+            server:
+              - 'server/**'
+              - '!server/node_modules/**'
+              - '!server/dist/**'
+              - '!server/**.md'
+
       - name: Login
+        if: steps.changed-files-yaml.outputs.any_changed == 'true'
         run: |
           echo ${{ secrets.PAT }} | docker login ghcr.io -u ${{ github.actor }} --password-stdin
-      - name: Build ${{ env.FRONTEND_IMAGE_NAME }} image
+
+      - name: Build frontend image
+        if: steps.changed-files-yaml.outputs.frontend_any_changed == 'true'
         run: |
           docker build ./frontend --tag ${{ env.REGISTRY }}/${{ env.FRONTEND_IMAGE_NAME }}
           docker push ${{ env.REGISTRY }}/${{ env.FRONTEND_IMAGE_NAME }}
-      - name: Build ${{ env.SERVER_IMAGE_NAME }} image
+
+      - name: Build server image
+        if: steps.changed-files-yaml.outputs.server_any_changed == 'true'
         run: |
           docker build ./server --tag ${{ env.REGISTRY }}/${{ env.SERVER_IMAGE_NAME }}
           docker push ${{ env.REGISTRY }}/${{ env.SERVER_IMAGE_NAME }}
