@@ -1,7 +1,7 @@
-import { API_URL } from '@/consts';
+// import { API_URL } from '@/consts';
 
 export const useGetList = async () => {
-  const response = await fetch(`${API_URL}/listings`, {
+  const response = await fetch(`https://api.pakoszg.com/listings`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
