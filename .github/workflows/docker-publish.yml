@@ -10,10 +10,18 @@ env:
   SERVER_IMAGE_NAME: server
 
 jobs:
+  login:
+    name: Login to Docker Hub
+    runs-on: ubuntu-latest
+    steps:
+      - name: Login to Docker Hub
+        run: |
+          echo ${{ secrets.PAT }} | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
   publish:
     name: publish image
     runs-on: ubuntu-latest
-
+    needs: login
     steps:
       - uses: actions/checkout@v4
 
@@ -33,11 +41,6 @@ jobs:
               - '!server/dist/**'
               - '!server/**.md'
 
-      - name: Login
-        if: steps.changed-files-yaml.outputs.any_changed == 'true'
-        run: |
-          echo ${{ secrets.PAT }} | docker login ghcr.io -u ${{ github.actor }} --password-stdin
-
       - name: Build frontend image
         if: steps.changed-files-yaml.outputs.frontend_any_changed == 'true'
         run: |
@@ -49,16 +52,6 @@ jobs:
         run: |
           docker build ./server --tag ${{ env.REGISTRY }}/${{ env.SERVER_IMAGE_NAME }}
           docker push ${{ env.REGISTRY }}/${{ env.SERVER_IMAGE_NAME }}
-
-  login:
-    name: Login to Docker Hub
-    runs-on: ubuntu-latest
-    # if: steps.changed-files-yaml.outputs.any_changed == 'true'
-
-    steps:
-      - name: Login to Docker Hub
-        run: |
-          echo ${{ secrets.PAT }} | docker login ghcr.io -u ${{ github.actor }} --password-stdin
 
   deploy:
     needs: [publish, login]
