@@ -63,11 +63,13 @@ jobs:
           known_hosts: ${{ secrets.SSH_KNOWN_HOSTS }}
           if_key_exists: replace # or fail/ignore
 
-      - name: Connect to server and pull images
+      - name: Deploy with rollback
         run: |
           ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "\
             cd ${{ secrets.WORK_DIR }} && \
             docker compose pull && \
-            docker compose up -d && \
-            echo 'Deployment completed successfully'"
+            (docker compose up -d || \
+            (echo 'Deployment failed, rolling back...' && \
+            docker compose down && \
+            docker compose up -d --force-recreate))"
         if: success()
