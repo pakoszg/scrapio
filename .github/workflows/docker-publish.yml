@@ -66,12 +66,12 @@ jobs:
       - name: Test SSH connection
         run: |
           echo "Testing SSH connection..."
-          ssh -v ${{ secrets.SSH_SERVER_ONE_USER }}@${{ secrets.SSH_HOST }} "echo 'Connection successful'"
+          ssh -v ${{ secrets.SSH_SERVER_ONE_USER }}@${{ secrets.SSH_HOST }} -p 8888 "echo 'Connection successful'"
         continue-on-error: true
 
       - name: Connect to server and pull images
         run: |
-          ssh -v ${{ secrets.SSH_SERVER_ONE_USER }}@${{ secrets.SSH_HOST }} "\
+          ssh -v ${{ secrets.SSH_SERVER_ONE_USER }}@${{ secrets.SSH_HOST }} -p 8888 "\
             cd ${{ secrets.WORK_DIR }}/docker && \
             docker compose pull && \
             (docker compose up -d || \
