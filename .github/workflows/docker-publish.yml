@@ -43,7 +43,7 @@ jobs:
           docker push ${{ env.REGISTRY }}/${{ env.FRONTEND_IMAGE_NAME }}
 
       - name: Build server image
-        if: steps.changed-files-yaml.outputs.server_any_changed == 'true'
+        # if: steps.changed-files-yaml.outputs.server_any_changed == 'true'
         run: |
           docker build ./server --tag ${{ env.REGISTRY }}/${{ env.SERVER_IMAGE_NAME }}
           docker push ${{ env.REGISTRY }}/${{ env.SERVER_IMAGE_NAME }}
