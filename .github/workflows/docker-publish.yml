@@ -42,7 +42,7 @@ jobs:
               - '!server/**.md'
 
       - name: Build frontend image
-        if: steps.changed-files-yaml.outputs.frontend_any_changed == 'true'
+        # if: steps.changed-files-yaml.outputs.frontend_any_changed == 'true'
         run: |
           docker build ./frontend --tag ${{ env.REGISTRY }}/${{ env.FRONTEND_IMAGE_NAME }}
           docker push ${{ env.REGISTRY }}/${{ env.FRONTEND_IMAGE_NAME }}
