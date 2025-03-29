@@ -95,6 +95,13 @@ jobs:
           ssh -i ~/.ssh/github_action_runner -vvv ${{ secrets.SSH_SERVER_ONE_USER }}@${{ secrets.SSH_HOST }} -p 8888 "echo 'Connection successful'"
         continue-on-error: true
 
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Connect to server and pull images
         run: |
           ssh -i ~/.ssh/github_action_runner ${{ secrets.SSH_SERVER_ONE_USER }}@${{ secrets.SSH_HOST }} -p 8888 "\
