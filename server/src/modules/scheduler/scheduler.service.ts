@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { Cron, Timeout } from '@nestjs/schedule';
+import { Timeout } from '@nestjs/schedule';
 import { HardveraproScraperService } from '../hardverapro/hardverapro.service';
 import { DatabaseLogger } from '../logger/logger.service';
 
@@ -19,7 +19,7 @@ export class SchedulerService {
     await this.runHardveraproScraper();
   }
 
-  @Cron('0 */20 * * * *')
+  // @Cron('0 */20 * * * *')
   async runHardveraproCron() {
     await this.runHardveraproScraper();
   }
