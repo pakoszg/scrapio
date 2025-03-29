@@ -107,11 +107,19 @@ jobs:
         run: |
           ssh -i ~/.ssh/github_action_runner ${{ secrets.SSH_SERVER_ONE_USER }}@${{ secrets.SSH_HOST }} -p 8888 "\
             cd ${{ secrets.WORK_DIR }} && \
-            docker compose pull && \
-            (docker compose up -d || \
-            (echo 'Deployment failed, rolling back...' && \
-            docker compose down && \
-            docker compose up -d --force-recreate))"
+            echo 'Pulling latest images...' && \
+            docker compose pull --no-parallel --verbose && \
+            echo 'Starting containers...' && \
+            (docker compose up -d --verbose || \
+            (echo 'Deployment failed, starting rollback...' && \
+             docker compose logs && \
+             echo 'Stopping containers...' && \
+             docker compose down -v --rmi local && \
+             echo 'Attempting recovery...' && \
+             docker compose up -d --force-recreate --verbose && \
+             docker compose logs && \
+             echo 'Container states:' && \
+             docker compose ps))"
         if: success()
 
       - name: cleanup
