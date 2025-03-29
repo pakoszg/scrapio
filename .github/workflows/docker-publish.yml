@@ -113,16 +113,8 @@ jobs:
             echo 'Pulling latest images...' && \
             docker compose pull && \
             echo 'Starting containers...' && \
-            (docker compose up -d --verbose || \
-            (echo 'Deployment failed, starting rollback...' && \
-             docker compose logs && \
-             echo 'Stopping containers...' && \
-             docker compose down -v --rmi local && \
-             echo 'Attempting recovery...' && \
-             docker compose up -d --force-recreate --verbose && \
-             docker compose logs && \
-             echo 'Container states:' && \
-             docker compose ps))"
+            docker compose up -d && \
+            docker compose ps"
         if: success()
 
       - name: cleanup
