@@ -8,7 +8,7 @@ env:
   # Use docker.io for Docker Hub if empty
 
   REPOSITORY: scraper
-  REGISTRY: ghcr.io/${{ github.actor }}/$REPOSITORY
+  REGISTRY: ghcr.io/${{ github.actor }}/${{ env.REPOSITORY }}
   FRONTEND_IMAGE_NAME: frontend
   SERVER_IMAGE_NAME: server
 
