@@ -53,6 +53,8 @@ jobs:
   login:
     name: Login to Docker Hub
     runs-on: ubuntu-latest
+    if: steps.changed-files-yaml.outputs.any_changed == 'true'
+
     steps:
       - name: Login to Docker Hub
         run: |
@@ -62,6 +64,7 @@ jobs:
     needs: [publish, login]
     name: Deploy images to server
     runs-on: ubuntu-latest
+    if: steps.changed-files-yaml.outputs.any_changed == 'true'
 
     steps:
       - name: Install and debug SSH keys
