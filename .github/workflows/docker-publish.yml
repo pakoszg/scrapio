@@ -37,13 +37,13 @@ jobs:
               - '!server/**.md'
 
       - name: Build frontend image
-        # if: steps.changed-files-yaml.outputs.frontend_any_changed == 'true'
+        if: steps.changed-files-yaml.outputs.frontend_any_changed == 'true'
         run: |
           docker build ./frontend --tag ${{ env.REGISTRY }}/${{ env.FRONTEND_IMAGE_NAME }}
           docker push ${{ env.REGISTRY }}/${{ env.FRONTEND_IMAGE_NAME }}
 
       - name: Build server image
-        # if: steps.changed-files-yaml.outputs.server_any_changed == 'true'
+        if: steps.changed-files-yaml.outputs.server_any_changed == 'true'
         run: |
           docker build ./server --tag ${{ env.REGISTRY }}/${{ env.SERVER_IMAGE_NAME }}
           docker push ${{ env.REGISTRY }}/${{ env.SERVER_IMAGE_NAME }}
@@ -52,9 +52,24 @@ jobs:
     needs: [publish]
     name: Deploy images to server
     runs-on: ubuntu-latest
-    # if: steps.changed-files-yaml.outputs.any_changed == 'true'
 
     steps:
+      - name: Check for changes in frontend or server
+        id: changed-files-yaml
+        uses: tj-actions/changed-files@823fcebdb31bb35fdf2229d9f769b400309430d0 # v46
+        with:
+          files_yaml: |
+            frontend:
+              - 'frontend/**'
+              - '!frontend/node_modules/**'
+              - '!frontend/dist/**'
+              - '!frontend/**.md'
+            server:
+              - 'server/**'
+              - '!server/node_modules/**'
+              - '!server/dist/**'
+              - '!server/**.md'
+
       - name: Install and debug SSH keys
         run: |
           # Create SSH directory and set permissions
@@ -89,16 +104,19 @@ jobs:
           ssh -i ~/.ssh/github_action_runner -v ${{ secrets.SSH_SERVER_ONE_USER }}@${{ secrets.SSH_HOST }} -p 8888 "echo 'test'" 2>&1 || echo "SSH connection failed"
 
       - name: Test SSH connection
+        if: steps.changed-files-yaml.outputs.any_changed == 'true'
         run: |
           echo "Testing SSH connection with more debug info..."
           ssh -i ~/.ssh/github_action_runner -vvv ${{ secrets.SSH_SERVER_ONE_USER }}@${{ secrets.SSH_HOST }} -p 8888 "echo 'Connection successful'"
         continue-on-error: true
 
       - name: Login to Docker
+        if: steps.changed-files-yaml.outputs.any_changed == 'true'
         run: |
           echo ${{ secrets.PAT }} | docker login ghcr.io -u ${{ github.actor }} --password-stdin
 
       - name: Connect to server and pull images
+        if: success() && steps.changed-files-yaml.outputs.any_changed == 'true'
         run: |
           ssh -i ~/.ssh/github_action_runner ${{ secrets.SSH_SERVER_ONE_USER }}@${{ secrets.SSH_HOST }} -p 8888 "\
             cd ${{ secrets.WORK_DIR }} && \
@@ -107,7 +125,6 @@ jobs:
             echo 'Starting containers...' && \
             docker compose up -d && \
             docker compose ps"
-        if: success()
 
       - name: cleanup
         run: rm -rf ~/.ssh/github_action_runner
