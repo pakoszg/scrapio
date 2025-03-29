@@ -108,7 +108,7 @@ jobs:
           ssh -i ~/.ssh/github_action_runner ${{ secrets.SSH_SERVER_ONE_USER }}@${{ secrets.SSH_HOST }} -p 8888 "\
             cd ${{ secrets.WORK_DIR }} && \
             echo 'Pulling latest images...' && \
-            docker compose pull --no-parallel --verbose && \
+            docker compose pull && \
             echo 'Starting containers...' && \
             (docker compose up -d --verbose || \
             (echo 'Deployment failed, starting rollback...' && \
