@@ -9,3 +9,5 @@ ngnix-proxy-manager/data/*
 .env.test.local
 .env.production.local
 .env.local
+
+docker/docker-compose.dev.yml
