@@ -56,24 +56,48 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name:
-          install ssh keys
-          # check this thread to understand why its needed:
-          # <https://stackoverflow.com/a/70447517>
+      - name: Install and debug SSH keys
         run: |
+          # Create SSH directory and set permissions
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          # Create and verify key file
           install -m 600 -D /dev/null ~/.ssh/github_action_runner
           echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/github_action_runner
+
+          # Debug steps
+          echo "Checking SSH directory permissions:"
+          ls -la ~/.ssh
+
+          echo "Checking key file permissions:"
+          ls -la ~/.ssh/github_action_runner
+
+          echo "Validating SSH key format (should show 'RSA' or similar):"
+          ssh-keygen -l -f ~/.ssh/github_action_runner || echo "Invalid key format"
+
+          # Add known hosts
+          echo "Adding known hosts:"
           ssh-keyscan -H ${{ secrets.SSH_HOST }} > ~/.ssh/known_hosts
+          cat ~/.ssh/known_hosts
+
+          echo "Testing SSH connection with verbose output:"
+          ssh -i ~/.ssh/github_action_runner -v ${{ secrets.SSH_SERVER_ONE_USER }}@${{ secrets.SSH_HOST }} -p 8888 "echo 'test'" 2>&1 || echo "SSH connection failed"
 
       - name: Test SSH connection
         run: |
-          echo "Testing SSH connection..."
-          ssh -v ${{ secrets.SSH_SERVER_ONE_USER }}@${{ secrets.SSH_HOST }} -p 8888 "echo 'Connection successful'"
+          echo "Testing SSH connection with more debug info..."
+          ssh -i ~/.ssh/github_action_runner -vvv ${{ secrets.SSH_SERVER_ONE_USER }}@${{ secrets.SSH_HOST }} -p 8888 "echo 'Connection successful'"
         continue-on-error: true
 
       - name: Connect to server and pull images
         run: |
-          ssh -v ${{ secrets.SSH_SERVER_ONE_USER }}@${{ secrets.SSH_HOST }} -p 8888 "\
+          if ! ssh -i ~/.ssh/github_action_runner -v ${{ secrets.SSH_SERVER_ONE_USER }}@${{ secrets.SSH_HOST }} -p 8888 "exit"; then
+            echo "SSH connection failed"
+            exit 1
+          fi
+
+          ssh -i ~/.ssh/github_action_runner ${{ secrets.SSH_SERVER_ONE_USER }}@${{ secrets.SSH_HOST }} -p 8888 "\
             cd ${{ secrets.WORK_DIR }}/docker && \
             docker compose pull && \
             (docker compose up -d || \
