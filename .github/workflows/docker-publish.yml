@@ -49,3 +49,12 @@ jobs:
         run: |
           docker build ./server --tag ${{ env.REGISTRY }}/${{ env.SERVER_IMAGE_NAME }}
           docker push ${{ env.REGISTRY }}/${{ env.SERVER_IMAGE_NAME }}
+
+  deploy:
+    needs: publish
+    name: Deploy images to server
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Connect to server and pull images
+        run: ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "cd ${{ secrets.WORK_DIR }} && docker compose pull && docker compose up -d && exit"
