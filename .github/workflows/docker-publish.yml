@@ -56,12 +56,14 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Install SSH key
-        uses: shimataro/ssh-key-action@v2
-        with:
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          known_hosts: ${{ secrets.SSH_HOST }}
-          if_key_exists: replace # or fail/ignore
+      - name:
+          install ssh keys
+          # check this thread to understand why its needed:
+          # <https://stackoverflow.com/a/70447517>
+        run: |
+          install -m 600 -D /dev/null ~/.ssh/github_action_runner
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/github_action_runner
+          ssh-keyscan -H ${{ secrets.SSH_HOST }} > ~/.ssh/known_hosts
 
       - name: Test SSH connection
         run: |
@@ -79,3 +81,6 @@ jobs:
             docker compose down && \
             docker compose up -d --force-recreate))"
         if: success()
+
+      - name: cleanup
+        run: rm -rf ~/.ssh/github_action_runner
