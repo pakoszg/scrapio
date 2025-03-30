@@ -72,6 +72,12 @@ jobs:
               - '!server/dist/**'
               - '!server/**.md'
 
+      - name: Check if build needed
+        if: steps.changed-files-yaml.outputs.frontend_any_changed == 'true' || steps.changed-files-yaml.outputs.server_any_changed == 'true'
+        run: |
+          echo "Build needed"
+          exit 1
+
       - name: Install and debug SSH keys
         run: |
           # Create SSH directory and set permissions
@@ -106,19 +112,17 @@ jobs:
           ssh -i ~/.ssh/github_action_runner -v ${{ secrets.SSH_SERVER_ONE_USER }}@${{ secrets.SSH_HOST }} -p 8888 "echo 'test'" 2>&1 || echo "SSH connection failed"
 
       - name: Test SSH connection
-        if: steps.changed-files-yaml.outputs.any_changed == 'true'
         run: |
           echo "Testing SSH connection with more debug info..."
           ssh -i ~/.ssh/github_action_runner -vvv ${{ secrets.SSH_SERVER_ONE_USER }}@${{ secrets.SSH_HOST }} -p 8888 "echo 'Connection successful'"
         continue-on-error: true
 
       - name: Login to Docker
-        if: steps.changed-files-yaml.outputs.any_changed == 'true'
         run: |
           echo ${{ secrets.PAT }} | docker login ghcr.io -u ${{ github.actor }} --password-stdin
 
       - name: Connect to server and pull images
-        if: success() && steps.changed-files-yaml.outputs.any_changed == 'true'
+        if: success()
         run: |
           ssh -i ~/.ssh/github_action_runner ${{ secrets.SSH_SERVER_ONE_USER }}@${{ secrets.SSH_HOST }} -p 8888 "\
             cd ${{ secrets.WORK_DIR }} && \
