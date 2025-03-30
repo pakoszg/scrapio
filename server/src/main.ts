@@ -26,7 +26,7 @@ async function bootstrap() {
   app.use(helmet());
   app.enableCors({
     origin: new RegExp(process.env.CORS_ORIGINS),
-    methods: 'GET,HEAD',
+    methods: ['GET', 'HEAD', 'OPTIONS'],
     preflightContinue: false,
     optionsSuccessStatus: 204,
   });
