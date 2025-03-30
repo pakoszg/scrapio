@@ -25,10 +25,10 @@ async function bootstrap() {
   app.useGlobalFilters(new PrismaClientExceptionFilter(httpAdapter));
   app.use(helmet());
   app.enableCors({
-    origin: new RegExp(process.env.CORS_ORIGINS),
-    methods: ['GET', 'HEAD', 'OPTIONS'],
-    preflightContinue: false,
-    optionsSuccessStatus: 204,
+    origin: 'https://scrapio.pakoszg.com',
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
+    credentials: true,
   });
   await app.listen(process.env.PORT ?? 9999);
 }
