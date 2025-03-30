@@ -16,8 +16,8 @@ export class ListingsController {
   @Get()
   getList(
     // @Query('filter') filter: Prisma.ScrapedProductWhereInput,
-    @Query('offset') offset: number,
-    @Query('limit') limit: number,
+    @Query('offset') offset: string,
+    @Query('limit') limit: string,
     @Query('orderBy') orderBy: { field: string; direction: 'asc' | 'desc' },
   ) {
     return this.listingsService.getList({}, offset, limit, orderBy);

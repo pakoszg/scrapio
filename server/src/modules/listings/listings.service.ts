@@ -46,13 +46,13 @@ export class ListingsService {
   async getList(
     {},
     // filter: Prisma.ScrapedProductWhereInput,
-    offset: number,
-    limit: number,
+    offset: string,
+    limit: string,
     orderBy: { field: string; direction: 'asc' | 'desc' },
   ) {
     return this.prisma.scrapedProduct.findMany({
-      skip: offset,
-      take: limit,
+      skip: Number(offset),
+      take: Number(limit),
       orderBy: {
         [orderBy?.field]: orderBy?.direction,
       },
