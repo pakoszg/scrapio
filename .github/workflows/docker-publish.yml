@@ -73,9 +73,9 @@ jobs:
               - '!server/**.md'
 
       - name: Check if build needed
-        if: steps.changed-files-yaml.outputs.frontend_any_changed == 'true' || steps.changed-files-yaml.outputs.server_any_changed == 'true'
+        if: steps.changed-files-yaml.outputs.frontend_any_changed != 'true' && steps.changed-files-yaml.outputs.server_any_changed != 'true'
         run: |
-          echo "Build needed"
+          echo "No changes detected in frontend or server directories, skipping deployment"
           exit 1
 
       - name: Install and debug SSH keys
