@@ -25,7 +25,7 @@ async function bootstrap() {
   app.useGlobalFilters(new PrismaClientExceptionFilter(httpAdapter));
   app.use(helmet());
   app.enableCors({
-    origin: process.env.CORS_ORIGINS,
+    origin: new RegExp(process.env.CORS_ORIGINS),
     methods: 'GET,HEAD',
     preflightContinue: false,
     optionsSuccessStatus: 204,
