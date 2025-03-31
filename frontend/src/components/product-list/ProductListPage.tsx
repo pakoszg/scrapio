@@ -30,7 +30,7 @@ const ProductListContent = () => {
     useProductList();
 
   return (
-    <div className='bg-gray-100 dark:bg-transparent p-4 sm:p-6 rounded-xl shadow-sm dark:shadow-none border border-gray-200 dark:border-transparent transition-colors duration-200'>
+    <div className='bg-gray-300 dark:bg-transparent p-4 sm:p-6 rounded-xl shadow-sm dark:shadow-none border border-gray-200 dark:border-transparent transition-colors duration-200'>
       {/* Page Header with improved visual hierarchy */}
       <div className='mb-6'>
         <h1 className='text-2xl sm:text-3xl font-bold text-dark-900 dark:text-white mb-1 transition-colors duration-200'>
