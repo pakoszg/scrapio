@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import Button from '../components/ui/Button';
 import Header from '../components/Header';
+// import AnimatedEye from '../components/AnimatedEye';
+import circuit from '../../public/circuit.png';
+import AnimatedEye from '@/components/AnimatedEye';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -19,14 +22,16 @@ export default function Login() {
         <div className='bg-white dark:bg-dark-800 backdrop-blur-sm border border-gray-200/50 dark:border-dark-800/50 rounded-lg shadow-sm dark:shadow-none transition-all duration-300'>
           <div className='flex flex-col lg:flex-row'>
             {/* Left side - Hero section */}
-            <div className='hidden lg:flex lg:w-1/2 bg-gray-100 dark:bg-dark-900/20 items-center justify-center p-12 rounded-l-lg transition-colors duration-200'>
-              <div className='max-w-md'>
-                <h1 className='text-4xl font-bold text-dark-900 dark:text-white mb-6 transition-colors duration-200'>
-                  Welcome Back
-                </h1>
-                <p className='text-dark-700 dark:text-gray-300 text-lg transition-colors duration-200'>
-                  Sign in to access your dashboard and manage your products.
-                </p>
+            <div className='hidden lg:flex lg:w-1/2 relative bg-gray-100 dark:bg-dark-900/20 items-center justify-center p-12 rounded-l-lg transition-colors duration-200'>
+              {/* Circuit background */}
+              <img
+                src={circuit}
+                alt='Circuit board'
+                className='absolute inset-0 w-full h-full object-cover opacity-30 dark:opacity-20'
+              />
+              {/* Eye overlay */}
+              <div className='relative z-10'>
+                <AnimatedEye />
               </div>
             </div>
 
