@@ -5,11 +5,13 @@ import MacBookAir from './pages/MacBookAir';
 import DashboardLayout from './layouts/DashboardLayout';
 import { ThemeProvider } from './contexts/ThemeContext';
 import ProductDetailPage from './components/product-detail/ProductDetailPage';
+import Login from './pages/Login';
 
 function App() {
   return (
     <ThemeProvider>
       <Routes>
+        <Route path='/login' element={<Login />} />
         <Route path='/' element={<DashboardLayout />}>
           <Route index element={<Dashboard />} />
           <Route path='macbook-pro' element={<MacBookPro />} />

@@ -36,6 +36,7 @@ services:
     environment:
       - NODE_ENV=production
       - DATABASE_URL=${DATABASE_URL}
+      - CORS_ORIGIN=${CORS_ORIGIN}
     restart: always
     command: ['/bin/sh', '-c', 'npm run db:deploy && npm run start:dev']
     develop:

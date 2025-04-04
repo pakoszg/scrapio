@@ -1,11 +1,7 @@
 import { Outlet, Link, useLocation } from 'react-router-dom';
-import {
-  Bars3Icon,
-  XMarkIcon,
-  ComputerDesktopIcon,
-} from '@heroicons/react/24/outline';
+import { XMarkIcon, ComputerDesktopIcon } from '@heroicons/react/24/outline';
 import { useState } from 'react';
-import ThemeToggle from '../components/ui/ThemeToggle';
+import Header from '../components/Header';
 
 const DashboardLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -23,6 +19,8 @@ const DashboardLayout = () => {
 
   return (
     <div className='min-h-screen bg-white dark:bg-dark-950 text-dark-900 dark:text-white transition-colors duration-200'>
+      <Header showMobileMenu onMobileMenuClick={() => setSidebarOpen(true)} />
+
       {/* Mobile sidebar */}
       <div
         className={`fixed inset-0 z-40 lg:hidden ${
@@ -34,22 +32,13 @@ const DashboardLayout = () => {
           onClick={() => setSidebarOpen(false)}
         ></div>
         <div className='fixed inset-y-0 left-0 w-64 bg-white dark:bg-dark-950 p-4 border-r border-gray-200 dark:border-dark-800 transition-colors duration-200'>
-          <div className='flex items-center justify-between'>
-            <h2 className='text-xl font-bold bg-gradient-to-r from-purple-600 via-purple-500 to-orange-500 bg-clip-text text-transparent'>
-              <span className='text-dark-900 dark:text-white transition-colors duration-200'>
-                Scrap
-              </span>
-              io
-            </h2>
-            <div className='flex items-center space-x-2'>
-              <ThemeToggle />
-              <button
-                onClick={() => setSidebarOpen(false)}
-                className='rounded-md p-1 hover:bg-gray-200 dark:hover:bg-dark-900/50 transition-colors duration-200'
-              >
-                <XMarkIcon className='h-6 w-6 text-dark-900 dark:text-white transition-colors duration-200' />
-              </button>
-            </div>
+          <div className='flex items-center justify-end'>
+            <button
+              onClick={() => setSidebarOpen(false)}
+              className='rounded-md p-1 hover:bg-gray-200 dark:hover:bg-dark-900/50 transition-colors duration-200'
+            >
+              <XMarkIcon className='h-6 w-6 text-dark-900 dark:text-white transition-colors duration-200' />
+            </button>
           </div>
           <nav className='mt-8 space-y-2'>
             {navigation.map((item) => (
@@ -72,17 +61,9 @@ const DashboardLayout = () => {
       </div>
 
       {/* Static sidebar for desktop */}
-      <div className='hidden lg:fixed lg:inset-y-0 lg:z-10 lg:flex lg:w-64 lg:flex-col'>
+      <div className='hidden lg:fixed lg:inset-y-16 lg:z-10 lg:flex lg:w-64 lg:flex-col'>
         <div className='flex grow flex-col gap-y-5 overflow-y-auto bg-white dark:bg-dark-950 px-6 py-4 border-r border-gray-200 dark:border-dark-800 transition-colors duration-200'>
-          <div className='flex items-center justify-between'>
-            <h2 className='text-2xl font-bold bg-gradient-to-r from-purple-600 via-purple-500 to-orange-500 bg-clip-text text-transparent'>
-              <span className='text-dark-900 dark:text-white transition-colors duration-200'>
-                Scrap
-              </span>
-              io
-            </h2>
-          </div>
-          <nav className='flex flex-1 flex-col mt-8'>
+          <nav className='flex flex-1 flex-col'>
             <ul className='flex flex-1 flex-col gap-y-2'>
               {navigation.map((item) => (
                 <li key={item.name}>
@@ -106,25 +87,6 @@ const DashboardLayout = () => {
 
       {/* Main content */}
       <div className='lg:pl-64'>
-        <div className='sticky top-0 z-10 flex h-16 items-center justify-between px-4 bg-white dark:bg-dark-950 border-b border-gray-200 dark:border-dark-800 transition-colors duration-200'>
-          <div className='flex items-center gap-x-4'>
-            <button
-              type='button'
-              className='lg:hidden text-dark-900 dark:text-white p-2 transition-colors duration-200'
-              onClick={() => setSidebarOpen(true)}
-            >
-              <Bars3Icon className='h-6 w-6' />
-            </button>
-            <h2 className='text-xl font-bold bg-gradient-to-r from-purple-600 via-purple-500 to-orange-500 bg-clip-text text-transparent lg:hidden'>
-              <span className='text-dark-900 dark:text-white transition-colors duration-200'>
-                Scrap
-              </span>
-              io
-            </h2>
-          </div>
-          <ThemeToggle />
-        </div>
-
         <main className='py-6 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-dark-950 min-h-[calc(100vh-4rem)] transition-colors duration-200'>
           <Outlet />
         </main>
