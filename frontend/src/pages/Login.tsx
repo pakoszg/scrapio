@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import Button from '../components/ui/Button';
-import Header from '../components/Header';
-// import AnimatedEye from '../components/AnimatedEye';
-import circuit from '../../public/circuit.png';
-import AnimatedEye from '@/components/AnimatedEye';
+import ThemeToggle from '../components/ui/ThemeToggle';
+import { Link } from 'react-router-dom';
+import { ScrapioText } from '@/components/ui/ScrapioText';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -16,29 +15,44 @@ export default function Login() {
   };
 
   return (
-    <div className='min-h-screen bg-gray-50 dark:bg-dark-950 text-dark-900 dark:text-white transition-colors duration-200'>
-      <Header />
-      <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6'>
-        <div className='bg-white dark:bg-dark-800 backdrop-blur-sm border border-gray-200/50 dark:border-dark-800/50 rounded-lg shadow-sm dark:shadow-none transition-all duration-300'>
-          <div className='flex flex-col lg:flex-row'>
-            {/* Left side - Hero section */}
-            <div className='hidden lg:flex lg:w-1/2 relative bg-gray-100 dark:bg-dark-900/20 items-center justify-center p-12 rounded-l-lg transition-colors duration-200'>
-              {/* Circuit background */}
-              <img
-                src={circuit}
-                alt='Circuit board'
-                className='absolute inset-0 w-full h-full object-cover opacity-30 dark:opacity-20'
-              />
-              {/* Eye overlay */}
-              <div className='relative z-10'>
-                <AnimatedEye />
-              </div>
-            </div>
+    <div className='min-h-screen bg-gradient-to-br from-gray-200 via-gray-300 to-gray-400 dark:from-dark-950 dark:via-dark-900 dark:to-dark-850 text-dark-900 dark:text-white transition-colors duration-200 relative overflow-hidden'>
+      {/* Decorative elements */}
+      <div className='absolute top-0 left-0 w-full h-full opacity-30 dark:opacity-20 overflow-hidden'>
+        <div className='absolute -top-32 -left-32 w-[30rem] h-[30rem] bg-purple-500 dark:bg-purple-900 rounded-full filter blur-3xl'></div>
+        <div className='absolute top-1/4 right-0 w-[25rem] h-[25rem] bg-orange-400 dark:bg-orange-800 rounded-full filter blur-3xl'></div>
+        <div className='absolute bottom-0 left-1/3 w-[28rem] h-[28rem] bg-teal-400 dark:bg-dark-800 rounded-full filter blur-3xl'></div>
+      </div>
 
-            {/* Right side - Login form */}
-            <div className='w-full lg:w-1/2 flex items-center justify-center p-8'>
-              <div className='w-full max-w-md space-y-8'>
-                <div>
+      {/* Transparent Header */}
+      <div className='sticky top-0 z-10 flex h-16 items-center justify-between px-4 bg-transparent transition-colors duration-200'>
+        <div className='flex items-center gap-x-4'>
+          <Link to='/' className='flex items-center'>
+            <ScrapioText />
+          </Link>
+        </div>
+        <ThemeToggle />
+      </div>
+
+      <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col items-center justify-start min-h-[calc(100vh-64px)] relative z-10'>
+        <div className='text-center mb-8'>
+          {/* <ScrapioText size='text-5xl' /> */}
+          <h1 className='text-2xl md:text-3xl font-bold text-dark-900 dark:text-white mb-2'>
+            COMPARE{' '}
+            <span className='bg-gradient-to-r from-purple-600 via-purple-500 to-orange-500 bg-clip-text text-transparent'>
+              MACBOOK
+            </span>{' '}
+            PRICES.
+          </h1>
+          <h1 className='text-2xl md:text-3xl font-bold text-dark-900 dark:text-white mb-2'>
+            BUY WITH CONFIDENCE.
+          </h1>
+        </div>
+        <div className='flex flex-col items-center max-w-md w-full'>
+          <div className='bg-white/80 dark:bg-dark-800/80 backdrop-blur-md border border-gray-300/70 dark:border-dark-800/50 rounded-lg shadow-xl dark:shadow-dark-900/30 transition-all duration-300 w-full'>
+            {/* Login form */}
+            <div className='w-full flex items-center justify-center p-8'>
+              <div className='w-full space-y-8'>
+                <div className='text-center'>
                   <h2 className='text-3xl font-bold text-dark-900 dark:text-white transition-colors duration-200'>
                     Sign in
                   </h2>
@@ -52,7 +66,7 @@ export default function Login() {
                     <div>
                       <label
                         htmlFor='email'
-                        className='block text-sm font-medium text-dark-900 dark:text-white transition-colors duration-200'
+                        className='block text-sm font-medium text-dark-900 dark:text-white transition-colors duration-200 text-center'
                       >
                         Email address
                       </label>
@@ -64,7 +78,7 @@ export default function Login() {
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className='mt-1 block w-full rounded-md border border-gray-200 dark:border-dark-800 bg-white dark:bg-dark-950 px-3 py-2 text-dark-900 dark:text-white shadow-sm focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 transition-colors duration-200'
+                        className='mt-1 block w-full rounded-md border border-gray-300 dark:border-dark-800 bg-white/90 dark:bg-dark-950/90 px-3 py-2 text-dark-900 dark:text-white shadow-sm focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 transition-colors duration-200 text-center'
                         placeholder='you@example.com'
                       />
                     </div>
@@ -72,7 +86,7 @@ export default function Login() {
                     <div>
                       <label
                         htmlFor='password'
-                        className='block text-sm font-medium text-dark-900 dark:text-white transition-colors duration-200'
+                        className='block text-sm font-medium text-dark-900 dark:text-white transition-colors duration-200 text-center'
                       >
                         Password
                       </label>
@@ -84,7 +98,7 @@ export default function Login() {
                         required
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        className='mt-1 block w-full rounded-md border border-gray-200 dark:border-dark-800 bg-white dark:bg-dark-950 px-3 py-2 text-dark-900 dark:text-white shadow-sm focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 transition-colors duration-200'
+                        className='mt-1 block w-full rounded-md border border-gray-300 dark:border-dark-800 bg-white/90 dark:bg-dark-950/90 px-3 py-2 text-dark-900 dark:text-white shadow-sm focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 transition-colors duration-200 text-center'
                         placeholder='••••••••'
                       />
                     </div>
@@ -118,7 +132,7 @@ export default function Login() {
 
                   <Button
                     type='submit'
-                    className='w-full bg-gradient-to-r from-purple-700/70 to-orange-600/70 hover:from-purple-800/70 hover:to-orange-700/70'
+                    className='w-full bg-gradient-to-r from-purple-700/80 to-orange-600/80 hover:from-purple-800/80 hover:to-orange-700/80'
                   >
                     Sign in
                   </Button>

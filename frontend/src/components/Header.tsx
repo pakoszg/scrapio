@@ -1,6 +1,7 @@
 import ThemeToggle from './ui/ThemeToggle';
 import { Link } from 'react-router-dom';
 import { Bars3Icon } from '@heroicons/react/24/outline';
+import { ScrapioText } from './ui/ScrapioText';
 
 interface HeaderProps {
   showMobileMenu?: boolean;
@@ -24,14 +25,7 @@ export default function Header({
           </button>
         )}
         <Link to='/' className='flex items-center'>
-          <h2 className='text-xl font-bold'>
-            <span className='text-dark-900 dark:text-white transition-colors duration-200'>
-              Scrap
-            </span>
-            <span className='bg-gradient-to-r from-purple-600 via-purple-500 to-orange-500 bg-clip-text text-transparent'>
-              io
-            </span>
-          </h2>
+          <ScrapioText />
         </Link>
       </div>
       <ThemeToggle />
